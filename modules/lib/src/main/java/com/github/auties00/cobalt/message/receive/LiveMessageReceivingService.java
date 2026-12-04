@@ -24,11 +24,11 @@ import java.util.Objects;
  *
  * @implNote
  * This implementation mirrors WhatsApp Web's
- * {@code WAWebCommsHandleMessagingStanza.handleMessagingStanza} dispatch but inlines
- * the dedup cache that WA Web gates behind the {@code web_pending_message_cache_enabled}
- * AB prop via {@code WAWebMessageDedupUtils.isPengingMessageCacheEnabled}; Cobalt
- * always dedups so duplicate fanout deliveries are dropped without the AB-prop
- * branch.
+ * {@code WAWebCommsHandleMessagingStanza.handleMessagingStanza} dispatch but keeps an
+ * in-flight dedup cache that WA Web does not have: {@code WAWebHandleMsg} registers no
+ * pending messages and {@code WAWebMessageDedupUtils} only exports
+ * {@code maybeClearPendingMessages}. Cobalt always dedups so duplicate fanout
+ * deliveries are dropped.
  */
 @WhatsAppWebModule(moduleName = "WAWebCommsHandleMessagingStanza")
 @WhatsAppWebModule(moduleName = "WAWebHandleMsg")
@@ -92,10 +92,8 @@ public final class LiveMessageReceivingService implements MessageReceivingServic
      * @implNote
      * This implementation builds the dedup key as {@code fromJid + ":" + id} and
      * releases it in a {@code finally} so a follow-up message from the same peer is
-     * not falsely flagged when the first finishes; WhatsApp Web's
-     * {@code WAWebHandleMsg} delegates the same bookkeeping to
-     * {@code WAWebMessageDedupUtils.addPendingMessage}, which is also released after
-     * the message is fully processed.
+     * not falsely flagged when the first finishes. WhatsApp Web's
+     * {@code WAWebHandleMsg} has no equivalent bookkeeping.
      */
     @WhatsAppWebExport(moduleName = "WAWebCommsHandleMessagingStanza", exports = "handleMessagingStanza",
             adaptation = WhatsAppAdaptation.ADAPTED)

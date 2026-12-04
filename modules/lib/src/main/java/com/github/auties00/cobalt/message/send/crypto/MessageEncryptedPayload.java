@@ -73,4 +73,23 @@ public record MessageEncryptedPayload(
     public boolean isSenderKeyMessage() {
         return type.isSenderKeyMessage();
     }
+
+    /**
+     * Returns the {@code session_type} attribute for this payload's {@code <enc>} stanza.
+     *
+     * @implNote
+     * This implementation reads the version nibble of the first ciphertext byte, as
+     * {@code WAWebEncryptMsgProtobuf.isPqxdhCiphertext} does: a PQXDH session writes version
+     * {@code 4} in both {@code pkmsg} and {@code msg} ciphertexts.
+     *
+     * @return {@code "pq"} for a pairwise ciphertext from a PQXDH session, otherwise {@code null}
+     */
+    @WhatsAppWebExport(moduleName = "WAWebEncryptMsgProtobuf", exports = "isPqxdhCiphertext",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    public String sessionType() {
+        if (type == null || type.isSenderKeyMessage() || ciphertext == null || ciphertext.length == 0) {
+            return null;
+        }
+        return (ciphertext[0] & 0xFF) >>> 4 == 4 ? "pq" : null;
+    }
 }

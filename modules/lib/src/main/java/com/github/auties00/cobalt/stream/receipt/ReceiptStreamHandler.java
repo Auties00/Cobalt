@@ -5,6 +5,7 @@ import com.github.auties00.cobalt.stanza.model.Stanza;
 import com.github.auties00.cobalt.stream.SocketStreamHandler;
 import com.github.auties00.cobalt.ack.AckSender;
 import com.github.auties00.cobalt.client.linked.LinkedWhatsAppClient;
+import com.github.auties00.cobalt.props.ABPropsService;
 import com.github.auties00.cobalt.message.MessageService;
 import com.github.auties00.cobalt.meta.annotation.WhatsAppWebModule;
 import com.github.auties00.cobalt.calls.signaling.receive.CallReceiptReceiver;
@@ -76,10 +77,13 @@ public final class ReceiptStreamHandler extends SocketStreamHandler.Concurrent {
      * @param ackSender      the {@link AckSender} forwarded to both
      *                       sub-handlers for emitting outbound
      *                       {@code <ack>} stanzas
+     * @param abPropsService the AB props service forwarded to
+     *                       {@link MessageReceiptStreamHandler} for the
+     *                       post-quantum retry key gate
      */
-    public ReceiptStreamHandler(LinkedWhatsAppClient whatsapp, MessageService messageService, WamService wamService, AckSender ackSender) {
+    public ReceiptStreamHandler(LinkedWhatsAppClient whatsapp, MessageService messageService, WamService wamService, AckSender ackSender, ABPropsService abPropsService) {
         this.callReceiptHandler = new CallReceiptReceiver(whatsapp, ackSender);
-        this.messageReceiptHandler = new MessageReceiptStreamHandler(whatsapp, messageService, wamService, ackSender);
+        this.messageReceiptHandler = new MessageReceiptStreamHandler(whatsapp, messageService, wamService, ackSender, abPropsService);
     }
 
     /**

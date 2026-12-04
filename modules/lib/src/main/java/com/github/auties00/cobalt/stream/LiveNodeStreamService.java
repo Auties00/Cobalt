@@ -211,7 +211,7 @@ public final class LiveNodeStreamService implements NodeStreamService {
                 tosService,
                 quarantineService
         ));
-        addHandler(result, "receipt", new ReceiptStreamHandler(whatsapp, messageService, wamService, ackSender));
+        addHandler(result, "receipt", new ReceiptStreamHandler(whatsapp, messageService, wamService, ackSender, abPropsService));
         addHandler(result, "presence", new PresenceStreamHandler(whatsapp));
         addHandler(result, "chatstate", new ChatStateStreamHandler(whatsapp));
         addHandler(result, "call", new CallReceiver(whatsapp, ackSender, callSignalingRouter, callMessageBuffer, callsService::callExists, (message, from) -> routeInboundCall(callsService, message, from), callsService::handleOfferNotice));

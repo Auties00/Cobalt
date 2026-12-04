@@ -8,6 +8,7 @@ import com.github.auties00.libsignal.SignalProtocolStore;
 import com.github.auties00.libsignal.groups.SignalSenderKeyName;
 import com.github.auties00.libsignal.key.SignalIdentityKeyPair;
 import com.github.auties00.libsignal.key.SignalIdentityPublicKey;
+import com.github.auties00.libsignal.key.SignalKyberPreKeyPair;
 import com.github.auties00.libsignal.key.SignalPreKeyPair;
 import com.github.auties00.libsignal.key.SignalSignedKeyPair;
 
@@ -220,6 +221,63 @@ public interface LinkedWhatsAppSignalStore extends SignalProtocolStore {
      * @return {@code true} if pre-keys are available
      */
     boolean hasPreKeys();
+
+    /**
+     * Stores a signed Kyber pre-key, replacing any key with the same id.
+     *
+     * @param kyberPreKey the {@link SignalKyberPreKeyPair} to store
+     */
+    void addKyberPreKey(SignalKyberPreKeyPair kyberPreKey);
+
+    /**
+     * Removes a Kyber pre-key by id.
+     *
+     * @param id the id of the Kyber pre-key to remove
+     * @return {@code true} if a Kyber pre-key was removed
+     */
+    boolean removeKyberPreKey(int id);
+
+    /**
+     * Returns the most recently generated Kyber last-resort pre-key.
+     *
+     * @apiNote
+     * Ordered by generation time rather than id because ids wrap below
+     * {@link SignalKyberPreKeyPair#MAX_ID}.
+     *
+     * @return the newest last-resort {@link SignalKyberPreKeyPair}, or
+     *         {@link Optional#empty()} when none is stored
+     */
+    Optional<SignalKyberPreKeyPair> latestKyberLastResortPreKey();
+
+    /**
+     * Reserves {@code count} consecutive Kyber pre-key ids and returns the
+     * first one.
+     *
+     * @apiNote
+     * Ids are 3 bytes on the wire; the counter wraps below
+     * {@link SignalKyberPreKeyPair#MAX_ID}, so callers derive each id as
+     * {@code (first + offset) % (SignalKyberPreKeyPair.MAX_ID + 1)}.
+     *
+     * @param count the number of ids to reserve
+     * @return the first reserved id
+     */
+    int reserveKyberPreKeyIds(int count);
+
+    /**
+     * Returns whether the post-quantum pre-key upload completed since the
+     * last classic pre-key {@code SET}.
+     *
+     * @return {@code true} if the Kyber pre-keys are migrated
+     */
+    boolean pqMigrated();
+
+    /**
+     * Sets whether the post-quantum pre-key upload completed since the last
+     * classic pre-key {@code SET}.
+     *
+     * @param pqMigrated the new migration state
+     */
+    void setPqMigrated(boolean pqMigrated);
 
     /**
      * Removes a Signal protocol session by address.

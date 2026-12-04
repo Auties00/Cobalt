@@ -574,7 +574,8 @@ final class UserMessageSender extends MessageSender<ChatMessageInfo> {
             boolean isResend
     ) {
         var container = messageInfo.message();
-        var depletedPrekeyCount = deviceService.ensureSessions(devices);
+        var pqSupport = (chatJid.hasUserServer() || chatJid.hasLidServer()) && !chatJid.isBot();
+        var depletedPrekeyCount = deviceService.ensureSessions(devices, false, pqSupport);
         emitPrekeysDepletionEvents(depletedPrekeyCount, MessageType.INDIVIDUAL, null);
         var senderIcdc = deviceService.computeIcdc(requireSelfJid())
                 .orElse(null);

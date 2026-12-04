@@ -75,6 +75,7 @@ public final class ParticipantsStanza {
                     .description("enc")
                     .attribute("v", String.valueOf(MessageEncryption.CIPHERTEXT_VERSION))
                     .attribute("type", payload.type().protocolValue())
+                    .attribute("session_type", payload.sessionType())
                     .attribute("decrypt-fail", decryptFail != null ? decryptFail : "hide")
                     .content(payload.ciphertext())
                     .build();

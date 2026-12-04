@@ -23,6 +23,7 @@ import com.github.auties00.cobalt.ctwa.CtwaConversionSignalService;
 import com.github.auties00.cobalt.ctwa.LiveCtwaConversionSignalService;
 import com.github.auties00.cobalt.device.DeviceService;
 import com.github.auties00.cobalt.device.LiveDeviceService;
+import com.github.auties00.cobalt.device.key.DeviceKyberPreKeyUtils;
 import com.github.auties00.cobalt.exception.*;
 import com.github.auties00.cobalt.exception.linked.*;
 import com.github.auties00.cobalt.exception.linked.web.*;
@@ -360,6 +361,7 @@ import com.github.auties00.curve25519.Curve25519;
 import com.github.auties00.libsignal.SignalSessionCipher;
 import com.github.auties00.libsignal.groups.SignalGroupCipher;
 import com.github.auties00.libsignal.key.SignalIdentityPublicKey;
+import com.github.auties00.libsignal.key.SignalKyberPreKeyPair;
 import com.github.auties00.libsignal.key.SignalPreKeyPair;
 
 import javax.imageio.ImageIO;
@@ -2649,9 +2651,175 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
                 store.signalStore().identityKeyPair().publicKey().toEncodedPoint(),
                 requestPreKeys,
                 signedPreKey);
+        store.signalStore().setPqMigrated(false);
         sendNode(request);
         for (var preKey : preKeys) {
             store.signalStore().addPreKey(preKey);
+        }
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    @WhatsAppWebExport(moduleName = "WAWebUploadPQPrekeysJob", exports = "generateAndUploadPQPreKeys",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    public void sendPQPreKeys() {
+        var signalStore = store.signalStore();
+        if (!DeviceKyberPreKeyUtils.isPqKeysUploadEnabled(abPropsService) || signalStore.pqMigrated()) {
+            return;
+        }
+        var batchSize = Math.max(1, abPropsService.getInt(ABProp.PQ_BATCH_UPLOAD_SIZE));
+        var maxKeys = Math.min(Math.max(1, abPropsService.getInt(ABProp.PQ_MAX_KEYS_ON_SERVER)), SignalKyberPreKeyPair.MAX_ID);
+        var startId = signalStore.reserveKyberPreKeyIds(maxKeys + 1);
+        var lastResortKey = SignalKyberPreKeyPair.random(kyberPreKeyId(startId, maxKeys), signalStore.identityKeyPair(), true);
+        var firstBatch = generateKyberPreKeys(startId, Math.min(batchSize, maxKeys));
+        signalStore.addKyberPreKey(lastResortKey);
+        firstBatch.forEach(signalStore::addKyberPreKey);
+        var requestBuilder = new StanzaBuilder()
+                .description("iq")
+                .attribute("id", RandomIdUtils.newId())
+                .attribute("xmlns", "encrypt")
+                .attribute("type", "set")
+                .attribute("to", JidServer.user())
+                .content(kyberPreKeyList(firstBatch), DeviceKyberPreKeyUtils.encode("pq_last_resort_key", lastResortKey));
+        switch (sendKyberPreKeys(requestBuilder)) {
+            case IqUploadPreKeysResponse.Success _ -> signalStore.setPqMigrated(true);
+            case IqUploadPreKeysResponse.ClientError _ -> {
+                firstBatch.forEach(key -> signalStore.removeKyberPreKey(key.id()));
+                signalStore.removeKyberPreKey(lastResortKey.id());
+                return;
+            }
+            case null, default -> {
+                return;
+            }
+        }
+        for (var offset = firstBatch.size(); offset < maxKeys; offset += batchSize) {
+            if (!addKyberPreKeys(generateKyberPreKeys(kyberPreKeyId(startId, offset), Math.min(batchSize, maxKeys - offset)))) {
+                return;
+            }
+        }
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    @WhatsAppWebExport(moduleName = "WAWebHandlePreKeyLow", exports = "default",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    public void replenishPQPreKeys() {
+        var signalStore = store.signalStore();
+        if (!DeviceKyberPreKeyUtils.isPqKeysUploadEnabled(abPropsService) || !signalStore.pqMigrated()) {
+            return;
+        }
+        var batchSize = Math.max(1, abPropsService.getInt(ABProp.PQ_BATCH_UPLOAD_SIZE));
+        addKyberPreKeys(generateKyberPreKeys(signalStore.reserveKyberPreKeyIds(batchSize), batchSize));
+    }
+
+    /**
+     * Returns the Kyber pre-key id {@code offset} positions after {@code startId}, wrapping below
+     * the 3-byte id border.
+     *
+     * @param startId the first id
+     * @param offset  the offset from {@code startId}
+     * @return the wrapped id
+     */
+    @WhatsAppWebExport(moduleName = "WAWebUploadPQPrekeysJob", exports = "generateAndUploadPQPreKeys",
+            adaptation = WhatsAppAdaptation.DIRECT)
+    private static int kyberPreKeyId(int startId, int offset) {
+        return (int) (((long) startId + offset) % (SignalKyberPreKeyPair.MAX_ID + 1));
+    }
+
+    /**
+     * Generates consecutive one-time Kyber pre-keys signed with the local identity key.
+     *
+     * @param startId the id of the first key
+     * @param count   the number of keys
+     * @return the generated keys
+     */
+    @WhatsAppWebExport(moduleName = "WASignalPQKeys", exports = "generateKyberPreKeys",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    private List<SignalKyberPreKeyPair> generateKyberPreKeys(int startId, int count) {
+        var identityKeyPair = store.signalStore().identityKeyPair();
+        var keys = new ArrayList<SignalKyberPreKeyPair>(count);
+        for (var i = 0; i < count; i++) {
+            keys.add(SignalKyberPreKeyPair.random(kyberPreKeyId(startId, i), identityKeyPair, false));
+        }
+        return keys;
+    }
+
+    /**
+     * Encodes one-time Kyber pre-keys as a {@code <pq_list>} stanza.
+     *
+     * @param keys the keys to encode
+     * @return the {@code <pq_list>} stanza
+     */
+    @WhatsAppWebExport(moduleName = "WASmaxOutPreKeysPQPreKeyListMixin", exports = "mergePQPreKeyListMixin",
+            adaptation = WhatsAppAdaptation.DIRECT)
+    private static Stanza kyberPreKeyList(List<SignalKyberPreKeyPair> keys) {
+        var children = new ArrayList<Stanza>(keys.size());
+        for (var key : keys) {
+            children.add(DeviceKyberPreKeyUtils.encode("key", key));
+        }
+        return new StanzaBuilder()
+                .description("pq_list")
+                .content(children)
+                .build();
+    }
+
+    /**
+     * Stores and uploads one batch of one-time Kyber pre-keys with {@code <op mode="add"/>}.
+     *
+     * @implNote
+     * This implementation removes the batch only when the server rejects the request with a
+     * {@code 4xx} error, and keeps it when the outcome is unknown, because the server may hold it.
+     *
+     * @param keys the keys to upload
+     * @return whether the server accepted the batch
+     */
+    @WhatsAppWebExport(moduleName = "WAPQUploadPreKeysProtocol", exports = "addPQPreKeysProtocol",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    private boolean addKyberPreKeys(List<SignalKyberPreKeyPair> keys) {
+        var signalStore = store.signalStore();
+        keys.forEach(signalStore::addKyberPreKey);
+        var opNode = new StanzaBuilder()
+                .description("op")
+                .attribute("mode", "add")
+                .build();
+        var requestBuilder = new StanzaBuilder()
+                .description("iq")
+                .attribute("id", RandomIdUtils.newId())
+                .attribute("xmlns", "encrypt")
+                .attribute("type", "set")
+                .attribute("to", JidServer.user())
+                .content(opNode, kyberPreKeyList(keys));
+        return switch (sendKyberPreKeys(requestBuilder)) {
+            case IqUploadPreKeysResponse.Success _ -> true;
+            case IqUploadPreKeysResponse.ClientError _ -> {
+                keys.forEach(key -> signalStore.removeKyberPreKey(key.id()));
+                yield false;
+            }
+            case null, default -> false;
+        };
+    }
+
+    /**
+     * Sends a Kyber pre-key upload and classifies the response.
+     *
+     * @param requestBuilder the upload request
+     * @return the classified response, or {@code null} when the outcome is unknown
+     */
+    @WhatsAppWebExport(moduleName = "WAPQUploadPreKeysProtocol", exports = "uploadPQPreKeysProtocol",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    private IqUploadPreKeysResponse sendKyberPreKeys(StanzaBuilder requestBuilder) {
+        try {
+            var response = sendNode(requestBuilder);
+            var result = IqUploadPreKeysResponse.of(response, requestBuilder.build()).orElse(null);
+            if (!(result instanceof IqUploadPreKeysResponse.Success) && Log.WARNING) {
+                LOGGER.log(Level.WARNING, "Kyber pre-key upload failed: {0}", result);
+            }
+            return result;
+        } catch (RuntimeException exception) {
+            if (Log.WARNING) {
+                LOGGER.log(Level.WARNING, "Kyber pre-key upload outcome unknown", exception);
+            }
+            return null;
         }
     }
 
@@ -14851,6 +15019,7 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
                 toIqUploadPreKeysList(bundle.oneTimePreKeys()),
                 toIqUploadPreKeysSignedPreKey(bundle.signedPreKey()));
         var requestBuilder = request.toStanza();
+        store.signalStore().setPqMigrated(false);
         var response = sendNode(requestBuilder);
         switch (IqUploadPreKeysResponse.of(response, requestBuilder.build()).orElse(null)) {
             case IqUploadPreKeysResponse.Success _ -> {
@@ -14881,6 +15050,7 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
                 toIqUploadPreKeysList(bundle.oneTimePreKeys()),
                 toIqUploadPreKeysSignedPreKey(bundle.signedPreKey()));
         var requestBuilder = request.toStanza();
+        store.signalStore().setPqMigrated(false);
         var response = sendNode(requestBuilder);
         switch (IqUploadPrekeysForRegResponse.of(response, requestBuilder.build()).orElse(null)) {
             case IqUploadPrekeysForRegResponse.Success _ -> {

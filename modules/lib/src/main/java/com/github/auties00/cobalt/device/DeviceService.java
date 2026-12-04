@@ -276,7 +276,25 @@ public interface DeviceService {
      *                   for devices that lack one
      * @return the number of devices whose one-time pre-key pool was depleted during the fetch
      */
-    int ensureSessions(Collection<Jid> deviceJids, boolean force);
+    default int ensureSessions(Collection<Jid> deviceJids, boolean force) {
+        return ensureSessions(deviceJids, force, false);
+    }
+
+    /**
+     * Ensures that Signal sessions exist for every device JID supplied, optionally asking for Kyber
+     * pre-keys so new sessions use PQXDH.
+     *
+     * <p>Behaves as {@link #ensureSessions(Collection, boolean)}. The one-to-one send path passes
+     * {@code pqSupport} {@code true}; the Kyber pre-key is requested and used only while the
+     * {@code pq_1on1_message_enabled} gate is on, and never for bot or hosted devices.
+     *
+     * @param deviceJids the device JIDs whose sessions are needed
+     * @param force      whether to drop and re-establish a session for every device rather than only
+     *                   for devices that lack one
+     * @param pqSupport  whether the sessions are for a one-to-one chat that may use PQXDH
+     * @return the number of devices whose one-time pre-key pool was depleted during the fetch
+     */
+    int ensureSessions(Collection<Jid> deviceJids, boolean force, boolean pqSupport);
 
     /**
      * Handles an incoming ADV device-list change notification.

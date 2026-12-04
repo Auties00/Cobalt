@@ -7,8 +7,6 @@ import com.github.auties00.cobalt.meta.annotation.WhatsAppWebExport;
 import com.github.auties00.cobalt.meta.annotation.WhatsAppWebModule;
 import com.github.auties00.cobalt.meta.model.WhatsAppAdaptation;
 import com.github.auties00.cobalt.wire.core.message.MessageKey;
-import com.github.auties00.cobalt.wire.linked.props.ABProp;
-import com.github.auties00.cobalt.props.ABPropsService;
 
 import java.lang.System.Logger.Level;
 import java.time.Instant;
@@ -60,33 +58,6 @@ public final class MessageDedup {
      */
     public MessageDedup() {
         this.pending = new ConcurrentHashMap<>();
-    }
-
-    /**
-     * Returns whether the pending-message cache is currently enabled by the
-     * server-side AB prop.
-     *
-     * <p>The dispatch pipeline gates registration on this predicate so the
-     * server can roll the dedup feature back without a client redeploy; callers
-     * check it before invoking {@link #add(String)} or its composite overload.
-     *
-     * @implNote This implementation reads the
-     * {@link ABProp#WEB_PENDING_MESSAGE_CACHE_ENABLED} flag through
-     * {@link ABPropsService#getBool(ABProp)}, which returns the server's most
-     * recent value and defaults to {@code false} when the prop has never been
-     * seen.
-     *
-     * @param abPropsService the AB props service consulted for the
-     *                       {@code web_pending_message_cache_enabled} flag
-     * @return {@code true} when the server has flipped the
-     *         {@code web_pending_message_cache_enabled} AB prop on
-     * @throws NullPointerException if {@code abPropsService} is {@code null}
-     */
-    @WhatsAppWebExport(moduleName = "WAWebMessageDedupUtils", exports = "isPengingMessageCacheEnabled",
-            adaptation = WhatsAppAdaptation.ADAPTED)
-    public static boolean isCacheEnabled(ABPropsService abPropsService) {
-        Objects.requireNonNull(abPropsService, "abPropsService");
-        return abPropsService.getBool(ABProp.WEB_PENDING_MESSAGE_CACHE_ENABLED);
     }
 
     /**

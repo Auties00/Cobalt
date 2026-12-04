@@ -278,7 +278,7 @@ public final class LiveDeviceService implements DeviceService {
         this.ackSender = new AckSender(client);
         this.webAppStateService = webAppStateService;
         this.store = client.store();
-        this.preKeyHandler = new DevicePreKeyHandler(client, sessionCipher);
+        this.preKeyHandler = new DevicePreKeyHandler(client, sessionCipher, abPropsService);
         this.abPropsService = abPropsService;
         this.advValidator = new DeviceADVValidator(store, abPropsService);
         this.fanoutCalculator = new DeviceFanoutCalculator(abPropsService);
@@ -2131,7 +2131,7 @@ public final class LiveDeviceService implements DeviceService {
      * sender) invoke this before the encrypt step so the {@link SignalSessionCipher} does not error out
      * on a missing session.
      *
-     * @implNote This implementation delegates to {@link DevicePreKeyHandler#ensureSessions(Collection, boolean)};
+     * @implNote This implementation delegates to {@link DevicePreKeyHandler#ensureSessions(Collection, boolean, boolean)};
      * non-user JIDs and PSA broadcast JIDs are filtered out, and the {@code 406} server status for a
      * non-existent companion device is swallowed (the affected device is reported back as
      * {@code deletedDevices} in WA Web; Cobalt currently only surfaces the depleted-pre-key count via
@@ -2142,8 +2142,8 @@ public final class LiveDeviceService implements DeviceService {
     @WhatsAppWebExport(moduleName = "WAWebManageE2ESessionsJob",
             exports = "ensureE2ESessions",
             adaptation = WhatsAppAdaptation.ADAPTED)
-    public int ensureSessions(Collection<Jid> deviceJids, boolean force) {
-        return preKeyHandler.ensureSessions(deviceJids, force);
+    public int ensureSessions(Collection<Jid> deviceJids, boolean force, boolean pqSupport) {
+        return preKeyHandler.ensureSessions(deviceJids, force, pqSupport);
     }
 
     /**

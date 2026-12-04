@@ -1,6 +1,7 @@
 package com.github.auties00.cobalt.device.key;
 
 import com.github.auties00.cobalt.client.linked.LinkedWhatsAppClient;
+import com.github.auties00.cobalt.props.ABPropsService;
 import com.github.auties00.cobalt.telemetry.log.Log;
 import com.github.auties00.cobalt.telemetry.log.LogRedactable;
 import com.github.auties00.cobalt.meta.annotation.WhatsAppWebExport;
@@ -73,6 +74,11 @@ public final class DevicePreKeyHandler {
     private final SignalSessionCipher sessionCipher;
 
     /**
+     * The AB props service read for the post-quantum session gate.
+     */
+    private final ABPropsService abPropsService;
+
+    /**
      * Tracks in-flight pre-key fetches keyed by device {@link Jid} so concurrent senders to the
      * same device share a single IQ instead of issuing duplicates.
      */
@@ -81,16 +87,18 @@ public final class DevicePreKeyHandler {
     /**
      * Constructs a handler bound to the given client and session cipher.
      *
-     * @param client        the WhatsApp client used for store access and IQ dispatch
-     * @param sessionCipher the Signal session cipher used to materialise sessions
+     * @param client         the WhatsApp client used for store access and IQ dispatch
+     * @param sessionCipher  the Signal session cipher used to materialise sessions
+     * @param abPropsService the AB props service read for the post-quantum session gate
      * @throws NullPointerException if any argument is {@code null}
      */
     @WhatsAppWebExport(moduleName = "WAWebManageE2ESessionsJob",
             exports = "ensureE2ESessions",
             adaptation = WhatsAppAdaptation.ADAPTED)
-    public DevicePreKeyHandler(LinkedWhatsAppClient client, SignalSessionCipher sessionCipher) {
+    public DevicePreKeyHandler(LinkedWhatsAppClient client, SignalSessionCipher sessionCipher, ABPropsService abPropsService) {
         this.client = Objects.requireNonNull(client, "client cannot be null");
         this.sessionCipher = Objects.requireNonNull(sessionCipher, "sessionCipher cannot be null");
+        this.abPropsService = Objects.requireNonNull(abPropsService, "abPropsService cannot be null");
     }
 
     /**
@@ -176,7 +184,31 @@ public final class DevicePreKeyHandler {
             exports = "ensureE2ESessions",
             adaptation = WhatsAppAdaptation.ADAPTED)
     public PreKeyFetchResult fetchAndProcessPreKeyBundles(Collection<Jid> deviceJids, boolean hasUserReasonIdentity) {
+        return fetchAndProcessPreKeyBundles(deviceJids, hasUserReasonIdentity, false);
+    }
+
+    /**
+     * Fetches pre-key bundles for the specified devices and establishes Signal sessions,
+     * optionally asking for Kyber pre-keys so the sessions use PQXDH.
+     *
+     * <p>Behaves as {@link #fetchAndProcessPreKeyBundles(Collection, boolean)}. When
+     * {@code pqSupport} is {@code true} and the {@code pq_1on1_message_enabled} gate is on, the
+     * query carries {@code pqsupport="true"} and a returned {@code <pqkey>} is added to the bundle
+     * of every non-bot, non-hosted device.
+     *
+     * @param deviceJids            the device JIDs to fetch pre-keys for
+     * @param hasUserReasonIdentity whether to set {@code reason="identity"} on each {@code <user>} stanza
+     * @param pqSupport             whether the sessions are for a one-to-one chat that may use PQXDH
+     * @return the {@link PreKeyFetchResult} carrying the resolved bundles and the depleted count
+     * @throws NullPointerException if {@code deviceJids} is {@code null}
+     * @throws RuntimeException     wrapping {@link InterruptedException} when the calling thread is interrupted while waiting for the batches
+     */
+    @WhatsAppWebExport(moduleName = "WAWebFetchPrekeysJob",
+            exports = "fetchPrekeys",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    public PreKeyFetchResult fetchAndProcessPreKeyBundles(Collection<Jid> deviceJids, boolean hasUserReasonIdentity, boolean pqSupport) {
         Objects.requireNonNull(deviceJids, "deviceJids cannot be null");
+        var requestPqBundles = pqSupport && DeviceKyberPreKeyUtils.isPq1on1MessageEnabled(abPropsService);
 
         if (deviceJids.isEmpty()) {
             return new PreKeyFetchResult(Map.of(), 0);
@@ -220,7 +252,7 @@ public final class DevicePreKeyHandler {
             // TODO: Use https://openjdk.org/jeps/505 when it comes out of preview
             try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
                 var tasks = batches.stream()
-                        .<Callable<PreKeyBatchResult>>map(batch -> () -> fetchPreKeyBatch(batch, hasUserReasonIdentity))
+                        .<Callable<PreKeyBatchResult>>map(batch -> () -> fetchPreKeyBatch(batch, hasUserReasonIdentity, requestPqBundles))
                         .toList();
                 var batchResults = executor.invokeAll(tasks);
 
@@ -318,16 +350,17 @@ public final class DevicePreKeyHandler {
      *
      * @param deviceJids            the devices included in this batch
      * @param hasUserReasonIdentity whether to set {@code reason="identity"} on each {@code <user>} stanza
+     * @param pqSupport             whether to ask for and read Kyber pre-keys
      * @return the parsed bundles and the depleted count for this batch
      */
     @WhatsAppWebExport(moduleName = "WAWebFetchPrekeysJob",
             exports = "fetchPrekeys",
             adaptation = WhatsAppAdaptation.DIRECT)
-    private PreKeyBatchResult fetchPreKeyBatch(List<Jid> deviceJids, boolean hasUserReasonIdentity) {
+    private PreKeyBatchResult fetchPreKeyBatch(List<Jid> deviceJids, boolean hasUserReasonIdentity, boolean pqSupport) {
         if (Log.DEBUG) LOGGER.log(Level.DEBUG, "sending prekey query for {0} devices", deviceJids.size());
-        var query = buildPreKeyQuery(deviceJids, hasUserReasonIdentity);
+        var query = buildPreKeyQuery(deviceJids, hasUserReasonIdentity, pqSupport);
         var response = client.sendNode(query);
-        var result = parsePreKeyResponse(response);
+        var result = parsePreKeyResponse(response, pqSupport);
         if (Log.DEBUG) {
             LOGGER.log(Level.DEBUG, "prekey query returned {0} bundles, depleted={1}",
                     result.bundles().size(), result.depletedPrekeyCount());
@@ -382,12 +415,13 @@ public final class DevicePreKeyHandler {
      *
      * @param deviceJids            the device JIDs to query
      * @param hasUserReasonIdentity whether to include {@code reason="identity"} on every {@code <user>} stanza
+     * @param pqSupport             whether to include {@code pqsupport="true"} on the {@code <key>} stanza
      * @return the IQ stanza builder ready to send
      */
     @WhatsAppWebExport(moduleName = "WAWebFetchPrekeysJob",
             exports = "fetchPrekeys",
             adaptation = WhatsAppAdaptation.DIRECT)
-    private StanzaBuilder buildPreKeyQuery(List<Jid> deviceJids, boolean hasUserReasonIdentity) {
+    private StanzaBuilder buildPreKeyQuery(List<Jid> deviceJids, boolean hasUserReasonIdentity, boolean pqSupport) {
         var userNodes = deviceJids.stream()
                 .map(jid -> {
                     var builder = new StanzaBuilder()
@@ -402,6 +436,7 @@ public final class DevicePreKeyHandler {
 
         var keyNode = new StanzaBuilder()
                 .description("key")
+                .attribute("pqsupport", "true", pqSupport)
                 .content(userNodes)
                 .build();
 
@@ -428,7 +463,8 @@ public final class DevicePreKeyHandler {
      * telemetry; Cobalt does not currently emit {@code PostPrekeysDepletionMetric}, and this field
      * is exposed for embedders that mirror WA Web's WAM surface.
      *
-     * @param response the IQ response stanza
+     * @param response  the IQ response stanza
+     * @param pqSupport whether to read Kyber pre-keys
      * @return the bundles and depleted count for this batch
      */
     @WhatsAppWebExport(moduleName = "WAWebFetchPrekeysJob",
@@ -437,7 +473,7 @@ public final class DevicePreKeyHandler {
     @WhatsAppWebExport(moduleName = "WAWebProcessKeyBundle",
             exports = "splitKeyBundles",
             adaptation = WhatsAppAdaptation.ADAPTED)
-    private PreKeyBatchResult parsePreKeyResponse(Stanza response) {
+    private PreKeyBatchResult parsePreKeyResponse(Stanza response, boolean pqSupport) {
         var result = new HashMap<Jid, SignalPreKeyBundle>();
         var depletedPrekeyCount = 0;
 
@@ -455,7 +491,7 @@ public final class DevicePreKeyHandler {
                     depletedPrekeyCount++;
                 }
 
-                var bundle = parseUserPreKeyBundle(userNode);
+                var bundle = parseUserPreKeyBundle(userNode, pqSupport && !deviceJid.isBot() && !deviceJid.hasHostedServer() && !deviceJid.hasHostedLidServer());
                 if (bundle != null) {
                     result.put(deviceJid, bundle);
                 }
@@ -484,13 +520,14 @@ public final class DevicePreKeyHandler {
      * unsigned bytes rather than an ASCII number string.
      *
      * @param userStanza the {@code <user>} stanza for this device
+     * @param pqSupport  whether to read the Kyber pre-key
      * @return the parsed pre-key bundle
      * @throws IllegalArgumentException if any required field is missing
      */
     @WhatsAppWebExport(moduleName = "WAWebFetchPrekeysJob",
             exports = "fetchPrekeys",
             adaptation = WhatsAppAdaptation.DIRECT)
-    private SignalPreKeyBundle parseUserPreKeyBundle(Stanza userStanza) {
+    private SignalPreKeyBundle parseUserPreKeyBundle(Stanza userStanza, boolean pqSupport) {
         var registrationId = userStanza.getChild("registration")
                 .flatMap(Stanza::toContentBytes)
                 .map(bytes -> convertBytesToUint(bytes, 4))
@@ -542,6 +579,10 @@ public final class DevicePreKeyHandler {
                 builder.preKeyId(preKeyId);
                 builder.preKeyPublic(preKeyValue);
             }
+        }
+
+        if (pqSupport) {
+            DeviceKyberPreKeyUtils.parse(userStanza, builder);
         }
 
         return builder.build();
@@ -649,6 +690,27 @@ public final class DevicePreKeyHandler {
             exports = "ensureE2ESessions",
             adaptation = WhatsAppAdaptation.ADAPTED)
     public int ensureSessions(Collection<Jid> deviceJids, boolean force) {
+        return ensureSessions(deviceJids, force, false);
+    }
+
+    /**
+     * Ensures Signal sessions exist for the specified devices, optionally asking for Kyber
+     * pre-keys so new sessions use PQXDH.
+     *
+     * <p>Behaves as {@link #ensureSessions(Collection, boolean)}; {@code pqSupport} is forwarded to
+     * {@link #fetchAndProcessPreKeyBundles(Collection, boolean, boolean)}.
+     *
+     * @param deviceJids the device JIDs to ensure sessions for
+     * @param force      whether to drop and re-establish a session for every device rather than only
+     *                   for devices that lack one
+     * @param pqSupport  whether the sessions are for a one-to-one chat that may use PQXDH
+     * @return the number of devices in the response whose one-time pre-key pool was depleted (no
+     *         {@code <key>} child returned for a non-bot device); zero when no fetch was needed
+     */
+    @WhatsAppWebExport(moduleName = "WAWebManageE2ESessionsJob",
+            exports = "ensureE2ESessions",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    public int ensureSessions(Collection<Jid> deviceJids, boolean force, boolean pqSupport) {
         Collection<Jid> targets;
         if (force) {
             if (Log.DEBUG) LOGGER.log(Level.DEBUG, "forcing session re-establishment for {0} devices", deviceJids.size());
@@ -665,7 +727,7 @@ public final class DevicePreKeyHandler {
         }
         if (Log.DEBUG) LOGGER.log(Level.DEBUG, "ensuring sessions for {0} devices", targets.size());
 
-        return fetchAndProcessPreKeyBundles(targets).depletedPrekeyCount();
+        return fetchAndProcessPreKeyBundles(targets, false, pqSupport).depletedPrekeyCount();
     }
 
     /**
