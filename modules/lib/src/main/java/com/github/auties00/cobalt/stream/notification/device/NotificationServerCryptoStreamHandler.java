@@ -10,6 +10,7 @@ import com.github.auties00.cobalt.listener.linked.LinkedRegistrationCodeListener
 import com.github.auties00.cobalt.listener.WhatsAppListener;
 import com.github.auties00.cobalt.telemetry.log.Log;
 import com.github.auties00.cobalt.telemetry.log.LogRedactable;
+import com.github.auties00.cobalt.device.key.DeviceKyberPreKeyUtils;
 import com.github.auties00.cobalt.meta.annotation.WhatsAppWebExport;
 import com.github.auties00.cobalt.meta.annotation.WhatsAppWebModule;
 import com.github.auties00.cobalt.meta.model.WhatsAppAdaptation;
@@ -36,6 +37,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
 /**
@@ -105,6 +107,12 @@ final class NotificationServerCryptoStreamHandler extends SocketStreamHandler.Co
     private final Set<String> preKeyUploadGuard;
 
     /**
+     * Whether a Kyber pre-key replenish triggered by a {@code <pq_count>} notification is running,
+     * so overlapping notifications start at most one upload.
+     */
+    private final AtomicBoolean pqPreKeyReplenishInFlight;
+
+    /**
      * Commits the {@code WaOldCode} event after a successful device-switch OTP delivery.
      */
     private final WamService wamService;
@@ -132,6 +140,7 @@ final class NotificationServerCryptoStreamHandler extends SocketStreamHandler.Co
         this.wamService = wamService;
         this.ackSender = ackSender;
         this.preKeyUploadGuard = ConcurrentHashMap.newKeySet();
+        this.pqPreKeyReplenishInFlight = new AtomicBoolean();
     }
 
     /**
@@ -185,6 +194,7 @@ final class NotificationServerCryptoStreamHandler extends SocketStreamHandler.Co
      * Routes an {@code encrypt} notification to the per-child branch.
      *
      * <p>The first child tag selects the branch: {@code <count>} triggers a pre-key-low upload,
+     * {@code <pq_count>} alone triggers a Kyber pre-key replenish,
      * {@code <identity>} records an end-to-end identity change, and {@code <digest>} is recognised
      * but skipped. A stanza with no child, and any other child tag, is debug-logged and ignored.
      *
@@ -202,6 +212,14 @@ final class NotificationServerCryptoStreamHandler extends SocketStreamHandler.Co
 
         switch (firstChild.description()) {
             case "count" -> handlePreKeyLow(stanza, firstChild.getAttributeAsLong("value", 0L));
+            case "pq_count" -> {
+                var count = stanza.getChild("count");
+                if (count.isPresent()) {
+                    handlePreKeyLow(stanza, count.get().getAttributeAsLong("value", 0L));
+                } else {
+                    handlePQPreKeyLow();
+                }
+            }
             case "digest" -> {
                 if (Log.DEBUG) {
                     LOGGER.log(Level.DEBUG,
@@ -245,6 +263,37 @@ final class NotificationServerCryptoStreamHandler extends SocketStreamHandler.Co
         } finally {
             preKeyUploadGuard.remove(stanzaId);
         }
+        if (DeviceKyberPreKeyUtils.isPqKeysUploadEnabled(abPropsService)) {
+            Thread.startVirtualThread(() -> {
+                try {
+                    whatsapp.sendPQPreKeys();
+                } catch (RuntimeException exception) {
+                    if (Log.WARNING) LOGGER.log(Level.WARNING, "Kyber pre-key re-upload failed", exception);
+                }
+            });
+        }
+    }
+
+    /**
+     * Uploads one batch of one-time Kyber pre-keys after the server reports a low Kyber stock.
+     *
+     * <p>Returns early when a replenish is already running.
+     */
+    @WhatsAppWebExport(moduleName = "WAWebHandlePreKeyLow", exports = "default",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    private void handlePQPreKeyLow() {
+        if (!DeviceKyberPreKeyUtils.isPqKeysUploadEnabled(abPropsService) || !pqPreKeyReplenishInFlight.compareAndSet(false, true)) {
+            return;
+        }
+        Thread.startVirtualThread(() -> {
+            try {
+                whatsapp.replenishPQPreKeys();
+            } catch (RuntimeException exception) {
+                if (Log.WARNING) LOGGER.log(Level.WARNING, "Kyber pre-key replenish failed", exception);
+            } finally {
+                pqPreKeyReplenishInFlight.set(false);
+            }
+        });
     }
 
     /**

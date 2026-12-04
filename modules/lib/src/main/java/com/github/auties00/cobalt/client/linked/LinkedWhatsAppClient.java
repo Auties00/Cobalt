@@ -859,6 +859,29 @@ public non-sealed interface LinkedWhatsAppClient extends WhatsAppClient<LinkedWh
     void sendPreKeys(long keysCount);
 
     /**
+     * Generates and uploads the signed Kyber pre-keys that let remote devices establish
+     * post-quantum (PQXDH) sessions with this client.
+     *
+     * @apiNote
+     * Does nothing unless the {@code pq_keys_upload} AB prop is enabled and the post-quantum
+     * upload has not completed since the last classic pre-key upload. The first request sets one
+     * batch of one-time keys and a last-resort key; the remaining one-time keys are added in
+     * batches until {@code pq_max_keys_on_server} keys are on the server. A classic pre-key upload
+     * resets the completion flag, so the next call uploads a fresh set.
+     */
+    void sendPQPreKeys();
+
+    /**
+     * Uploads one more batch of one-time Kyber pre-keys after the server reports that its stock
+     * is low.
+     *
+     * @apiNote
+     * Does nothing unless the {@code pq_keys_upload} AB prop is enabled and the post-quantum
+     * upload completed since the last classic pre-key upload.
+     */
+    void replenishPQPreKeys();
+
+    /**
      * Sends a delivery, read, or played receipt for a single message
      * id.
      *

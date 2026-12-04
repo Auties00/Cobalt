@@ -1,5 +1,7 @@
 package com.github.auties00.cobalt.store.linked.protobuf;
 
+import com.github.auties00.cobalt.meta.annotation.WhatsAppWebExport;
+import com.github.auties00.cobalt.meta.model.WhatsAppAdaptation;
 import com.github.auties00.cobalt.telemetry.log.Log;
 import com.github.auties00.cobalt.telemetry.log.LogRedactable;
 import com.github.auties00.cobalt.wire.linked.device.identity.ADVSignedDeviceIdentity;
@@ -20,6 +22,7 @@ import it.auties.protobuf.model.ProtobufType;
 import java.lang.System.Logger.Level;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.Objects;
@@ -33,6 +36,7 @@ import java.util.concurrent.ConcurrentHashMap.KeySetView;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicLong;
 
+import static java.util.Objects.requireNonNullElse;
 import static java.util.Objects.requireNonNullElseGet;
 
 /**
@@ -159,6 +163,24 @@ public final class ProtobufLinkedWhatsAppSignalStore implements LinkedWhatsAppSi
     private final ConcurrentMap<String, byte[]> baseKeysMap;
 
     /**
+     * The map of signed Kyber pre-keys, one-time and last-resort, keyed by id.
+     */
+    @ProtobufProperty(index = 17, type = ProtobufType.MAP, mapKeyType = ProtobufType.INT32, mapValueType = ProtobufType.MESSAGE)
+    private final ConcurrentMap<Integer, SignalKyberPreKeyPair> kyberPreKeysMap;
+
+    /**
+     * Whether the post-quantum pre-key upload completed since the last classic pre-key {@code SET}.
+     */
+    @ProtobufProperty(index = 18, type = ProtobufType.BOOL)
+    private boolean pqMigrated;
+
+    /**
+     * The next unreserved Kyber pre-key id.
+     */
+    @ProtobufProperty(index = 19, type = ProtobufType.INT32)
+    private Integer nextKyberPreKeyId;
+
+    /**
      * The per-remote-device counter tracking the last Signal-encrypted message sequence number
      * observed in flight; not persisted because it is reconstructed from session state on reload.
      */
@@ -218,8 +240,11 @@ public final class ProtobufLinkedWhatsAppSignalStore implements LinkedWhatsAppSi
      * @param remoteIdentitiesMap the remote-identity map, or {@code null} for an empty map
      * @param advSecretKey        the ADV secret key bytes, or {@code null}
      * @param baseKeysMap         the base-key dedup map, or {@code null} for an empty map
+     * @param kyberPreKeysMap     the Kyber pre-key map, or {@code null} for an empty map
+     * @param pqMigrated          whether the post-quantum pre-key upload completed
+     * @param nextKyberPreKeyId   the next unreserved Kyber pre-key id, or {@code null} for {@code 1}
      */
-    ProtobufLinkedWhatsAppSignalStore(Integer registrationId, SignalIdentityKeyPair noiseKeyPair, SignalIdentityKeyPair identityKeyPair, ADVSignedDeviceIdentity signedDeviceIdentity, SignalSignedKeyPair signedKeyPair, LinkedHashMap<Integer, SignalPreKeyPair> preKeysMap, UUID fdid, byte[] deviceId, UUID advertisingId, byte[] identityId, byte[] backupToken, ConcurrentMap<SignalSenderKeyName, SignalSenderKeyRecord> senderKeysMap, ConcurrentMap<SignalProtocolAddress, SignalSessionRecord> sessionsMap, ConcurrentMap<SignalProtocolAddress, SignalIdentityPublicKey> remoteIdentitiesMap, byte[] advSecretKey, ConcurrentMap<String, byte[]> baseKeysMap) {
+    ProtobufLinkedWhatsAppSignalStore(Integer registrationId, SignalIdentityKeyPair noiseKeyPair, SignalIdentityKeyPair identityKeyPair, ADVSignedDeviceIdentity signedDeviceIdentity, SignalSignedKeyPair signedKeyPair, LinkedHashMap<Integer, SignalPreKeyPair> preKeysMap, UUID fdid, byte[] deviceId, UUID advertisingId, byte[] identityId, byte[] backupToken, ConcurrentMap<SignalSenderKeyName, SignalSenderKeyRecord> senderKeysMap, ConcurrentMap<SignalProtocolAddress, SignalSessionRecord> sessionsMap, ConcurrentMap<SignalProtocolAddress, SignalIdentityPublicKey> remoteIdentitiesMap, byte[] advSecretKey, ConcurrentMap<String, byte[]> baseKeysMap, ConcurrentMap<Integer, SignalKyberPreKeyPair> kyberPreKeysMap, boolean pqMigrated, Integer nextKyberPreKeyId) {
         this.registrationId = requireNonNullElseGet(registrationId, () -> DataUtils.randomInt(16380) + 1);
         this.noiseKeyPair = requireNonNullElseGet(noiseKeyPair, SignalIdentityKeyPair::random);
         this.identityKeyPair = requireNonNullElseGet(identityKeyPair, SignalIdentityKeyPair::random);
@@ -236,6 +261,9 @@ public final class ProtobufLinkedWhatsAppSignalStore implements LinkedWhatsAppSi
         this.remoteIdentitiesMap = requireNonNullElseGet(remoteIdentitiesMap, ConcurrentHashMap::new);
         this.advSecretKey = advSecretKey;
         this.baseKeysMap = requireNonNullElseGet(baseKeysMap, ConcurrentHashMap::new);
+        this.kyberPreKeysMap = requireNonNullElseGet(kyberPreKeysMap, ConcurrentHashMap::new);
+        this.pqMigrated = pqMigrated;
+        this.nextKyberPreKeyId = requireNonNullElse(nextKyberPreKeyId, 1);
         this.identityEncryptionRange = new ConcurrentHashMap<>();
         this.encryptionSequence = new AtomicLong();
         this.usersNeedingSenderKeyRotation = ConcurrentHashMap.newKeySet();
@@ -464,6 +492,24 @@ public final class ProtobufLinkedWhatsAppSignalStore implements LinkedWhatsAppSi
         return baseKeysMap;
     }
 
+    /**
+     * Returns the live Kyber pre-key map backing this store.
+     *
+     * @return the live Kyber pre-key map
+     */
+    ConcurrentMap<Integer, SignalKyberPreKeyPair> kyberPreKeysMap() {
+        return kyberPreKeysMap;
+    }
+
+    /**
+     * Returns the next unreserved Kyber pre-key id.
+     *
+     * @return the next unreserved Kyber pre-key id
+     */
+    synchronized Integer nextKyberPreKeyId() {
+        return nextKyberPreKeyId;
+    }
+
     @Override
     public SequencedCollection<SignalPreKeyPair> preKeys() {
         return List.copyOf(preKeysMap.sequencedValues());
@@ -488,6 +534,66 @@ public final class ProtobufLinkedWhatsAppSignalStore implements LinkedWhatsAppSi
     @Override
     public boolean removePreKey(int id) {
         return preKeysMap.remove(id) != null;
+    }
+
+    @Override
+    public Optional<SignalKyberPreKeyPair> findKyberPreKeyById(Integer id) {
+        return id == null ? Optional.empty() : Optional.ofNullable(kyberPreKeysMap.get(id));
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @implNote
+     * This implementation deletes a used one-time Kyber pre-key and keeps a last-resort key, as
+     * {@code WACryptoLibrary} does with {@code shouldDeleteAfterUse}.
+     */
+    @Override
+    @WhatsAppWebExport(moduleName = "WACryptoLibrary",
+            exports = "default", adaptation = WhatsAppAdaptation.ADAPTED)
+    public void markKyberPreKeyUsed(int id) {
+        kyberPreKeysMap.computeIfPresent(id, (_, key) -> key.lastResort() ? key : null);
+    }
+
+    @Override
+    public void addKyberPreKey(SignalKyberPreKeyPair kyberPreKey) {
+        Objects.requireNonNull(kyberPreKey, "kyberPreKey cannot be null");
+        kyberPreKeysMap.put(kyberPreKey.id(), kyberPreKey);
+    }
+
+    @Override
+    public boolean removeKyberPreKey(int id) {
+        return kyberPreKeysMap.remove(id) != null;
+    }
+
+    @Override
+    @WhatsAppWebExport(moduleName = "WAWebKyberPreKeyStore",
+            exports = "loadLatestKyberLastResortKey", adaptation = WhatsAppAdaptation.ADAPTED)
+    public Optional<SignalKyberPreKeyPair> latestKyberLastResortPreKey() {
+        return kyberPreKeysMap.values()
+                .stream()
+                .filter(SignalKyberPreKeyPair::lastResort)
+                .max(Comparator.comparingLong(SignalKyberPreKeyPair::timestamp));
+    }
+
+    @Override
+    public synchronized int reserveKyberPreKeyIds(int count) {
+        if (count < 0) {
+            throw new IllegalArgumentException("count cannot be negative");
+        }
+        var first = nextKyberPreKeyId;
+        nextKyberPreKeyId = (int) (((long) first + count) % (SignalKyberPreKeyPair.MAX_ID + 1));
+        return first;
+    }
+
+    @Override
+    public boolean pqMigrated() {
+        return pqMigrated;
+    }
+
+    @Override
+    public void setPqMigrated(boolean pqMigrated) {
+        this.pqMigrated = pqMigrated;
     }
 
     /**
@@ -816,6 +922,9 @@ public final class ProtobufLinkedWhatsAppSignalStore implements LinkedWhatsAppSi
                && Objects.equals(remoteIdentitiesMap, that.remoteIdentitiesMap)
                && Objects.deepEquals(advSecretKey, that.advSecretKey)
                && Objects.equals(baseKeysMap, that.baseKeysMap)
+               && Objects.equals(kyberPreKeysMap, that.kyberPreKeysMap)
+               && pqMigrated == that.pqMigrated
+               && Objects.equals(nextKyberPreKeyId, that.nextKyberPreKeyId)
                && Objects.equals(identityEncryptionRange, that.identityEncryptionRange)
                && encryptionSequence.get() == that.encryptionSequence.get()
                && Objects.equals(usersNeedingSenderKeyRotation, that.usersNeedingSenderKeyRotation)
@@ -828,7 +937,7 @@ public final class ProtobufLinkedWhatsAppSignalStore implements LinkedWhatsAppSi
         return Objects.hash(registrationId, noiseKeyPair, identityKeyPair, signedDeviceIdentity, signedKeyPair,
                 preKeysMap, fdid, Arrays.hashCode(deviceId), advertisingId, Arrays.hashCode(identityId),
                 Arrays.hashCode(backupToken), senderKeysMap, sessionsMap, remoteIdentitiesMap,
-                Arrays.hashCode(advSecretKey), baseKeysMap, identityEncryptionRange,
+                Arrays.hashCode(advSecretKey), baseKeysMap, kyberPreKeysMap, pqMigrated, nextKyberPreKeyId, identityEncryptionRange,
                 encryptionSequence.get(), usersNeedingSenderKeyRotation, unconfirmedIdentityChanges,
                 groupSenderKeyDistribution);
     }

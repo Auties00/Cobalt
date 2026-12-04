@@ -120,6 +120,7 @@ final class PeerMessageSender extends MessageSender<ChatMessageInfo> {
                 .description("enc")
                 .attribute("v", String.valueOf(MessageEncryption.CIPHERTEXT_VERSION))
                 .attribute("type", payload.type().protocolValue())
+                .attribute("session_type", payload.sessionType())
                 .content(payload.ciphertext())
                 .build();
 

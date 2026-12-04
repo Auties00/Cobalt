@@ -8,6 +8,8 @@ import com.github.auties00.cobalt.stream.SocketStreamHandler;
 import com.github.auties00.cobalt.ack.AckClass;
 import com.github.auties00.cobalt.ack.AckSender;
 import com.github.auties00.cobalt.client.linked.LinkedWhatsAppClient;
+import com.github.auties00.cobalt.device.key.DeviceKyberPreKeyUtils;
+import com.github.auties00.cobalt.props.ABPropsService;
 import com.github.auties00.cobalt.listener.MessageStatusListener;
 import com.github.auties00.cobalt.message.MessageService;
 import com.github.auties00.cobalt.meta.annotation.WhatsAppWebExport;
@@ -137,6 +139,11 @@ public final class MessageReceiptStreamHandler extends SocketStreamHandler.Concu
     private final AckSender ackSender;
 
     /**
+     * The AB props service read for the post-quantum retry key gate.
+     */
+    private final ABPropsService abPropsService;
+
+    /**
      * Constructs a new {@link MessageReceiptStreamHandler} bound to the
      * given collaborators.
      *
@@ -148,12 +155,15 @@ public final class MessageReceiptStreamHandler extends SocketStreamHandler.Concu
      *                       commits receipt-related WAM events
      * @param ackSender      the non-{@code null} ack sender used for the
      *                       outbound {@code <ack class="receipt">} stanza
+     * @param abPropsService the AB props service read for the post-quantum
+     *                       retry key gate
      */
-    public MessageReceiptStreamHandler(LinkedWhatsAppClient whatsapp, MessageService messageService, WamService wamService, AckSender ackSender) {
+    public MessageReceiptStreamHandler(LinkedWhatsAppClient whatsapp, MessageService messageService, WamService wamService, AckSender ackSender, ABPropsService abPropsService) {
         this.whatsapp = whatsapp;
         this.messageService = messageService;
         this.wamService = wamService;
         this.ackSender = ackSender;
+        this.abPropsService = abPropsService;
     }
 
     /**
@@ -596,7 +606,7 @@ public final class MessageReceiptStreamHandler extends SocketStreamHandler.Concu
             return;
         }
 
-        processRetryKeyBundle(stanza, requester);
+        processRetryKeyBundle(stanza, requester, from != null && (from.hasUserServer() || from.hasLidServer()) && !from.isBot());
         if (originalId == null) {
             return;
         }
@@ -751,10 +761,13 @@ public final class MessageReceiptStreamHandler extends SocketStreamHandler.Concu
      * @param stanza         the retry receipt stanza
      * @param remoteDevice the remote device JID extracted from
      *                     {@code participant ?? from}
+     * @param oneToOne     whether the retry receipt comes from a one-to-one chat
      */
     @WhatsAppWebExport(moduleName = "WAWebRetryRequestParser",
             exports = "default", adaptation = WhatsAppAdaptation.ADAPTED)
-    private void processRetryKeyBundle(Stanza stanza, Jid remoteDevice) {
+    @WhatsAppWebExport(moduleName = "WAWebProcessRetryKeyBundle",
+            exports = "processKeyBundle", adaptation = WhatsAppAdaptation.ADAPTED)
+    private void processRetryKeyBundle(Stanza stanza, Jid remoteDevice, boolean oneToOne) {
         if (remoteDevice == null) {
             return;
         }
@@ -808,6 +821,14 @@ public final class MessageReceiptStreamHandler extends SocketStreamHandler.Concu
                     builder.preKeyId(preKeyId);
                     builder.preKeyPublic(preKeyValue);
                 }
+            }
+
+            if (oneToOne
+                    && !remoteDevice.isBot()
+                    && !remoteDevice.hasHostedServer()
+                    && !remoteDevice.hasHostedLidServer()
+                    && DeviceKyberPreKeyUtils.isPq1on1MessageEnabled(abPropsService)) {
+                DeviceKyberPreKeyUtils.parse(keysNode, builder);
             }
 
             var sessionCipher = new SignalSessionCipher(whatsapp.store().signalStore());

@@ -383,7 +383,7 @@ public final class MessageStreamHandler extends SocketStreamHandler.Ordered {
     ) {
         this.whatsapp = whatsapp;
         this.messageService = Objects.requireNonNull(messageService, "messageService cannot be null");
-        this.receiptHandler = new MessageReceiptHandler(whatsapp);
+        this.receiptHandler = new MessageReceiptHandler(whatsapp, abPropsService);
         this.snapshotRecoveryService = Objects.requireNonNull(snapshotRecoveryService, "snapshotRecoveryService cannot be null");
         this.syncKeyRotationService = Objects.requireNonNull(webAppStateService, "webAppStateService cannot be null").syncKeyRotationService();
         this.lidMigrationService = Objects.requireNonNull(lidMigrationService, "lidMigrationService cannot be null");

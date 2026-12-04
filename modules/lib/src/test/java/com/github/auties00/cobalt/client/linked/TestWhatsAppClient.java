@@ -478,6 +478,16 @@ public final class TestWhatsAppClient implements LinkedWhatsAppClient {
     }
 
     @Override
+    public void sendPQPreKeys() {
+        throw new UnsupportedOperationException("TestWhatsAppClient: sendPQPreKeys() is not stubbed");
+    }
+
+    @Override
+    public void replenishPQPreKeys() {
+        throw new UnsupportedOperationException("TestWhatsAppClient: replenishPQPreKeys() is not stubbed");
+    }
+
+    @Override
     public void sendReceipt(String id, JidProvider fromProvider, String type) {
         throw new UnsupportedOperationException("TestWhatsAppClient: sendReceipt(..) is not stubbed");
     }

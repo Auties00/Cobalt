@@ -1,6 +1,8 @@
 package com.github.auties00.cobalt.message.receipt;
 
 import com.github.auties00.cobalt.client.linked.LinkedWhatsAppClient;
+import com.github.auties00.cobalt.device.key.DeviceKyberPreKeyUtils;
+import com.github.auties00.cobalt.props.ABPropsService;
 import com.github.auties00.cobalt.exception.linked.WhatsAppMessageException;
 import com.github.auties00.cobalt.telemetry.log.Log;
 import com.github.auties00.cobalt.message.receive.stanza.MessageReceiveStanza;
@@ -80,19 +82,26 @@ public final class MessageReceiptHandler {
     private final LinkedWhatsAppStore store;
 
     /**
+     * Holds the AB props service read for the post-quantum retry key gate.
+     */
+    private final ABPropsService abPropsService;
+
+    /**
      * Constructs a receipt handler bound to the given client.
      * <p>
      * The store is read from {@link LinkedWhatsAppClient#store()} so no separate store argument is
      * required.
      *
-     * @param client the client used to dispatch receipt stanzas
-     * @throws NullPointerException if {@code client} is {@code null}
+     * @param client         the client used to dispatch receipt stanzas
+     * @param abPropsService the AB props service read for the post-quantum retry key gate
+     * @throws NullPointerException if any argument is {@code null}
      */
     @WhatsAppWebExport(moduleName = "WAWebHandleMsgSendReceipt", exports = "sendReceipt",
             adaptation = WhatsAppAdaptation.ADAPTED)
-    public MessageReceiptHandler(LinkedWhatsAppClient client) {
+    public MessageReceiptHandler(LinkedWhatsAppClient client, ABPropsService abPropsService) {
         this.client = Objects.requireNonNull(client, "client cannot be null");
         this.store = client.store();
+        this.abPropsService = Objects.requireNonNull(abPropsService, "abPropsService cannot be null");
     }
 
     /**
@@ -212,7 +221,7 @@ public final class MessageReceiptHandler {
                 .build();
 
         var keysNode = retryCount >= RETRY_KEY_BUNDLE_THRESHOLD
-                ? buildKeyBundleNode()
+                ? buildKeyBundleNode(isOneToOneRetryTarget(from))
                 : null;
 
         Jid toJid;
@@ -383,7 +392,9 @@ public final class MessageReceiptHandler {
      * <p>
      * The bundle includes the registered prekey type, the local identity key, a one-time
      * prekey, the signed prekey, and the ADV-signed device identity; the sender uses these
-     * to install a fresh Signal session before re-encrypting.
+     * to install a fresh Signal session before re-encrypting. For a one-to-one peer, while the
+     * {@code pq_1on1_message_enabled} gate is on and the Kyber pre-key upload has completed, the
+     * latest last-resort Kyber pre-key is added as {@code <pqkey>} so the sender can use PQXDH.
      *
      * @implNote
      * This implementation lazily provisions a one-time prekey when the local store has none:
@@ -392,11 +403,12 @@ public final class MessageReceiptHandler {
      * logged and the method returns {@code null} so the retry receipt still goes out without
      * the bundle.
      *
+     * @param oneToOne whether the retry receipt goes to a one-to-one peer
      * @return the {@code <keys>} stanza, or {@code null} when the bundle cannot be built
      */
     @WhatsAppWebExport(moduleName = "WAWebSendRetryReceiptJob", exports = "sendRetryReceipt",
             adaptation = WhatsAppAdaptation.DIRECT)
-    private Stanza buildKeyBundleNode() {
+    private Stanza buildKeyBundleNode(boolean oneToOne) {
         try {
             var preKey = store.signalStore().hasPreKeys()
                     ? store.signalStore().preKeys().getFirst()
@@ -453,9 +465,19 @@ public final class MessageReceiptHandler {
                             .build())
                     .orElse(null);
 
+            Stanza pqKeyNode = null;
+            if (oneToOne
+                    && DeviceKyberPreKeyUtils.isPq1on1MessageEnabled(abPropsService)
+                    && store.signalStore().pqMigrated()) {
+                pqKeyNode = store.signalStore()
+                        .latestKyberLastResortPreKey()
+                        .map(key -> DeviceKyberPreKeyUtils.encode("pqkey", key))
+                        .orElse(null);
+            }
+
             return new StanzaBuilder()
                     .description("keys")
-                    .content(typeNode, identityNode, preKeyNode, skeyNode, deviceIdentityNode)
+                    .content(typeNode, identityNode, preKeyNode, skeyNode, pqKeyNode, deviceIdentityNode)
                     .build();
         } catch (Exception e) {
             if (Log.WARNING) {
@@ -463,6 +485,24 @@ public final class MessageReceiptHandler {
             }
             return null;
         }
+    }
+
+    /**
+     * Returns whether a retry receipt goes to a one-to-one peer other than this account.
+     *
+     * @param to the retry receipt target
+     * @return whether the target is a non-bot user other than this account
+     */
+    @WhatsAppWebExport(moduleName = "WAWebSendRetryReceiptJob", exports = "sendRetryReceipt",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    private boolean isOneToOneRetryTarget(Jid to) {
+        if (!(to.hasUserServer() || to.hasLidServer()) || to.isBot()) {
+            return false;
+        }
+        var target = to.withoutData();
+        var account = store.accountStore();
+        return account.jid().map(own -> !own.withoutData().equals(target)).orElse(true)
+               && account.lid().map(own -> !own.withoutData().equals(target)).orElse(true);
     }
 
     /**

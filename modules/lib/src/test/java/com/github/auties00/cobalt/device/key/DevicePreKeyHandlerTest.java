@@ -2,6 +2,7 @@ package com.github.auties00.cobalt.device.key;
 
 import com.github.auties00.cobalt.client.linked.TestWhatsAppClient;
 import com.github.auties00.cobalt.device.DeviceFixtures;
+import com.github.auties00.cobalt.props.TestABPropsService;
 import com.github.auties00.cobalt.wire.core.jid.Jid;
 import com.github.auties00.cobalt.stanza.model.Stanza;
 import com.github.auties00.libsignal.SignalSessionCipher;
@@ -51,7 +52,7 @@ class DevicePreKeyHandlerTest {
         var store = DeviceFixtures.temporaryStore(SELF_PN, SELF_LID);
         var client = TestWhatsAppClient.create().withStore(store);
         var sessionCipher = new SignalSessionCipher(store.signalStore());
-        var handler = new DevicePreKeyHandler(client, sessionCipher);
+        var handler = new DevicePreKeyHandler(client, sessionCipher, TestABPropsService.builder().build());
 
         var depleted = handler.ensureSessions(List.of());
         assertEquals(0, depleted, "empty input is a no-op");

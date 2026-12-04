@@ -269,6 +269,7 @@ public final class ChatFanoutStanza {
                 .description("enc")
                 .attribute("v", String.valueOf(MessageEncryption.CIPHERTEXT_VERSION))
                 .attribute("type", payload.type().protocolValue())
+                .attribute("session_type", payload.sessionType())
                 .attribute("mediatype", mediaType)
                 .attribute("decrypt-fail", decryptFail)
                 .attribute("native_flow_name", nativeFlowName)

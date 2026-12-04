@@ -13,6 +13,7 @@ import com.github.auties00.cobalt.listener.linked.LinkedNewslettersListener;
 import com.github.auties00.cobalt.listener.linked.LinkedStatusListener;
 import com.github.auties00.cobalt.client.linked.LinkedWhatsAppClientType;
 import com.github.auties00.cobalt.device.DeviceService;
+import com.github.auties00.cobalt.device.key.DeviceKyberPreKeyUtils;
 import com.github.auties00.cobalt.exception.WhatsAppException;
 import com.github.auties00.cobalt.exception.linked.WhatsAppFacebookGraphQlException;
 import com.github.auties00.cobalt.exception.linked.WhatsAppServerRuntimeException;
@@ -343,6 +344,8 @@ public final class SuccessStreamHandler extends SocketStreamHandler.Concurrent {
 
         uploadInitialPreKeysIfNeeded();
 
+        uploadPQPreKeysIfNeeded();
+
         whatsapp.enableActiveMode();
 
         whatsapp.editPresence(ContactStatus.AVAILABLE);
@@ -656,6 +659,31 @@ public final class SuccessStreamHandler extends SocketStreamHandler.Concurrent {
                         "initial pre-key upload after pairing failed", throwable);
             }
         }
+    }
+
+    /**
+     * Starts the Kyber pre-key upload on a virtual thread when the post-quantum upload is enabled.
+     *
+     * @implNote WA Web registers the equivalent upload as the {@code PQKeyUpload} passive task and
+     * skips it when the classic upload failed; Cobalt starts it after the inline classic upload and
+     * lets {@link LinkedWhatsAppClient#sendPQPreKeys()} skip an already completed upload.
+     */
+    @WhatsAppWebExport(moduleName = "WAWebRegisterPassiveTasks",
+            exports = "registerPassiveTaskForStartUp", adaptation = WhatsAppAdaptation.ADAPTED)
+    private void uploadPQPreKeysIfNeeded() {
+        if (!whatsapp.store().signalStore().hasPreKeys()
+                || !DeviceKyberPreKeyUtils.isPqKeysUploadEnabled(abPropsService)) {
+            return;
+        }
+        Thread.startVirtualThread(() -> {
+            try {
+                whatsapp.sendPQPreKeys();
+            } catch (Throwable throwable) {
+                if (Log.WARNING) {
+                    LOGGER.log(Level.WARNING, "Kyber pre-key upload failed", throwable);
+                }
+            }
+        });
     }
 
     /**
