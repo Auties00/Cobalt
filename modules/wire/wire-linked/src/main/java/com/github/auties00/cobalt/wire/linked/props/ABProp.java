@@ -78,18 +78,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp SMB_COLLECTIONS_ENABLED = new ABProp(451, "false", "true");
 
     /**
+     * The {@code joinable_client_poll_interval_min} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: joinable_client_poll_interval_min:[522,"int",0,5]
+     */
+    public static final ABProp JOINABLE_CLIENT_POLL_INTERVAL_MIN = new ABProp(522, "0", "5");
+
+    /**
      * The {@code disappearing_mode} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: disappearing_mode:[536,"bool",!1,!1]
      */
     public static final ABProp DISAPPEARING_MODE = new ABProp(536, "false", "false");
-
-    /**
-     * The {@code group_catch_up} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: group_catch_up:[559,"bool",!1,!1]
-     */
-    public static final ABProp GROUP_CATCH_UP = new ABProp(559, "false", "false");
 
     /**
      * The {@code web_abprop_drop_full_history_sync} AB prop.
@@ -127,13 +127,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_ABPROP_COLLECTIONS_NUX_BANNER = new ABProp(741, "false", "false");
 
     /**
-     * The {@code adv_v2_m4_m5} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: adv_v2_m4_m5:[753,"bool",!1,!1]
-     */
-    public static final ABProp ADV_V2_M4_M5 = new ABProp(753, "false", "false");
-
-    /**
      * The {@code web_abprop_business_profile_refresh_linked_account_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_abprop_business_profile_refresh_linked_account_enabled:[764,"bool",!1,!1]
@@ -160,13 +153,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_abprop_direct_connection_md:[869,"bool",!1,!0]
      */
     public static final ABProp WEB_ABPROP_DIRECT_CONNECTION_MD = new ABProp(869, "false", "true");
-
-    /**
-     * The {@code web_status_psa} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_psa:[873,"bool",!1,!1]
-     */
-    public static final ABProp WEB_STATUS_PSA = new ABProp(873, "false", "false");
 
     /**
      * The {@code tos_client_state_fetch_enabled} AB prop.
@@ -302,13 +288,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp DEV_PROP_FLOAT = new ABProp(1067, "0", "0");
 
     /**
-     * The {@code web_send_invisible_msg_min_group_size} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_send_invisible_msg_min_group_size:[1100,"int",128,128]
-     */
-    public static final ABProp WEB_SEND_INVISIBLE_MSG_MIN_GROUP_SIZE = new ABProp(1100, "128", "128");
-
-    /**
      * The {@code lthash_check_hours} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: lthash_check_hours:[1104,"int",0,0]
@@ -365,13 +344,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp ORDER_DETAILS_CUSTOM_ITEM_ENABLED = new ABProp(1176, "false", "true");
 
     /**
-     * The {@code admin_revoke_receiver} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: admin_revoke_receiver:[1177,"bool",!1,!0]
-     */
-    public static final ABProp ADMIN_REVOKE_RECEIVER = new ABProp(1177, "false", "true");
-
-    /**
      * The {@code order_management_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: order_management_enabled:[1188,"bool",!1,!1]
@@ -388,9 +360,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code smb_ecommerce_compliance_india_m4_5} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_ecommerce_compliance_india_m4_5:[1192,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_ecommerce_compliance_india_m4_5:[1192,"bool",!1,!1]
      */
-    public static final ABProp SMB_ECOMMERCE_COMPLIANCE_INDIA_M4_5 = new ABProp(1192, "false", "true");
+    public static final ABProp SMB_ECOMMERCE_COMPLIANCE_INDIA_M4_5 = new ABProp(1192, "false", "false");
 
     /**
      * The {@code smb_hide_unsupported_currency_price} AB prop.
@@ -430,9 +402,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code smart_filters_enabled_consumer} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smart_filters_enabled_consumer:[1287,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smart_filters_enabled_consumer:[1287,"bool",!1,!1]
      */
-    public static final ABProp SMART_FILTERS_ENABLED_CONSUMER = new ABProp(1287, "false", "true");
+    public static final ABProp SMART_FILTERS_ENABLED_CONSUMER = new ABProp(1287, "false", "false");
 
     /**
      * The {@code group_size_limit} AB prop.
@@ -491,6 +463,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp POLL_OPTION_COUNT = new ABProp(1408, "12", "12");
 
     /**
+     * The {@code poll_cleanup_days} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_cleanup_days:[1410,"int",31,31]
+     */
+    public static final ABProp POLL_CLEANUP_DAYS = new ABProp(1410, "31", "31");
+
+    /**
      * The {@code heartbeat_interval_s} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: heartbeat_interval_s:[1430,"int",10,5]
@@ -503,13 +482,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: interactive_response_message_killswitch:[1435,"bool",!1,!1]
      */
     public static final ABProp INTERACTIVE_RESPONSE_MESSAGE_KILLSWITCH = new ABProp(1435, "false", "false");
-
-    /**
-     * The {@code interactive_response_message_native_flow_killswitch} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: interactive_response_message_native_flow_killswitch:[1436,"bool",!1,!1]
-     */
-    public static final ABProp INTERACTIVE_RESPONSE_MESSAGE_NATIVE_FLOW_KILLSWITCH = new ABProp(1436, "false", "false");
 
     /**
      * The {@code web_syncd_max_mutations_to_process_during_resume} AB prop.
@@ -554,13 +526,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp ORDER_DETAILS_QUICK_PAY = new ABProp(1600, "{\"allowed_product_type\":\"none\"}", "{\"allowed_product_type\":\"none\"}");
 
     /**
-     * The {@code reactions_chat_preview} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: reactions_chat_preview:[1605,"bool",!1,!0]
-     */
-    public static final ABProp REACTIONS_CHAT_PREVIEW = new ABProp(1605, "false", "true");
-
-    /**
      * The {@code chatlist_filters_v1} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: chatlist_filters_v1:[1608,"bool",!1,!1]
@@ -591,9 +556,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code wa_ctwa_log_user_journey_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_ctwa_log_user_journey_enabled:[1681,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_ctwa_log_user_journey_enabled:[1681,"bool",!1,!1]
      */
-    public static final ABProp WA_CTWA_LOG_USER_JOURNEY_ENABLED = new ABProp(1681, "false", "true");
+    public static final ABProp WA_CTWA_LOG_USER_JOURNEY_ENABLED = new ABProp(1681, "false", "false");
 
     /**
      * The {@code order_details_total_maximum_value} AB prop.
@@ -629,13 +594,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_abprop_core_wam_runtime:[1753,"bool",!1,!1]
      */
     public static final ABProp WEB_ABPROP_CORE_WAM_RUNTIME = new ABProp(1753, "false", "false");
-
-    /**
-     * The {@code smb_phase_out_not_a_business_V2} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_phase_out_not_a_business_V2:[1771,"bool",!1,!0]
-     */
-    public static final ABProp SMB_PHASE_OUT_NOT_A_BUSINESS_V2 = new ABProp(1771, "false", "true");
 
     /**
      * The {@code web_offline_resume_qpl_enabled} AB prop.
@@ -745,23 +703,16 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code web_ptt_streamer_upload} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_ptt_streamer_upload:[1902,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_ptt_streamer_upload:[1902,"bool",!1,!1]
      */
-    public static final ABProp WEB_PTT_STREAMER_UPLOAD = new ABProp(1902, "false", "true");
+    public static final ABProp WEB_PTT_STREAMER_UPLOAD = new ABProp(1902, "false", "false");
 
     /**
      * The {@code smb_temp_cover_photo_privacy_messaging} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_temp_cover_photo_privacy_messaging:[1913,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_temp_cover_photo_privacy_messaging:[1913,"bool",!1,!1]
      */
-    public static final ABProp SMB_TEMP_COVER_PHOTO_PRIVACY_MESSAGING = new ABProp(1913, "false", "true");
-
-    /**
-     * The {@code web_send_invisible_msg_max_group_size} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_send_invisible_msg_max_group_size:[1945,"int",1024,1024]
-     */
-    public static final ABProp WEB_SEND_INVISIBLE_MSG_MAX_GROUP_SIZE = new ABProp(1945, "1024", "1024");
+    public static final ABProp SMB_TEMP_COVER_PHOTO_PRIVACY_MESSAGING = new ABProp(1913, "false", "false");
 
     /**
      * The {@code smb_multi_device_message_attribution_enabled} AB prop.
@@ -829,9 +780,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code web_link_preview_sync_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_link_preview_sync_enabled:[2156,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_link_preview_sync_enabled:[2156,"bool",!1,!1]
      */
-    public static final ABProp WEB_LINK_PREVIEW_SYNC_ENABLED = new ABProp(2156, "false", "true");
+    public static final ABProp WEB_LINK_PREVIEW_SYNC_ENABLED = new ABProp(2156, "false", "false");
 
     /**
      * The {@code smb_ctwa_billing_enabled} AB prop.
@@ -1086,6 +1037,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp SUPPORTS_KEEP_IN_CHAT_IN_CAG = new ABProp(2844, "true", "true");
 
     /**
+     * The {@code unify_end_call_events} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: unify_end_call_events:[2856,"bool",!1,!1]
+     */
+    public static final ABProp UNIFY_END_CALL_EVENTS = new ABProp(2856, "false", "false");
+
+    /**
      * The {@code utm_tracking_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: utm_tracking_enabled:[2895,"bool",!1,!1]
@@ -1116,9 +1074,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code smb_md_agent_chat_assignment_notifications_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_md_agent_chat_assignment_notifications_enabled:[2908,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_md_agent_chat_assignment_notifications_enabled:[2908,"bool",!1,!1]
      */
-    public static final ABProp SMB_MD_AGENT_CHAT_ASSIGNMENT_NOTIFICATIONS_ENABLED = new ABProp(2908, "false", "true");
+    public static final ABProp SMB_MD_AGENT_CHAT_ASSIGNMENT_NOTIFICATIONS_ENABLED = new ABProp(2908, "false", "false");
 
     /**
      * The {@code call_admin_version} AB prop.
@@ -1224,6 +1182,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: external_beta_can_join:[3081,"bool",!1,!0]
      */
     public static final ABProp EXTERNAL_BETA_CAN_JOIN = new ABProp(3081, "false", "true");
+
+    /**
+     * The {@code security_fixes_bitmap} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: security_fixes_bitmap:[3094,"int",0,0]
+     */
+    public static final ABProp SECURITY_FIXES_BITMAP = new ABProp(3094, "0", "0");
 
     /**
      * The {@code wa_ctwa_web_entrypoint_home_header_dropdown_enabled} AB prop.
@@ -1333,9 +1298,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code default_video_limit_mb} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: default_video_limit_mb:[3185,"int",16,64]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: default_video_limit_mb:[3185,"int",16,16]
      */
-    public static final ABProp DEFAULT_VIDEO_LIMIT_MB = new ABProp(3185, "16", "64");
+    public static final ABProp DEFAULT_VIDEO_LIMIT_MB = new ABProp(3185, "16", "16");
 
     /**
      * The {@code web_image_max_hd_edge} AB prop.
@@ -1343,6 +1308,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_image_max_hd_edge:[3204,"int",2560,2560]
      */
     public static final ABProp WEB_IMAGE_MAX_HD_EDGE = new ABProp(3204, "2560", "2560");
+
+    /**
+     * The {@code device_switching_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: device_switching_enabled:[3205,"bool",!1,!1]
+     */
+    public static final ABProp DEVICE_SWITCHING_ENABLED = new ABProp(3205, "false", "false");
 
     /**
      * The {@code extensions_user_report_store_max_data_exchanges_per_session} AB prop.
@@ -1464,25 +1436,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_CTWA_WEB_ENTRYPOINT_MANAGE_ADS_HOME_HEADER_DROPDOWN_ENABLED = new ABProp(3376, "false", "false");
 
     /**
-     * The {@code group_join_request_can_view_optional_message} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: group_join_request_can_view_optional_message:[3383,"bool",!1,!1]
-     */
-    public static final ABProp GROUP_JOIN_REQUEST_CAN_VIEW_OPTIONAL_MESSAGE = new ABProp(3383, "false", "false");
-
-    /**
-     * The {@code group_join_request_can_send_optional_message} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: group_join_request_can_send_optional_message:[3384,"bool",!1,!1]
-     */
-    public static final ABProp GROUP_JOIN_REQUEST_CAN_SEND_OPTIONAL_MESSAGE = new ABProp(3384, "false", "false");
-
-    /**
      * The {@code smb_project_waldo_set_price_tier_biz_profile_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_project_waldo_set_price_tier_biz_profile_enabled:[3467,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_project_waldo_set_price_tier_biz_profile_enabled:[3467,"bool",!1,!1]
      */
-    public static final ABProp SMB_PROJECT_WALDO_SET_PRICE_TIER_BIZ_PROFILE_ENABLED = new ABProp(3467, "false", "true");
+    public static final ABProp SMB_PROJECT_WALDO_SET_PRICE_TIER_BIZ_PROFILE_ENABLED = new ABProp(3467, "false", "false");
 
     /**
      * The {@code ptv_autoplay_enabled} AB prop.
@@ -1497,6 +1455,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: ptv_autoplay_loop_limit:[3483,"int",3,3]
      */
     public static final ABProp PTV_AUTOPLAY_LOOP_LIMIT = new ABProp(3483, "3", "3");
+
+    /**
+     * The {@code youtube_inline_playback_killswitch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: youtube_inline_playback_killswitch:[3522,"bool",!1,!1]
+     */
+    public static final ABProp YOUTUBE_INLINE_PLAYBACK_KILLSWITCH = new ABProp(3522, "false", "false");
 
     /**
      * The {@code qp_campaign_client_enabled} AB prop.
@@ -1543,16 +1508,16 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code default_status_media_limit_mb} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: default_status_media_limit_mb:[3659,"int",16,64]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: default_status_media_limit_mb:[3659,"int",16,16]
      */
-    public static final ABProp DEFAULT_STATUS_MEDIA_LIMIT_MB = new ABProp(3659, "16", "64");
+    public static final ABProp DEFAULT_STATUS_MEDIA_LIMIT_MB = new ABProp(3659, "16", "16");
 
     /**
      * The {@code default_media_limit_mb} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: default_media_limit_mb:[3660,"int",16,64]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: default_media_limit_mb:[3660,"int",16,16]
      */
-    public static final ABProp DEFAULT_MEDIA_LIMIT_MB = new ABProp(3660, "16", "64");
+    public static final ABProp DEFAULT_MEDIA_LIMIT_MB = new ABProp(3660, "16", "16");
 
     /**
      * The {@code service_improvement_opt_out_flag} AB prop.
@@ -1609,13 +1574,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: report_to_admin_enabled:[3696,"bool",!1,!0]
      */
     public static final ABProp REPORT_TO_ADMIN_ENABLED = new ABProp(3696, "false", "true");
-
-    /**
-     * The {@code quick_promotion_banner_client_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: quick_promotion_banner_client_enabled:[3712,"bool",!1,!1]
-     */
-    public static final ABProp QUICK_PROMOTION_BANNER_CLIENT_ENABLED = new ABProp(3712, "false", "false");
 
     /**
      * The {@code web_message_processing_cache_size} AB prop.
@@ -1744,6 +1702,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp BONSAI_ENABLED = new ABProp(4010, "false", "false");
 
     /**
+     * The {@code cloud_api_calling_alpha_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: cloud_api_calling_alpha_ui_enabled:[4067,"int",0,2]
+     */
+    public static final ABProp CLOUD_API_CALLING_ALPHA_UI_ENABLED = new ABProp(4067, "0", "2");
+
+    /**
      * The {@code ugc_participant_limit} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ugc_participant_limit:[4118,"int",5,5]
@@ -1809,9 +1774,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code recommended_channels_background_refresh} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: recommended_channels_background_refresh:[4309,"int",14400000,1800000]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: recommended_channels_background_refresh:[4309,"int",14400000,14400000]
      */
-    public static final ABProp RECOMMENDED_CHANNELS_BACKGROUND_REFRESH = new ABProp(4309, "14400000", "1800000");
+    public static final ABProp RECOMMENDED_CHANNELS_BACKGROUND_REFRESH = new ABProp(4309, "14400000", "14400000");
 
     /**
      * The {@code privacy_tips_killswitch} AB prop.
@@ -1826,13 +1791,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: channel_pull_message_updates_threshold_seconds:[4326,"int",120,120]
      */
     public static final ABProp CHANNEL_PULL_MESSAGE_UPDATES_THRESHOLD_SECONDS = new ABProp(4326, "120", "120");
-
-    /**
-     * The {@code web_otp_copy_code_disabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_otp_copy_code_disabled:[4330,"bool",!1,!1]
-     */
-    public static final ABProp WEB_OTP_COPY_CODE_DISABLED = new ABProp(4330, "false", "false");
 
     /**
      * The {@code channel_forward_to_chat_enabled} AB prop.
@@ -1861,13 +1819,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: history_sync_on_demand_cooldown_sec:[4365,"int",7200,7200]
      */
     public static final ABProp HISTORY_SYNC_ON_DEMAND_COOLDOWN_SEC = new ABProp(4365, "7200", "7200");
-
-    /**
-     * The {@code flattened_reactions_collection} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: flattened_reactions_collection:[4390,"bool",!1,!1]
-     */
-    public static final ABProp FLATTENED_REACTIONS_COLLECTION = new ABProp(4390, "false", "false");
 
     /**
      * The {@code bonsai_ptt_enabled} AB prop.
@@ -1914,9 +1865,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code in_app_comms_manage_ads_web_banner_campaign_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: in_app_comms_manage_ads_web_banner_campaign_enabled:[4542,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: in_app_comms_manage_ads_web_banner_campaign_enabled:[4542,"bool",!1,!1]
      */
-    public static final ABProp IN_APP_COMMS_MANAGE_ADS_WEB_BANNER_CAMPAIGN_ENABLED = new ABProp(4542, "false", "true");
+    public static final ABProp IN_APP_COMMS_MANAGE_ADS_WEB_BANNER_CAMPAIGN_ENABLED = new ABProp(4542, "false", "false");
 
     /**
      * The {@code add_member_system_message} AB prop.
@@ -1956,9 +1907,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code carousel_message_client_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: carousel_message_client_enabled:[4668,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: carousel_message_client_enabled:[4668,"bool",!1,!1]
      */
-    public static final ABProp CAROUSEL_MESSAGE_CLIENT_ENABLED = new ABProp(4668, "false", "true");
+    public static final ABProp CAROUSEL_MESSAGE_CLIENT_ENABLED = new ABProp(4668, "false", "false");
 
     /**
      * The {@code web_internal_in_app_bug_reporting_enable} AB prop.
@@ -2010,18 +1961,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp BONSAI_TI_TIMEOUT_DURATION_MS = new ABProp(4736, "10000", "10000");
 
     /**
-     * The {@code username_creation} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: username_creation:[4745,"bool",!1,!1]
-     */
-    public static final ABProp USERNAME_CREATION = new ABProp(4745, "false", "false");
-
-    /**
      * The {@code username_contact_display} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: username_contact_display:[4746,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_contact_display:[4746,"bool",!0,!0]
      */
-    public static final ABProp USERNAME_CONTACT_DISPLAY = new ABProp(4746, "false", "false");
+    public static final ABProp USERNAME_CONTACT_DISPLAY = new ABProp(4746, "true", "true");
 
     /**
      * The {@code channels_send_view_receipt_enabled} AB prop.
@@ -2036,6 +1980,20 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: in_app_support_capi_number_prefixes:[4799,"string","155178684","155178684"]
      */
     public static final ABProp IN_APP_SUPPORT_CAPI_NUMBER_PREFIXES = new ABProp(4799, "155178684", "155178684");
+
+    /**
+     * The {@code enable_uwp_share_any_window} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_uwp_share_any_window:[4801,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_UWP_SHARE_ANY_WINDOW = new ABProp(4801, "false", "false");
+
+    /**
+     * The {@code enable_cached_media_manager} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_cached_media_manager:[4812,"bool",!0,!0]
+     */
+    public static final ABProp ENABLE_CACHED_MEDIA_MANAGER = new ABProp(4812, "true", "true");
 
     /**
      * The {@code low_cache_hit_rate_media_types} AB prop.
@@ -2089,16 +2047,16 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code enable_spam_report_iq_with_privacy_token} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_spam_report_iq_with_privacy_token:[4991,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_spam_report_iq_with_privacy_token:[4991,"bool",!1,!1]
      */
-    public static final ABProp ENABLE_SPAM_REPORT_IQ_WITH_PRIVACY_TOKEN = new ABProp(4991, "false", "true");
+    public static final ABProp ENABLE_SPAM_REPORT_IQ_WITH_PRIVACY_TOKEN = new ABProp(4991, "false", "false");
 
     /**
      * The {@code enable_privacy_token_with_timestamp} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_privacy_token_with_timestamp:[4992,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_privacy_token_with_timestamp:[4992,"bool",!1,!1]
      */
-    public static final ABProp ENABLE_PRIVACY_TOKEN_WITH_TIMESTAMP = new ABProp(4992, "false", "true");
+    public static final ABProp ENABLE_PRIVACY_TOKEN_WITH_TIMESTAMP = new ABProp(4992, "false", "false");
 
     /**
      * The {@code smb_labels_ctwa_data_sharing} AB prop.
@@ -2129,6 +2087,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp SMB_PREMIUM_MESSAGES_URL_CTA_ALERT_DIALOG_ENABLED = new ABProp(5044, "true", "true");
 
     /**
+     * The {@code enable_lazy_loading_of_call_view_elements} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_lazy_loading_of_call_view_elements:[5053,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_LAZY_LOADING_OF_CALL_VIEW_ELEMENTS = new ABProp(5053, "false", "false");
+
+    /**
      * The {@code pnh_cag_disable_polls_group_size} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: pnh_cag_disable_polls_group_size:[5056,"int",10000,10000]
@@ -2152,9 +2117,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code web_preload_chat_messages} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_preload_chat_messages:[5079,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_preload_chat_messages:[5079,"bool",!1,!1]
      */
-    public static final ABProp WEB_PRELOAD_CHAT_MESSAGES = new ABProp(5079, "false", "true");
+    public static final ABProp WEB_PRELOAD_CHAT_MESSAGES = new ABProp(5079, "false", "false");
 
     /**
      * The {@code web_noncritical_history_sync_message_processing_break_iteration} AB prop.
@@ -2290,6 +2255,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CHANNELS_DIRECTORY_V2_CACHE_REFRESH_INTERVAL_MS = new ABProp(5304, "1800000", "600000");
 
     /**
+     * The {@code win_call_log_send_outgoing_syncd_mutations} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_call_log_send_outgoing_syncd_mutations:[5308,"bool",!1,!0]
+     */
+    public static final ABProp WIN_CALL_LOG_SEND_OUTGOING_SYNCD_MUTATIONS = new ABProp(5308, "false", "true");
+
+    /**
      * The {@code premium_blue_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: premium_blue_enabled:[5318,"bool",!1,!1]
@@ -2309,6 +2281,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_evolve_about_send_enabled:[5347,"bool",!1,!1]
      */
     public static final ABProp WEB_EVOLVE_ABOUT_SEND_ENABLED = new ABProp(5347, "false", "false");
+
+    /**
+     * The {@code enable_turn_on_call_notification_reminders} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_turn_on_call_notification_reminders:[5360,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_TURN_ON_CALL_NOTIFICATION_REMINDERS = new ABProp(5360, "false", "false");
 
     /**
      * The {@code community_general_chat_create_enabled} AB prop.
@@ -2346,25 +2325,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_RESUME_OPTIMIZED_READ_RECEIPT_SEND_INTERVAL = new ABProp(5502, "500", "500");
 
     /**
-     * The {@code events_create} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: events_create:[5562,"bool",!0,!0]
-     */
-    public static final ABProp EVENTS_CREATE = new ABProp(5562, "true", "true");
-
-    /**
      * The {@code dm_reliability_logging} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: dm_reliability_logging:[5580,"bool",!1,!1]
      */
     public static final ABProp DM_RELIABILITY_LOGGING = new ABProp(5580, "false", "false");
-
-    /**
-     * The {@code bot_3p_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: bot_3p_enabled:[5587,"bool",!1,!0]
-     */
-    public static final ABProp BOT_3P_ENABLED = new ABProp(5587, "false", "true");
 
     /**
      * The {@code newsletter_tos_notice_id_smb_web} AB prop.
@@ -2404,9 +2369,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code channels_send_album_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_send_album_enabled:[5643,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_send_album_enabled:[5643,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_SEND_ALBUM_ENABLED = new ABProp(5643, "false", "true");
+    public static final ABProp CHANNELS_SEND_ALBUM_ENABLED = new ABProp(5643, "false", "false");
 
     /**
      * The {@code rt_receive_reporting_tag} AB prop.
@@ -2507,6 +2472,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp DATA_SHARING_TRANSPARENCY_INDICATOR_DURATION = new ABProp(5990, "604800", "604800");
 
     /**
+     * The {@code callee_accept_timeout_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: callee_accept_timeout_ms:[6007,"int",30000,30000]
+     */
+    public static final ABProp CALLEE_ACCEPT_TIMEOUT_MS = new ABProp(6007, "30000", "30000");
+
+    /**
      * The {@code unified_poll_vote_addon_infra_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: unified_poll_vote_addon_infra_enabled:[6046,"bool",!1,!1]
@@ -2558,9 +2530,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code channels_poll_receive_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_poll_receive_enabled:[6191,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_poll_receive_enabled:[6191,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_POLL_RECEIVE_ENABLED = new ABProp(6191, "false", "true");
+    public static final ABProp CHANNELS_POLL_RECEIVE_ENABLED = new ABProp(6191, "false", "false");
 
     /**
      * The {@code event_name_length_limit} AB prop.
@@ -2635,9 +2607,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code channels_poll_voter_list_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_poll_voter_list_enabled:[6382,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_poll_voter_list_enabled:[6382,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_POLL_VOTER_LIST_ENABLED = new ABProp(6382, "false", "true");
+    public static final ABProp CHANNELS_POLL_VOTER_LIST_ENABLED = new ABProp(6382, "false", "false");
 
     /**
      * The {@code channels_status_updates_consumption_enabled} AB prop.
@@ -2677,16 +2649,16 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code channels_audio_files_sender_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_audio_files_sender_enabled:[6505,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_audio_files_sender_enabled:[6505,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_AUDIO_FILES_SENDER_ENABLED = new ABProp(6505, "false", "true");
+    public static final ABProp CHANNELS_AUDIO_FILES_SENDER_ENABLED = new ABProp(6505, "false", "false");
 
     /**
      * The {@code channels_audio_files_receiver_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_audio_files_receiver_enabled:[6506,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_audio_files_receiver_enabled:[6506,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_AUDIO_FILES_RECEIVER_ENABLED = new ABProp(6506, "false", "true");
+    public static final ABProp CHANNELS_AUDIO_FILES_RECEIVER_ENABLED = new ABProp(6506, "false", "false");
 
     /**
      * The {@code newsletter_admin_invite_tos_id_smb_web} AB prop.
@@ -2766,6 +2738,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp RT_CLEAN_REPORTING_TAG = new ABProp(6723, "31", "31");
 
     /**
+     * The {@code status_video_max_duration_second} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_video_max_duration_second:[6728,"int",60,60]
+     */
+    public static final ABProp STATUS_VIDEO_MAX_DURATION_SECOND = new ABProp(6728, "60", "60");
+
+    /**
      * The {@code gimmick_phase_two_data_suffix} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: gimmick_phase_two_data_suffix:[6785,"string","",""]
@@ -2838,9 +2817,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code channels_audio_files_sender_waveform_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_audio_files_sender_waveform_enabled:[6943,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_audio_files_sender_waveform_enabled:[6943,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_AUDIO_FILES_SENDER_WAVEFORM_ENABLED = new ABProp(6943, "false", "true");
+    public static final ABProp CHANNELS_AUDIO_FILES_SENDER_WAVEFORM_ENABLED = new ABProp(6943, "false", "false");
 
     /**
      * The {@code inbox_filters_read_unread_logging_enabled} AB prop.
@@ -2852,9 +2831,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code channels_audio_files_display_waveform_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_audio_files_display_waveform_enabled:[6996,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_audio_files_display_waveform_enabled:[6996,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_AUDIO_FILES_DISPLAY_WAVEFORM_ENABLED = new ABProp(6996, "false", "true");
+    public static final ABProp CHANNELS_AUDIO_FILES_DISPLAY_WAVEFORM_ENABLED = new ABProp(6996, "false", "false");
 
     /**
      * The {@code payments_br_pix_phase_1_seller_sync_enabled} AB prop.
@@ -2948,6 +2927,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp VISIBLE_MESSAGE_DROP_PLACEHOLDER_ENABLED_INTERNAL_ONLY = new ABProp(7287, "false", "true");
 
     /**
+     * The {@code enable_force_voip_logging} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_force_voip_logging:[7300,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_FORCE_VOIP_LOGGING = new ABProp(7300, "false", "false");
+
+    /**
      * The {@code native_contact_companion_change_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: native_contact_companion_change_enabled:[7301,"bool",!1,!0]
@@ -2955,39 +2941,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp NATIVE_CONTACT_COMPANION_CHANGE_ENABLED = new ABProp(7301, "false", "true");
 
     /**
-     * The {@code smb_catalog_graphql_create_product_catalog} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_catalog_graphql_create_product_catalog:[7320,"bool",!1,!1]
-     */
-    public static final ABProp SMB_CATALOG_GRAPHQL_CREATE_PRODUCT_CATALOG = new ABProp(7320, "false", "false");
-
-    /**
-     * The {@code smb_catalog_graphql_update_collection_list} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_catalog_graphql_update_collection_list:[7328,"bool",!1,!1]
-     */
-    public static final ABProp SMB_CATALOG_GRAPHQL_UPDATE_COLLECTION_LIST = new ABProp(7328, "false", "false");
-
-    /**
-     * The {@code smb_catalog_graphql_delete_collection} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_catalog_graphql_delete_collection:[7329,"bool",!1,!1]
-     */
-    public static final ABProp SMB_CATALOG_GRAPHQL_DELETE_COLLECTION = new ABProp(7329, "false", "false");
-
-    /**
      * The {@code web_recent_sync_chunk_download_optimization} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_recent_sync_chunk_download_optimization:[7356,"bool",!1,!1]
      */
     public static final ABProp WEB_RECENT_SYNC_CHUNK_DOWNLOAD_OPTIMIZATION = new ABProp(7356, "false", "false");
-
-    /**
-     * The {@code events_edit_receive} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: events_edit_receive:[7358,"bool",!1,!1]
-     */
-    public static final ABProp EVENTS_EDIT_RECEIVE = new ABProp(7358, "false", "false");
 
     /**
      * The {@code dm_initiator_trigger_daily_logs} AB prop.
@@ -2999,9 +2957,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code web_autodownload_stickers} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_autodownload_stickers:[7422,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_autodownload_stickers:[7422,"bool",!1,!1]
      */
-    public static final ABProp WEB_AUTODOWNLOAD_STICKERS = new ABProp(7422, "false", "true");
+    public static final ABProp WEB_AUTODOWNLOAD_STICKERS = new ABProp(7422, "false", "false");
 
     /**
      * The {@code custom_racing_emoji} AB prop.
@@ -3027,16 +2985,16 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code similar_channels_in_thread_on_follow_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: similar_channels_in_thread_on_follow_enabled:[7472,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: similar_channels_in_thread_on_follow_enabled:[7472,"bool",!1,!1]
      */
-    public static final ABProp SIMILAR_CHANNELS_IN_THREAD_ON_FOLLOW_ENABLED = new ABProp(7472, "false", "true");
+    public static final ABProp SIMILAR_CHANNELS_IN_THREAD_ON_FOLLOW_ENABLED = new ABProp(7472, "false", "false");
 
     /**
      * The {@code similar_channels_in_channel_details_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: similar_channels_in_channel_details_enabled:[7473,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: similar_channels_in_channel_details_enabled:[7473,"bool",!1,!1]
      */
-    public static final ABProp SIMILAR_CHANNELS_IN_CHANNEL_DETAILS_ENABLED = new ABProp(7473, "false", "true");
+    public static final ABProp SIMILAR_CHANNELS_IN_CHANNEL_DETAILS_ENABLED = new ABProp(7473, "false", "false");
 
     /**
      * The {@code events_m3_cover_image_send} AB prop.
@@ -3051,6 +3009,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: events_m3_cover_image_receive:[7511,"bool",!1,!1]
      */
     public static final ABProp EVENTS_M3_COVER_IMAGE_RECEIVE = new ABProp(7511, "false", "false");
+
+    /**
+     * The {@code web_payment_notifications_ack_kick_fix_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_payment_notifications_ack_kick_fix_enabled:[7546,"bool",!1,!1]
+     */
+    public static final ABProp WEB_PAYMENT_NOTIFICATIONS_ACK_KICK_FIX_ENABLED = new ABProp(7546, "false", "false");
 
     /**
      * The {@code similar_channels_max_limit} AB prop.
@@ -3069,9 +3034,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code addon_infra_enable_perf_logging} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: addon_infra_enable_perf_logging:[7567,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: addon_infra_enable_perf_logging:[7567,"bool",!1,!1]
      */
-    public static final ABProp ADDON_INFRA_ENABLE_PERF_LOGGING = new ABProp(7567, "false", "true");
+    public static final ABProp ADDON_INFRA_ENABLE_PERF_LOGGING = new ABProp(7567, "false", "false");
 
     /**
      * The {@code dsa_information_for_eu_only_enabled} AB prop.
@@ -3093,6 +3058,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: inbox_filters_custom_smb_enabled:[7637,"bool",!1,!1]
      */
     public static final ABProp INBOX_FILTERS_CUSTOM_SMB_ENABLED = new ABProp(7637, "false", "false");
+
+    /**
+     * The {@code sticker_discovery_enabled_m1} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sticker_discovery_enabled_m1:[7640,"bool",!1,!1]
+     */
+    public static final ABProp STICKER_DISCOVERY_ENABLED_M1 = new ABProp(7640, "false", "false");
 
     /**
      * The {@code smb_graphql_to_fetch_qp_enabled} AB prop.
@@ -3137,11 +3109,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CHANNELS_DIRECTORY_CATEGORIES_ENABLED = new ABProp(7685, "false", "false");
 
     /**
-     * The {@code smb_notes_v1_enabled} AB prop.
+     * The {@code calling_32p_version} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_notes_v1_enabled:[7710,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_32p_version:[7709,"int",0,3]
      */
-    public static final ABProp SMB_NOTES_V1_ENABLED = new ABProp(7710, "false", "false");
+    public static final ABProp CALLING_32P_VERSION = new ABProp(7709, "0", "3");
 
     /**
      * The {@code channels_directory_category_types} AB prop.
@@ -3149,6 +3121,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: channels_directory_category_types:[7734,"string","3,7,6,4,1,5,2","3,7,6,4,1,5,2"]
      */
     public static final ABProp CHANNELS_DIRECTORY_CATEGORY_TYPES = new ABProp(7734, "3,7,6,4,1,5,2", "3,7,6,4,1,5,2");
+
+    /**
+     * The {@code win_network_state_watchdog_interval} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_network_state_watchdog_interval:[7737,"int",30,30]
+     */
+    public static final ABProp WIN_NETWORK_STATE_WATCHDOG_INTERVAL = new ABProp(7737, "30", "30");
 
     /**
      * The {@code inbox_filters_suppress_contact_filter} AB prop.
@@ -3193,6 +3172,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp PAYMENTS_BR_PIX_QUICK_REPLY_ENABLED = new ABProp(7857, "false", "false");
 
     /**
+     * The {@code web_message_drop_bulk_db_operation_fallback_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_message_drop_bulk_db_operation_fallback_enabled:[7865,"bool",!1,!1]
+     */
+    public static final ABProp WEB_MESSAGE_DROP_BULK_DB_OPERATION_FALLBACK_ENABLED = new ABProp(7865, "false", "false");
+
+    /**
      * The {@code status_mentions_receiver} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: status_mentions_receiver:[7869,"bool",!1,!1]
@@ -3205,6 +3191,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_sticker_verification_for_gimmick:[7886,"bool",!0,!0]
      */
     public static final ABProp ENABLE_STICKER_VERIFICATION_FOR_GIMMICK = new ABProp(7886, "true", "true");
+
+    /**
+     * The {@code status_video_playback_max_duration_second} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_video_playback_max_duration_second:[7902,"int",30,30]
+     */
+    public static final ABProp STATUS_VIDEO_PLAYBACK_MAX_DURATION_SECOND = new ABProp(7902, "30", "30");
 
     /**
      * The {@code channels_poll_voters_summary_cache_ttl_ms} AB prop.
@@ -3254,6 +3247,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_socket_parallel_connection_enabled:[8019,"bool",!1,!1]
      */
     public static final ABProp WEB_SOCKET_PARALLEL_CONNECTION_ENABLED = new ABProp(8019, "false", "false");
+
+    /**
+     * The {@code ai_search_experience_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_search_experience_enabled:[8025,"bool",!1,!1]
+     */
+    public static final ABProp AI_SEARCH_EXPERIENCE_ENABLED = new ABProp(8025, "false", "false");
 
     /**
      * The {@code ai_search_null_state_enabled} AB prop.
@@ -3347,6 +3347,27 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_LARGER_LINK_PREVIEWS = new ABProp(8172, "false", "false");
 
     /**
+     * The {@code calling_ux_logging_bitmap} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_ux_logging_bitmap:[8175,"int",0,0]
+     */
+    public static final ABProp CALLING_UX_LOGGING_BITMAP = new ABProp(8175, "0", "0");
+
+    /**
+     * The {@code enable_lid_call_link} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_lid_call_link:[8180,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_LID_CALL_LINK = new ABProp(8180, "false", "false");
+
+    /**
+     * The {@code discovery_sticker_packs_count} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: discovery_sticker_packs_count:[8198,"int",10,10]
+     */
+    public static final ABProp DISCOVERY_STICKER_PACKS_COUNT = new ABProp(8198, "10", "10");
+
+    /**
      * The {@code channel_to_channel_forwarding_logging_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: channel_to_channel_forwarding_logging_enabled:[8227,"bool",!1,!1]
@@ -3368,20 +3389,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp REPORT_BLOCK_IMPROVEMENTS_FOR_GROUPS_ENABLED = new ABProp(8327, "false", "true");
 
     /**
-     * The {@code web_pending_message_cache_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_pending_message_cache_enabled:[8353,"bool",!1,!0]
-     */
-    public static final ABProp WEB_PENDING_MESSAGE_CACHE_ENABLED = new ABProp(8353, "false", "true");
-
-    /**
-     * The {@code unified_pin_addon_table_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: unified_pin_addon_table_enabled:[8356,"bool",!1,!1]
-     */
-    public static final ABProp UNIFIED_PIN_ADDON_TABLE_ENABLED = new ABProp(8356, "false", "false");
-
-    /**
      * The {@code web_offline_message_processor_timeout_seconds} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_offline_message_processor_timeout_seconds:[8406,"int",0,0]
@@ -3398,9 +3405,16 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code mex_usync_username_query} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: mex_usync_username_query:[8421,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mex_usync_username_query:[8421,"bool",!1,!1]
      */
-    public static final ABProp MEX_USYNC_USERNAME_QUERY = new ABProp(8421, "false", "true");
+    public static final ABProp MEX_USYNC_USERNAME_QUERY = new ABProp(8421, "false", "false");
+
+    /**
+     * The {@code windows_graceful_degradation_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: windows_graceful_degradation_version:[8454,"int",0,0]
+     */
+    public static final ABProp WINDOWS_GRACEFUL_DEGRADATION_VERSION = new ABProp(8454, "0", "0");
 
     /**
      * The {@code webc_page_load_early_commit_enabled} AB prop.
@@ -3424,6 +3438,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp BIZ_AI_SMB_AGENTS_AUTOMATIC_REPLY_ENABLED = new ABProp(8505, "false", "false");
 
     /**
+     * The {@code enable_call_control_m5} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_call_control_m5:[8524,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_CALL_CONTROL_M5 = new ABProp(8524, "false", "false");
+
+    /**
      * The {@code album_v2_receiving_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: album_v2_receiving_enabled:[8528,"bool",!1,!0]
@@ -3438,13 +3459,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp ALBUM_V2_SENDER_ENABLED = new ABProp(8529, "false", "false");
 
     /**
-     * The {@code improve_subgroup_activation_subgroup_poll_interval} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: improve_subgroup_activation_subgroup_poll_interval:[8542,"int",43200,43200]
-     */
-    public static final ABProp IMPROVE_SUBGROUP_ACTIVATION_SUBGROUP_POLL_INTERVAL = new ABProp(8542, "43200", "43200");
-
-    /**
      * The {@code web_communities_general_chat_v_2} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_communities_general_chat_v_2:[8580,"bool",!1,!0]
@@ -3452,11 +3466,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_COMMUNITIES_GENERAL_CHAT_V_2 = new ABProp(8580, "false", "true");
 
     /**
+     * The {@code unified_session_log_call_event} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: unified_session_log_call_event:[8582,"bool",!1,!1]
+     */
+    public static final ABProp UNIFIED_SESSION_LOG_CALL_EVENT = new ABProp(8582, "false", "false");
+
+    /**
      * The {@code text_user_journey_logging_wam_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: text_user_journey_logging_wam_enabled:[8627,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: text_user_journey_logging_wam_enabled:[8627,"bool",!1,!1]
      */
-    public static final ABProp TEXT_USER_JOURNEY_LOGGING_WAM_ENABLED = new ABProp(8627, "false", "true");
+    public static final ABProp TEXT_USER_JOURNEY_LOGGING_WAM_ENABLED = new ABProp(8627, "false", "false");
 
     /**
      * The {@code ptt_user_journey_logging_wam_enabled} AB prop.
@@ -3496,9 +3517,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code status_poster_side_gating_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: status_poster_side_gating_enabled:[8742,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_poster_side_gating_enabled:[8742,"bool",!1,!1]
      */
-    public static final ABProp STATUS_POSTER_SIDE_GATING_ENABLED = new ABProp(8742, "false", "true");
+    public static final ABProp STATUS_POSTER_SIDE_GATING_ENABLED = new ABProp(8742, "false", "false");
 
     /**
      * The {@code username_mex_account_sync_enabled} AB prop.
@@ -3578,32 +3599,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp PAYMENTS_BR_COPY_PIX_CODE_API_MERCHANT_ENABLED = new ABProp(9017, "false", "false");
 
     /**
-     * The {@code smb_orders_graphql_get_order_info} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_orders_graphql_get_order_info:[9030,"bool",!1,!1]
-     */
-    public static final ABProp SMB_ORDERS_GRAPHQL_GET_ORDER_INFO = new ABProp(9030, "false", "false");
-
-    /**
-     * The {@code smb_orders_graphql_refresh_cart} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_orders_graphql_refresh_cart:[9032,"bool",!1,!1]
-     */
-    public static final ABProp SMB_ORDERS_GRAPHQL_REFRESH_CART = new ABProp(9032, "false", "false");
-
-    /**
      * The {@code enable_chat_list_sticker_emojis} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_chat_list_sticker_emojis:[9069,"bool",!1,!1]
      */
     public static final ABProp ENABLE_CHAT_LIST_STICKER_EMOJIS = new ABProp(9069, "false", "false");
-
-    /**
-     * The {@code payments_br_merchant_psp_account_status_sync} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_br_merchant_psp_account_status_sync:[9076,"bool",!1,!1]
-     */
-    public static final ABProp PAYMENTS_BR_MERCHANT_PSP_ACCOUNT_STATUS_SYNC = new ABProp(9076, "false", "false");
 
     /**
      * The {@code lazy_system_message_insertion_enabled} AB prop.
@@ -3627,18 +3627,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_METABOT_IMAGE_INPUT_LANGUAGES = new ABProp(9163, " ", "en");
 
     /**
-     * The {@code send_invalid_protobuf_nack_failure_reason} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: send_invalid_protobuf_nack_failure_reason:[9174,"bool",!1,!1]
-     */
-    public static final ABProp SEND_INVALID_PROTOBUF_NACK_FAILURE_REASON = new ABProp(9174, "false", "false");
-
-    /**
      * The {@code smb_graphql_token_recovery_during_account_recovery_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_graphql_token_recovery_during_account_recovery_enabled:[9197,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_graphql_token_recovery_during_account_recovery_enabled:[9197,"bool",!1,!0]
      */
-    public static final ABProp SMB_GRAPHQL_TOKEN_RECOVERY_DURING_ACCOUNT_RECOVERY_ENABLED = new ABProp(9197, "false", "false");
+    public static final ABProp SMB_GRAPHQL_TOKEN_RECOVERY_DURING_ACCOUNT_RECOVERY_ENABLED = new ABProp(9197, "false", "true");
 
     /**
      * The {@code hash_identity_keys_for_qr_code_device_verification} AB prop.
@@ -3676,11 +3669,25 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp OPTIMIZED_DELIVERY_SIGNAL_COLLECTION_ENABLED = new ABProp(9348, "false", "true");
 
     /**
+     * The {@code ai_reminders_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_reminders_enabled:[9379,"bool",!1,!1]
+     */
+    public static final ABProp AI_REMINDERS_ENABLED = new ABProp(9379, "false", "false");
+
+    /**
      * The {@code channel_forward_bottom_button_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: channel_forward_bottom_button_enabled:[9422,"bool",!1,!0]
      */
     public static final ABProp CHANNEL_FORWARD_BOTTOM_BUTTON_ENABLED = new ABProp(9422, "false", "true");
+
+    /**
+     * The {@code mex_group_get_group_info_by_invite_code} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mex_group_get_group_info_by_invite_code:[9428,"bool",!1,!1]
+     */
+    public static final ABProp MEX_GROUP_GET_GROUP_INFO_BY_INVITE_CODE = new ABProp(9428, "false", "false");
 
     /**
      * The {@code lid_one_on_one_migration_enabled} AB prop.
@@ -3697,13 +3704,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CHANNELS_PRODUCER_INSIGHTS_MIN_FOLLOWERS = new ABProp(9447, "100", "100");
 
     /**
-     * The {@code status_ranking_poster_side_gating_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: status_ranking_poster_side_gating_enabled:[9453,"bool",!1,!1]
-     */
-    public static final ABProp STATUS_RANKING_POSTER_SIDE_GATING_ENABLED = new ABProp(9453, "false", "false");
-
-    /**
      * The {@code ai_pdfn_tos_shortcut_notice_id} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_pdfn_tos_shortcut_notice_id:[9482,"string"," "," "]
@@ -3718,11 +3718,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_PDFN_TOS_INVOKE_NOTICE_ID = new ABProp(9483, " ", " ");
 
     /**
-     * The {@code web_wam_max_buffer_upload_size_bytes} AB prop.
+     * The {@code voip_call_coordinator_version} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_wam_max_buffer_upload_size_bytes:[9501,"int",64000,64000]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: voip_call_coordinator_version:[9502,"int",0,0]
      */
-    public static final ABProp WEB_WAM_MAX_BUFFER_UPLOAD_SIZE_BYTES = new ABProp(9501, "64000", "64000");
+    public static final ABProp VOIP_CALL_COORDINATOR_VERSION = new ABProp(9502, "0", "0");
 
     /**
      * The {@code status_future_proofing} AB prop.
@@ -3734,9 +3734,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code mex_usync_about_status} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: mex_usync_about_status:[9524,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mex_usync_about_status:[9524,"bool",!1,!1]
      */
-    public static final ABProp MEX_USYNC_ABOUT_STATUS = new ABProp(9524, "false", "true");
+    public static final ABProp MEX_USYNC_ABOUT_STATUS = new ABProp(9524, "false", "false");
 
     /**
      * The {@code bonsai_fp_ugc_sender} AB prop.
@@ -3779,6 +3779,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_experiment_graphql_config:[9601,"string"," "," "]
      */
     public static final ABProp AI_EXPERIMENT_GRAPHQL_CONFIG = new ABProp(9601, " ", " ");
+
+    /**
+     * The {@code win_enable_ss_button_audio} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_enable_ss_button_audio:[9633,"bool",!1,!1]
+     */
+    public static final ABProp WIN_ENABLE_SS_BUTTON_AUDIO = new ABProp(9633, "false", "false");
 
     /**
      * The {@code channels_admin_insights_gizmos_enabled} AB prop.
@@ -3830,13 +3837,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_CTWA_WEB_HIDE_AD_CONTEXT_IF_SOFT_DISMISSED_IN_PRIMARY = new ABProp(9729, "false", "false");
 
     /**
-     * The {@code use_per_chat_wallpaper} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: use_per_chat_wallpaper:[9756,"bool",!1,!1]
-     */
-    public static final ABProp USE_PER_CHAT_WALLPAPER = new ABProp(9756, "false", "false");
-
-    /**
      * The {@code animated_emoji_final_set_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: animated_emoji_final_set_enabled:[9757,"bool",!1,!1]
@@ -3874,9 +3874,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code channels_vpv_logging_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_vpv_logging_enabled:[9834,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_vpv_logging_enabled:[9834,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_VPV_LOGGING_ENABLED = new ABProp(9834, "false", "true");
+    public static final ABProp CHANNELS_VPV_LOGGING_ENABLED = new ABProp(9834, "false", "false");
 
     /**
      * The {@code brigading_privacy_setting_enabled} AB prop.
@@ -4012,6 +4012,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CHANNEL_POLL_FORWARDING_ENABLED = new ABProp(10412, "false", "true");
 
     /**
+     * The {@code enable_uwp_device_switch_banner} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_uwp_device_switch_banner:[10416,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_UWP_DEVICE_SWITCH_BANNER = new ABProp(10416, "false", "false");
+
+    /**
      * The {@code reaction_user_journey_logging_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: reaction_user_journey_logging_enabled:[10438,"bool",!1,!0]
@@ -4033,6 +4040,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp SMB_AGENT_THREAD_CONTROL_NOTIFICATION_ENABLED = new ABProp(10456, "false", "false");
 
     /**
+     * The {@code channel_ptt_status_card_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channel_ptt_status_card_enabled:[10513,"bool",!1,!0]
+     */
+    public static final ABProp CHANNEL_PTT_STATUS_CARD_ENABLED = new ABProp(10513, "false", "true");
+
+    /**
      * The {@code privacy_token_sending_on_all_1_on_1_messages} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: privacy_token_sending_on_all_1_on_1_messages:[10518,"bool",!1,!1]
@@ -4040,11 +4054,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp PRIVACY_TOKEN_SENDING_ON_ALL_1_ON_1_MESSAGES = new ABProp(10518, "false", "false");
 
     /**
-     * The {@code enable_community_suspend_and_appeals} AB prop.
+     * The {@code call_offer_failed_soft_landing_screen_version} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_community_suspend_and_appeals:[10539,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_offer_failed_soft_landing_screen_version:[10559,"int",0,1]
      */
-    public static final ABProp ENABLE_COMMUNITY_SUSPEND_AND_APPEALS = new ABProp(10539, "false", "true");
+    public static final ABProp CALL_OFFER_FAILED_SOFT_LANDING_SCREEN_VERSION = new ABProp(10559, "0", "1");
 
     /**
      * The {@code enable_call_result_fix_for_404_accept_nack} AB prop.
@@ -4089,11 +4103,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp ALBUM_V2_MIN_ITEMS_TO_SEND_AS_ALBUM_ENABLED = new ABProp(10848, "4", "4");
 
     /**
-     * The {@code web_view_mode_usage_enabled} AB prop.
+     * The {@code winrt_renderer} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_view_mode_usage_enabled:[10856,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: winrt_renderer:[10966,"bool",!0,!0]
      */
-    public static final ABProp WEB_VIEW_MODE_USAGE_ENABLED = new ABProp(10856, "false", "false");
+    public static final ABProp WINRT_RENDERER = new ABProp(10966, "true", "true");
 
     /**
      * The {@code wabba_receiver_enabled} AB prop.
@@ -4108,6 +4122,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: music_ohai_proxy_url:[10975,"string","https://meta-ohttp-relay-prod.fastly-edge.com/","https://meta-ohttp-relay-prod.fastly-edge.com/"]
      */
     public static final ABProp MUSIC_OHAI_PROXY_URL = new ABProp(10975, "https://meta-ohttp-relay-prod.fastly-edge.com/", "https://meta-ohttp-relay-prod.fastly-edge.com/");
+
+    /**
+     * The {@code max_number_of_recent_contacts_shared_with_device} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: max_number_of_recent_contacts_shared_with_device:[10978,"int",30,30]
+     */
+    public static final ABProp MAX_NUMBER_OF_RECENT_CONTACTS_SHARED_WITH_DEVICE = new ABProp(10978, "30", "30");
 
     /**
      * The {@code ctwa_long_term_holdout_client_side_check} AB prop.
@@ -4157,13 +4178,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: lid_migration_for_vname_enabled:[11049,"bool",!1,!1]
      */
     public static final ABProp LID_MIGRATION_FOR_VNAME_ENABLED = new ABProp(11049, "false", "false");
-
-    /**
-     * The {@code lid_one_on_one_migration_log_out_on_mismatch} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: lid_one_on_one_migration_log_out_on_mismatch:[11050,"bool",!0,!0]
-     */
-    public static final ABProp LID_ONE_ON_ONE_MIGRATION_LOG_OUT_ON_MISMATCH = new ABProp(11050, "true", "true");
 
     /**
      * The {@code wamo_sub_messages_supported} AB prop.
@@ -4222,11 +4236,32 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp PRIVACY_TOKEN_SENDING_ON_GROUP_PARTICIPANT_ADD = new ABProp(11262, "false", "false");
 
     /**
+     * The {@code channels_fts_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_fts_enabled:[11266,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_FTS_ENABLED = new ABProp(11266, "false", "false");
+
+    /**
+     * The {@code enable_new_ongoing_call_cell_ui} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_new_ongoing_call_cell_ui:[11426,"bool",!1,!0]
+     */
+    public static final ABProp ENABLE_NEW_ONGOING_CALL_CELL_UI = new ABProp(11426, "false", "true");
+
+    /**
      * The {@code ml_model_download_skip_hash_check} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ml_model_download_skip_hash_check:[11454,"bool",!0,!0]
      */
     public static final ABProp ML_MODEL_DOWNLOAD_SKIP_HASH_CHECK = new ABProp(11454, "true", "true");
+
+    /**
+     * The {@code sfu_secondary_remote_bwe_impl} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sfu_secondary_remote_bwe_impl:[11472,"int",0,8]
+     */
+    public static final ABProp SFU_SECONDARY_REMOTE_BWE_IMPL = new ABProp(11472, "0", "8");
 
     /**
      * The {@code ignore_joinable_terminate_on_expired_offer} AB prop.
@@ -4248,13 +4283,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: native_contact_companion_nux_learn_more_article_id:[11644,"string","1191526044909364","1191526044909364"]
      */
     public static final ABProp NATIVE_CONTACT_COMPANION_NUX_LEARN_MORE_ARTICLE_ID = new ABProp(11644, "1191526044909364", "1191526044909364");
-
-    /**
-     * The {@code smb_catalog_graphql_update_product_visibility} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_catalog_graphql_update_product_visibility:[11651,"bool",!1,!1]
-     */
-    public static final ABProp SMB_CATALOG_GRAPHQL_UPDATE_PRODUCT_VISIBILITY = new ABProp(11651, "false", "false");
 
     /**
      * The {@code external_ctx_authorise_wa_chat} AB prop.
@@ -4320,18 +4348,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp SAGA_PROTOBUF_SHOW_SYSMSG_WEB = new ABProp(11832, "false", "true");
 
     /**
+     * The {@code discovery_stickers_count} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: discovery_stickers_count:[11836,"int",9,9]
+     */
+    public static final ABProp DISCOVERY_STICKERS_COUNT = new ABProp(11836, "9", "9");
+
+    /**
      * The {@code notification_highlight_group_size_threshold} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: notification_highlight_group_size_threshold:[11891,"int",130,130]
      */
     public static final ABProp NOTIFICATION_HIGHLIGHT_GROUP_SIZE_THRESHOLD = new ABProp(11891, "130", "130");
-
-    /**
-     * The {@code album_v2_item_with_caption_in_album_receiver_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: album_v2_item_with_caption_in_album_receiver_enabled:[11943,"bool",!0,!0]
-     */
-    public static final ABProp ALBUM_V2_ITEM_WITH_CAPTION_IN_ALBUM_RECEIVER_ENABLED = new ABProp(11943, "true", "true");
 
     /**
      * The {@code futureproof_associated_child_enabled} AB prop.
@@ -4376,13 +4404,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp ENABLE_GROUP_CREATE_OR_ADD_RATE_LIMITING_ERROR_UX = new ABProp(12020, "false", "true");
 
     /**
-     * The {@code smb_catalog_graphql_commerce_settings} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_catalog_graphql_commerce_settings:[12099,"bool",!1,!1]
-     */
-    public static final ABProp SMB_CATALOG_GRAPHQL_COMMERCE_SETTINGS = new ABProp(12099, "false", "false");
-
-    /**
      * The {@code mm_opt_out_fmx_stop_for_high_trust} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: mm_opt_out_fmx_stop_for_high_trust:[12172,"bool",!1,!1]
@@ -4406,23 +4427,16 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code poll_result_snapshot_polltype_envelope_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_result_snapshot_polltype_envelope_enabled:[12258,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_result_snapshot_polltype_envelope_enabled:[12258,"bool",!1,!1]
      */
-    public static final ABProp POLL_RESULT_SNAPSHOT_POLLTYPE_ENVELOPE_ENABLED = new ABProp(12258, "false", "true");
-
-    /**
-     * The {@code web_new_chat_flow_refresh_variant} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_new_chat_flow_refresh_variant:[12276,"int",0,0]
-     */
-    public static final ABProp WEB_NEW_CHAT_FLOW_REFRESH_VARIANT = new ABProp(12276, "0", "0");
+    public static final ABProp POLL_RESULT_SNAPSHOT_POLLTYPE_ENVELOPE_ENABLED = new ABProp(12258, "false", "false");
 
     /**
      * The {@code channels_view_counts_vpv_logging_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_view_counts_vpv_logging_enabled:[12295,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_view_counts_vpv_logging_enabled:[12295,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_VIEW_COUNTS_VPV_LOGGING_ENABLED = new ABProp(12295, "false", "true");
+    public static final ABProp CHANNELS_VIEW_COUNTS_VPV_LOGGING_ENABLED = new ABProp(12295, "false", "false");
 
     /**
      * The {@code wam_disable_abkey_attribute} AB prop.
@@ -4465,13 +4479,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_main_gate_enabled:[12539,"bool",!0,!0]
      */
     public static final ABProp AI_RICH_RESPONSE_MAIN_GATE_ENABLED = new ABProp(12539, "true", "true");
-
-    /**
-     * The {@code smb_catalog_graphql_delete_product} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_catalog_graphql_delete_product:[12543,"bool",!1,!1]
-     */
-    public static final ABProp SMB_CATALOG_GRAPHQL_DELETE_PRODUCT = new ABProp(12543, "false", "false");
 
     /**
      * The {@code otp_lid_migration_enabled} AB prop.
@@ -4544,13 +4551,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp REUSE_CACHED_CERTS_FOR_DATA_CHANNEL = new ABProp(12913, "false", "true");
 
     /**
-     * The {@code lid_group_creation_addressing_mode_override} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: lid_group_creation_addressing_mode_override:[12985,"bool",!1,!1]
-     */
-    public static final ABProp LID_GROUP_CREATION_ADDRESSING_MODE_OVERRIDE = new ABProp(12985, "false", "false");
-
-    /**
      * The {@code channel_osa_reporting_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: channel_osa_reporting_enabled:[12987,"bool",!1,!0]
@@ -4577,6 +4577,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: disclosure_for_the_marketing_message_body_links_enabled:[12994,"bool",!1,!1]
      */
     public static final ABProp DISCLOSURE_FOR_THE_MARKETING_MESSAGE_BODY_LINKS_ENABLED = new ABProp(12994, "false", "false");
+
+    /**
+     * The {@code shimmed_links_in_the_marketing_message_body_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: shimmed_links_in_the_marketing_message_body_enabled:[12995,"bool",!1,!1]
+     */
+    public static final ABProp SHIMMED_LINKS_IN_THE_MARKETING_MESSAGE_BODY_ENABLED = new ABProp(12995, "false", "false");
 
     /**
      * The {@code ft_validation_failure_drop_placeholder} AB prop.
@@ -4647,6 +4654,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_voice_entry_point_logging_enabled:[13247,"bool",!1,!1]
      */
     public static final ABProp AI_VOICE_ENTRY_POINT_LOGGING_ENABLED = new ABProp(13247, "false", "false");
+
+    /**
+     * The {@code channels_message_starring_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_message_starring_enabled:[13249,"bool",!1,!0]
+     */
+    public static final ABProp CHANNELS_MESSAGE_STARRING_ENABLED = new ABProp(13249, "false", "true");
 
     /**
      * The {@code anyone_can_link_to_groups} AB prop.
@@ -4775,6 +4789,27 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp MEMBER_NAME_TAG_RECEIVER_ENABLED = new ABProp(13523, "false", "true");
 
     /**
+     * The {@code member_name_tag_sender_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: member_name_tag_sender_enabled:[13524,"bool",!1,!0]
+     */
+    public static final ABProp MEMBER_NAME_TAG_SENDER_ENABLED = new ABProp(13524, "false", "true");
+
+    /**
+     * The {@code hand_raise_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: hand_raise_receiver_enabled:[13540,"bool",!1,!1]
+     */
+    public static final ABProp HAND_RAISE_RECEIVER_ENABLED = new ABProp(13540, "false", "false");
+
+    /**
+     * The {@code reactions_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: reactions_receiver_enabled:[13542,"bool",!1,!1]
+     */
+    public static final ABProp REACTIONS_RECEIVER_ENABLED = new ABProp(13542, "false", "false");
+
+    /**
      * The {@code channels_ptv_receiving_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: channels_ptv_receiving_enabled:[13559,"bool",!1,!1]
@@ -4810,6 +4845,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_WEB_FMX_AGM_ENABLED = new ABProp(13597, "false", "true");
 
     /**
+     * The {@code enable_call_links_push_notification} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_call_links_push_notification:[13679,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_CALL_LINKS_PUSH_NOTIFICATION = new ABProp(13679, "false", "false");
+
+    /**
      * The {@code sticky_chat_profile_picture_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: sticky_chat_profile_picture_enabled:[13692,"bool",!1,!1]
@@ -4824,6 +4866,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CHANNELS_PTV_FORWARDING_ENABLED = new ABProp(13776, "false", "true");
 
     /**
+     * The {@code channels_ptv_forwarding_to_status_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_ptv_forwarding_to_status_enabled:[13777,"bool",!1,!0]
+     */
+    public static final ABProp CHANNELS_PTV_FORWARDING_TO_STATUS_ENABLED = new ABProp(13777, "false", "true");
+
+    /**
      * The {@code enable_early_audio_driver_start} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_early_audio_driver_start:[13807,"bool",!1,!1]
@@ -4836,6 +4885,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: premium_broadcast_smb_capping_enabled:[13808,"bool",!1,!0]
      */
     public static final ABProp PREMIUM_BROADCAST_SMB_CAPPING_ENABLED = new ABProp(13808, "false", "true");
+
+    /**
+     * The {@code ai_account_linking_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_account_linking_enabled:[13856,"bool",!1,!0]
+     */
+    public static final ABProp AI_ACCOUNT_LINKING_ENABLED = new ABProp(13856, "false", "true");
 
     /**
      * The {@code defense_mode_available} AB prop.
@@ -4861,9 +4917,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code newsletters_video_playback_wabba_logging_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: newsletters_video_playback_wabba_logging_enabled:[13954,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: newsletters_video_playback_wabba_logging_enabled:[13954,"bool",!1,!1]
      */
-    public static final ABProp NEWSLETTERS_VIDEO_PLAYBACK_WABBA_LOGGING_ENABLED = new ABProp(13954, "false", "true");
+    public static final ABProp NEWSLETTERS_VIDEO_PLAYBACK_WABBA_LOGGING_ENABLED = new ABProp(13954, "false", "false");
 
     /**
      * The {@code group_status_receiver_enabled} AB prop.
@@ -4882,9 +4938,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code updates_quick_promotion_banner_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: updates_quick_promotion_banner_enabled:[13997,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: updates_quick_promotion_banner_enabled:[13997,"bool",!1,!1]
      */
-    public static final ABProp UPDATES_QUICK_PROMOTION_BANNER_ENABLED = new ABProp(13997, "false", "true");
+    public static final ABProp UPDATES_QUICK_PROMOTION_BANNER_ENABLED = new ABProp(13997, "false", "false");
 
     /**
      * The {@code mm_user_controls_exception_number_prefixes} AB prop.
@@ -4913,6 +4969,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: view_replies_infra_enabled:[14199,"bool",!1,!1]
      */
     public static final ABProp VIEW_REPLIES_INFRA_ENABLED = new ABProp(14199, "false", "false");
+
+    /**
+     * The {@code early_bot_connect_event_bitmap} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: early_bot_connect_event_bitmap:[14200,"int",0,0]
+     */
+    public static final ABProp EARLY_BOT_CONNECT_EVENT_BITMAP = new ABProp(14200, "0", "0");
 
     /**
      * The {@code ai_rewrite_enabled} AB prop.
@@ -5069,11 +5132,25 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp USERNAME_CONTACT_USYNC_LID_BASED = new ABProp(14565, "false", "false");
 
     /**
+     * The {@code enable_spam_reporting_pre_logging} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_spam_reporting_pre_logging:[14573,"bool",!1,!0]
+     */
+    public static final ABProp ENABLE_SPAM_REPORTING_PRE_LOGGING = new ABProp(14573, "false", "true");
+
+    /**
      * The {@code optimized_delivery_multiple_collection_windows_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: optimized_delivery_multiple_collection_windows_enabled:[14588,"bool",!1,!0]
      */
     public static final ABProp OPTIMIZED_DELIVERY_MULTIPLE_COLLECTION_WINDOWS_ENABLED = new ABProp(14588, "false", "true");
+
+    /**
+     * The {@code smb_meta_ai_tos_notice_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_meta_ai_tos_notice_id:[14628,"string","",""]
+     */
+    public static final ABProp SMB_META_AI_TOS_NOTICE_ID = new ABProp(14628, "", "");
 
     /**
      * The {@code enable_ugc_voice_fs_logging} AB prop.
@@ -5090,11 +5167,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp HYBRID_EDUCATIONAL_DIALOGS_ENABLED = new ABProp(14674, "false", "false");
 
     /**
-     * The {@code educational_dialogs_button_enabled} AB prop.
+     * The {@code hybrid_educational_dialog_start_at} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: educational_dialogs_button_enabled:[14676,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: hybrid_educational_dialog_start_at:[14675,"string"," "," "]
      */
-    public static final ABProp EDUCATIONAL_DIALOGS_BUTTON_ENABLED = new ABProp(14676, "false", "false");
+    public static final ABProp HYBRID_EDUCATIONAL_DIALOG_START_AT = new ABProp(14675, " ", " ");
 
     /**
      * The {@code search_user_journey_logging_wam_enabled} AB prop.
@@ -5109,6 +5186,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rewrite_tone_modifiers:[14743,"string","rephrase,professional,funny,supportive","rephrase,professional,funny,supportive"]
      */
     public static final ABProp AI_REWRITE_TONE_MODIFIERS = new ABProp(14743, "rephrase,professional,funny,supportive", "rephrase,professional,funny,supportive");
+
+    /**
+     * The {@code mex_group_get_linked_group_info_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mex_group_get_linked_group_info_enabled:[14772,"bool",!1,!1]
+     */
+    public static final ABProp MEX_GROUP_GET_LINKED_GROUP_INFO_ENABLED = new ABProp(14772, "false", "false");
 
     /**
      * The {@code group_description_length} AB prop.
@@ -5151,6 +5235,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rewrite_num_suggestions:[14924,"int",3,3]
      */
     public static final ABProp AI_REWRITE_NUM_SUGGESTIONS = new ABProp(14924, "3", "3");
+
+    /**
+     * The {@code ai_retrigger_null_state_main_gate_v2_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_retrigger_null_state_main_gate_v2_enabled:[14925,"bool",!1,!1]
+     */
+    public static final ABProp AI_RETRIGGER_NULL_STATE_MAIN_GATE_V2_ENABLED = new ABProp(14925, "false", "false");
 
     /**
      * The {@code smb_payment_links_cta_variant} AB prop.
@@ -5197,16 +5288,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code harmful_file_dialog_logging} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: harmful_file_dialog_logging:[15020,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: harmful_file_dialog_logging:[15020,"bool",!1,!1]
      */
-    public static final ABProp HARMFUL_FILE_DIALOG_LOGGING = new ABProp(15020, "false", "true");
-
-    /**
-     * The {@code updated_harmful_document_dialog} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: updated_harmful_document_dialog:[15022,"bool",!1,!0]
-     */
-    public static final ABProp UPDATED_HARMFUL_DOCUMENT_DIALOG = new ABProp(15022, "false", "true");
+    public static final ABProp HARMFUL_FILE_DIALOG_LOGGING = new ABProp(15020, "false", "false");
 
     /**
      * The {@code limit_sharing_enabled_for_1on1_chat} AB prop.
@@ -5230,18 +5314,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp RT_WEB_DELAY_PROCESSING = new ABProp(15181, "false", "true");
 
     /**
+     * The {@code enable_auto_add_call_link_creator} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_auto_add_call_link_creator:[15184,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_AUTO_ADD_CALL_LINK_CREATOR = new ABProp(15184, "false", "false");
+
+    /**
      * The {@code channels_question_receiver_message_types_m1_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: channels_question_receiver_message_types_m1_enabled:[15246,"string",""," 22"]
      */
     public static final ABProp CHANNELS_QUESTION_RECEIVER_MESSAGE_TYPES_M1_ENABLED = new ABProp(15246, "", " 22");
-
-    /**
-     * The {@code wamo_privacy_tos_show_channels_nux_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wamo_privacy_tos_show_channels_nux_enabled:[15254,"bool",!0,!0]
-     */
-    public static final ABProp WAMO_PRIVACY_TOS_SHOW_CHANNELS_NUX_ENABLED = new ABProp(15254, "true", "true");
 
     /**
      * The {@code newsletter_nux_notice_id} AB prop.
@@ -5286,11 +5370,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_PDFN_TOS_MASTER_NOTICE_ID = new ABProp(15295, " ", " ");
 
     /**
-     * The {@code ctwa_smb_detected_outcome_labels_enabled} AB prop.
+     * The {@code genai_early_audio_pre_buf_size} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_smb_detected_outcome_labels_enabled:[15307,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: genai_early_audio_pre_buf_size:[15306,"int",100,100]
      */
-    public static final ABProp CTWA_SMB_DETECTED_OUTCOME_LABELS_ENABLED = new ABProp(15307, "false", "false");
+    public static final ABProp GENAI_EARLY_AUDIO_PRE_BUF_SIZE = new ABProp(15306, "100", "100");
 
     /**
      * The {@code ctwa_smb_detected_outcome_labels_merger_enabled} AB prop.
@@ -5302,9 +5386,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code group_history_receive} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_receive:[15311,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_receive:[15311,"bool",!1,!0]
      */
-    public static final ABProp GROUP_HISTORY_RECEIVE = new ABProp(15311, "false", "false");
+    public static final ABProp GROUP_HISTORY_RECEIVE = new ABProp(15311, "false", "true");
 
     /**
      * The {@code group_history_send} AB prop.
@@ -5342,6 +5426,20 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp USERNAME_ADOPTION_AND_ENGAGEMENT_MONITORING_ENABLED = new ABProp(15493, "false", "true");
 
     /**
+     * The {@code enable_hybrid_call_links_join} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_hybrid_call_links_join:[15501,"bool",!0,!0]
+     */
+    public static final ABProp ENABLE_HYBRID_CALL_LINKS_JOIN = new ABProp(15501, "true", "true");
+
+    /**
+     * The {@code enable_hybrid_call_links_creation} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_hybrid_call_links_creation:[15502,"bool",!0,!0]
+     */
+    public static final ABProp ENABLE_HYBRID_CALL_LINKS_CREATION = new ABProp(15502, "true", "true");
+
+    /**
      * The {@code enable_upcoming_schedule_call_events_in_calls_tab} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_upcoming_schedule_call_events_in_calls_tab:[15514,"bool",!1,!1]
@@ -5351,9 +5449,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code biz_ai_in_thread_unmute_v2} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_in_thread_unmute_v2:[15523,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_in_thread_unmute_v2:[15523,"bool",!1,!1]
      */
-    public static final ABProp BIZ_AI_IN_THREAD_UNMUTE_V2 = new ABProp(15523, "false", "true");
+    public static final ABProp BIZ_AI_IN_THREAD_UNMUTE_V2 = new ABProp(15523, "false", "false");
 
     /**
      * The {@code web_catalog_viewing_variants_enabled} AB prop.
@@ -5398,13 +5496,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp QUOTED_MESSAGE_USER_JOURNEY_LOGGING_ENABLED = new ABProp(15694, "false", "false");
 
     /**
-     * The {@code wamo_agm_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wamo_agm_enabled:[15714,"bool",!1,!1]
-     */
-    public static final ABProp WAMO_AGM_ENABLED = new ABProp(15714, "false", "false");
-
-    /**
      * The {@code group_history_notice_receive} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_notice_receive:[15722,"bool",!1,!1]
@@ -5412,32 +5503,32 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp GROUP_HISTORY_NOTICE_RECEIVE = new ABProp(15722, "false", "false");
 
     /**
+     * The {@code media_default_hd_upload_quality_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_default_hd_upload_quality_enabled:[15740,"bool",!1,!1]
+     */
+    public static final ABProp MEDIA_DEFAULT_HD_UPLOAD_QUALITY_ENABLED = new ABProp(15740, "false", "false");
+
+    /**
      * The {@code channels_open_qpl_improvements_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_open_qpl_improvements_enabled:[15754,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_open_qpl_improvements_enabled:[15754,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_OPEN_QPL_IMPROVEMENTS_ENABLED = new ABProp(15754, "false", "true");
+    public static final ABProp CHANNELS_OPEN_QPL_IMPROVEMENTS_ENABLED = new ABProp(15754, "false", "false");
 
     /**
      * The {@code create_group_and_add_member_overflow} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: create_group_and_add_member_overflow:[15772,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: create_group_and_add_member_overflow:[15772,"bool",!1,!1]
      */
-    public static final ABProp CREATE_GROUP_AND_ADD_MEMBER_OVERFLOW = new ABProp(15772, "false", "true");
+    public static final ABProp CREATE_GROUP_AND_ADD_MEMBER_OVERFLOW = new ABProp(15772, "false", "false");
 
     /**
-     * The {@code lid_one_to_one_migration_event_response_force_pn_jid} AB prop.
+     * The {@code optimized_delivery_signal_collection_on_companions_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: lid_one_to_one_migration_event_response_force_pn_jid:[15791,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: optimized_delivery_signal_collection_on_companions_enabled:[15884,"bool",!1,!1]
      */
-    public static final ABProp LID_ONE_TO_ONE_MIGRATION_EVENT_RESPONSE_FORCE_PN_JID = new ABProp(15791, "false", "false");
-
-    /**
-     * The {@code kmp_syncd_engine_crypto_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: kmp_syncd_engine_crypto_enabled:[15909,"bool",!1,!1]
-     */
-    public static final ABProp KMP_SYNCD_ENGINE_CRYPTO_ENABLED = new ABProp(15909, "false", "false");
+    public static final ABProp OPTIMIZED_DELIVERY_SIGNAL_COLLECTION_ON_COMPANIONS_ENABLED = new ABProp(15884, "false", "false");
 
     /**
      * The {@code username_search} AB prop.
@@ -5508,6 +5599,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: privacy_settings_profile_lid_migration_enable:[16161,"bool",!1,!1]
      */
     public static final ABProp PRIVACY_SETTINGS_PROFILE_LID_MIGRATION_ENABLE = new ABProp(16161, "false", "false");
+
+    /**
+     * The {@code group_create_add_using_lid_jids} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_create_add_using_lid_jids:[16192,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_CREATE_ADD_USING_LID_JIDS = new ABProp(16192, "false", "false");
 
     /**
      * The {@code channels_is_multi_admin_lid_migration_enabled} AB prop.
@@ -5594,11 +5692,25 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp LIMIT_SHARING_UPDATE_ENABLED_WEB = new ABProp(16376, "false", "false");
 
     /**
+     * The {@code show_integrity_screensharing_friction_ui} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: show_integrity_screensharing_friction_ui:[16411,"bool",!1,!0]
+     */
+    public static final ABProp SHOW_INTEGRITY_SCREENSHARING_FRICTION_UI = new ABProp(16411, "false", "true");
+
+    /**
      * The {@code biz_ai_priority_list_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_priority_list_enabled:[16420,"bool",!1,!0]
      */
     public static final ABProp BIZ_AI_PRIORITY_LIST_ENABLED = new ABProp(16420, "false", "true");
+
+    /**
+     * The {@code biz_ai_priority_list_item_expire_days} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_priority_list_item_expire_days:[16472,"int",14,14]
+     */
+    public static final ABProp BIZ_AI_PRIORITY_LIST_ITEM_EXPIRE_DAYS = new ABProp(16472, "14", "14");
 
     /**
      * The {@code voip_stack_incoming_message_ownership_transfer} AB prop.
@@ -5615,11 +5727,25 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CHANNELS_VIDEO_PLAY_LOGGING_ENABLED = new ABProp(16491, "false", "true");
 
     /**
+     * The {@code username_prevent_pn_populate_new_contact_creation} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_prevent_pn_populate_new_contact_creation:[16495,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_PREVENT_PN_POPULATE_NEW_CONTACT_CREATION = new ABProp(16495, "false", "false");
+
+    /**
      * The {@code ai_rewrite_in_expression_tray_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rewrite_in_expression_tray_enabled:[16510,"bool",!1,!1]
      */
     public static final ABProp AI_REWRITE_IN_EXPRESSION_TRAY_ENABLED = new ABProp(16510, "false", "false");
+
+    /**
+     * The {@code enable_call_link_call_log_aggregation} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_call_link_call_log_aggregation:[16523,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_CALL_LINK_CALL_LOG_AGGREGATION = new ABProp(16523, "false", "false");
 
     /**
      * The {@code rich_order_status_wa_web} AB prop.
@@ -5720,6 +5846,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp PAYMENT_LINKS_TRUST_SIGNALS_METATAG_ENABLED = new ABProp(16866, "false", "false");
 
     /**
+     * The {@code media_default_auto_download_quality_to_hd_for_dual_photo_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_default_auto_download_quality_to_hd_for_dual_photo_enabled:[16931,"bool",!0,!0]
+     */
+    public static final ABProp MEDIA_DEFAULT_AUTO_DOWNLOAD_QUALITY_TO_HD_FOR_DUAL_PHOTO_ENABLED = new ABProp(16931, "true", "true");
+
+    /**
      * The {@code ai_rewrite_stack_undo_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rewrite_stack_undo_enabled:[16943,"bool",!1,!1]
@@ -5748,6 +5881,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp VIEW_REPLIES_WITH_THREADID_ENABLED = new ABProp(16998, "false", "false");
 
     /**
+     * The {@code voice_chat_companion_experience_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: voice_chat_companion_experience_version:[17052,"int",0,0]
+     */
+    public static final ABProp VOICE_CHAT_COMPANION_EXPERIENCE_VERSION = new ABProp(17052, "0", "0");
+
+    /**
      * The {@code status_allow_forwarding_to_status_on_web} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: status_allow_forwarding_to_status_on_web:[17071,"bool",!1,!1]
@@ -5767,6 +5907,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_web_ai_hub_tap_cta_show_alert:[17093,"bool",!1,!1]
      */
     public static final ABProp BIZ_AI_WEB_AI_HUB_TAP_CTA_SHOW_ALERT = new ABProp(17093, "false", "false");
+
+    /**
+     * The {@code ai_simplified_profile_page_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_simplified_profile_page_enabled:[17104,"bool",!1,!1]
+     */
+    public static final ABProp AI_SIMPLIFIED_PROFILE_PAGE_ENABLED = new ABProp(17104, "false", "false");
 
     /**
      * The {@code payment_links_trust_signals_metatag_psp_list} AB prop.
@@ -5804,13 +5951,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_RICH_RESPONSE_SIDE_BY_SIDE_SURVEY_ENABLED = new ABProp(17408, "false", "false");
 
     /**
-     * The {@code channels_question_follower_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_question_follower_enabled:[17425,"bool",!1,!0]
-     */
-    public static final ABProp CHANNELS_QUESTION_FOLLOWER_ENABLED = new ABProp(17425, "false", "true");
-
-    /**
      * The {@code channels_question_admin_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: channels_question_admin_enabled:[17426,"bool",!1,!0]
@@ -5832,11 +5972,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_WEB_HYBRID_SIMPLE_CHAT_CONVERSATION_CONTEXT_MENU_ENABLED = new ABProp(17479, "false", "false");
 
     /**
-     * The {@code web_rating_and_review_enabled} AB prop.
+     * The {@code bot_profile_sync_migration_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_rating_and_review_enabled:[17540,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bot_profile_sync_migration_enabled:[17485,"bool",!1,!1]
      */
-    public static final ABProp WEB_RATING_AND_REVIEW_ENABLED = new ABProp(17540, "false", "false");
+    public static final ABProp BOT_PROFILE_SYNC_MIGRATION_ENABLED = new ABProp(17485, "false", "false");
 
     /**
      * The {@code ctwa_suppress_message_via_ad_spam_web} AB prop.
@@ -5860,6 +6000,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp USERNAME_CONTACT_SYNCD_SUPPORT_ENABLE = new ABProp(17614, "false", "false");
 
     /**
+     * The {@code ai_search_null_state_convo_starter_suggestions_update_interval} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_search_null_state_convo_starter_suggestions_update_interval:[17623,"int",86400,86400]
+     */
+    public static final ABProp AI_SEARCH_NULL_STATE_CONVO_STARTER_SUGGESTIONS_UPDATE_INTERVAL = new ABProp(17623, "86400", "86400");
+
+    /**
      * The {@code mm_data_sharing_disclosure_on_chat_open_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: mm_data_sharing_disclosure_on_chat_open_enabled:[17630,"bool",!1,!1]
@@ -5879,6 +6026,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_hybrid_context_menu_reactions_enabled:[17650,"bool",!1,!1]
      */
     public static final ABProp WA_WEB_HYBRID_CONTEXT_MENU_REACTIONS_ENABLED = new ABProp(17650, "false", "false");
+
+    /**
+     * The {@code calling_voicemail_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_voicemail_enabled:[17685,"bool",!1,!1]
+     */
+    public static final ABProp CALLING_VOICEMAIL_ENABLED = new ABProp(17685, "false", "false");
 
     /**
      * The {@code calls_tab_username_global_search_enabled} AB prop.
@@ -5923,6 +6077,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp SMBA_BUSINESS_BROADCAST_GENAI_TEXT = new ABProp(17743, "false", "false");
 
     /**
+     * The {@code ai_unified_response_mutation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_unified_response_mutation_enabled:[17805,"bool",!0,!0]
+     */
+    public static final ABProp AI_UNIFIED_RESPONSE_MUTATION_ENABLED = new ABProp(17805, "true", "true");
+
+    /**
      * The {@code message_edit_to_message_secret_receiver_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: message_edit_to_message_secret_receiver_enabled:[17811,"bool",!1,!0]
@@ -5942,13 +6103,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: smba_business_broadcast_recipient_limit:[17937,"int",-1,-1]
      */
     public static final ABProp SMBA_BUSINESS_BROADCAST_RECIPIENT_LIMIT = new ABProp(17937, "-1", "-1");
-
-    /**
-     * The {@code smoothie_performance_msg_send} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smoothie_performance_msg_send:[17942,"bool",!0,!0]
-     */
-    public static final ABProp SMOOTHIE_PERFORMANCE_MSG_SEND = new ABProp(17942, "true", "true");
 
     /**
      * The {@code calling_rust_migration_bitmap} AB prop.
@@ -5986,6 +6140,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp COEX_CALLING_ENABLED = new ABProp(18047, "false", "true");
 
     /**
+     * The {@code enable_grid_layout_tile_unification} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_grid_layout_tile_unification:[18066,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_GRID_LAYOUT_TILE_UNIFICATION = new ABProp(18066, "false", "false");
+
+    /**
      * The {@code hybrid_incremental_zooming_simple_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: hybrid_incremental_zooming_simple_enabled:[18080,"bool",!1,!1]
@@ -6014,11 +6175,32 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp INTERNAL_GROUP_INDICATOR = new ABProp(18109, "false", "true");
 
     /**
+     * The {@code kaleidoscope_thumbnail_validation} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: kaleidoscope_thumbnail_validation:[18114,"bool",!1,!0]
+     */
+    public static final ABProp KALEIDOSCOPE_THUMBNAIL_VALIDATION = new ABProp(18114, "false", "true");
+
+    /**
+     * The {@code mm_signal_sharing_collection_window_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mm_signal_sharing_collection_window_logging_enabled:[18126,"bool",!1,!1]
+     */
+    public static final ABProp MM_SIGNAL_SHARING_COLLECTION_WINDOW_LOGGING_ENABLED = new ABProp(18126, "false", "false");
+
+    /**
      * The {@code enable_av_downgrade_1on1} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_av_downgrade_1on1:[18165,"bool",!1,!1]
      */
     public static final ABProp ENABLE_AV_DOWNGRADE_1ON1 = new ABProp(18165, "false", "false");
+
+    /**
+     * The {@code dau_fix_delay_presence_on_focus} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: dau_fix_delay_presence_on_focus:[18189,"bool",!1,!1]
+     */
+    public static final ABProp DAU_FIX_DELAY_PRESENCE_ON_FOCUS = new ABProp(18189, "false", "false");
 
     /**
      * The {@code username_contact_ui_vcard} AB prop.
@@ -6035,13 +6217,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp LISTS_SMB_ENABLED = new ABProp(18229, "false", "true");
 
     /**
-     * The {@code kmp_syncd_engine_outgoing_processor_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: kmp_syncd_engine_outgoing_processor_enabled:[18234,"bool",!1,!1]
-     */
-    public static final ABProp KMP_SYNCD_ENGINE_OUTGOING_PROCESSOR_ENABLED = new ABProp(18234, "false", "false");
-
-    /**
      * The {@code username_global_search_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: username_global_search_enabled:[18251,"bool",!1,!1]
@@ -6049,11 +6224,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp USERNAME_GLOBAL_SEARCH_ENABLED = new ABProp(18251, "false", "false");
 
     /**
+     * The {@code webview2_disable_gpu_acceleration} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: webview2_disable_gpu_acceleration:[18262,"bool",!1,!1]
+     */
+    public static final ABProp WEBVIEW2_DISABLE_GPU_ACCELERATION = new ABProp(18262, "false", "false");
+
+    /**
      * The {@code ai_forward_attribution_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_forward_attribution_enabled:[18286,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_forward_attribution_enabled:[18286,"bool",!1,!1]
      */
-    public static final ABProp AI_FORWARD_ATTRIBUTION_ENABLED = new ABProp(18286, "false", "true");
+    public static final ABProp AI_FORWARD_ATTRIBUTION_ENABLED = new ABProp(18286, "false", "false");
 
     /**
      * The {@code status_pog_id_rotation_window_days} AB prop.
@@ -6063,11 +6245,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp STATUS_POG_ID_ROTATION_WINDOW_DAYS = new ABProp(18297, "-1", "-1");
 
     /**
-     * The {@code ai_rewrite_non_streaming_enabled} AB prop.
+     * The {@code group_history_sender_speed_bump_dialog_display_times} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rewrite_non_streaming_enabled:[18316,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_sender_speed_bump_dialog_display_times:[18317,"int",3,3]
      */
-    public static final ABProp AI_REWRITE_NON_STREAMING_ENABLED = new ABProp(18316, "false", "false");
+    public static final ABProp GROUP_HISTORY_SENDER_SPEED_BUMP_DIALOG_DISPLAY_TIMES = new ABProp(18317, "3", "3");
+
+    /**
+     * The {@code voicemail_nudge_duration_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: voicemail_nudge_duration_ms:[18339,"int",4000,4000]
+     */
+    public static final ABProp VOICEMAIL_NUDGE_DURATION_MS = new ABProp(18339, "4000", "4000");
 
     /**
      * The {@code history_sync_on_demand_time_boundary_days_desktops} AB prop.
@@ -6091,6 +6280,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CHANNELS_QUESTION_REPLY_SENDER_MESSAGE_TYPES_M1_ENABLED = new ABProp(18394, "", "22");
 
     /**
+     * The {@code rt_message_drop_when_invalid} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: rt_message_drop_when_invalid:[18397,"bool",!1,!1]
+     */
+    public static final ABProp RT_MESSAGE_DROP_WHEN_INVALID = new ABProp(18397, "false", "false");
+
+    /**
      * The {@code group_history_message_count_limit} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_message_count_limit:[18405,"int",100,100]
@@ -6100,9 +6296,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code group_history_messages_time_limit_secs} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_messages_time_limit_secs:[18406,"int",1209600,1209600]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_messages_time_limit_secs:[18406,"int",2592000,2592000]
      */
-    public static final ABProp GROUP_HISTORY_MESSAGES_TIME_LIMIT_SECS = new ABProp(18406, "1209600", "1209600");
+    public static final ABProp GROUP_HISTORY_MESSAGES_TIME_LIMIT_SECS = new ABProp(18406, "2592000", "2592000");
 
     /**
      * The {@code enable_new_user_action_stanza_for_raise_hand_sender} AB prop.
@@ -6138,13 +6334,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: dialer_pad_for_new_chats:[18688,"bool",!1,!1]
      */
     public static final ABProp DIALER_PAD_FOR_NEW_CHATS = new ABProp(18688, "false", "false");
-
-    /**
-     * The {@code rnr_min_days_user_active} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: rnr_min_days_user_active:[18702,"int",2,2]
-     */
-    public static final ABProp RNR_MIN_DAYS_USER_ACTIVE = new ABProp(18702, "2", "2");
 
     /**
      * The {@code rnr_days_cooldown} AB prop.
@@ -6189,6 +6378,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_LOW_END_DEVICE_LEVEL = new ABProp(18747, "0", "0");
 
     /**
+     * The {@code ai_chat_meta_ai_banner_m2_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_meta_ai_banner_m2_enabled:[18784,"bool",!1,!0]
+     */
+    public static final ABProp AI_CHAT_META_AI_BANNER_M2_ENABLED = new ABProp(18784, "false", "true");
+
+    /**
      * The {@code snapshot_recovery_max_mutations_count_allowed} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: snapshot_recovery_max_mutations_count_allowed:[18786,"int",2000,2000]
@@ -6231,6 +6427,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CHANNELS_CREATION_ENTRYPOINT_IN_UPDATES_TAB_ENABLED = new ABProp(18925, "0", "1");
 
     /**
+     * The {@code new_chat_msg_capping_first_warning_threshold_percentage} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: new_chat_msg_capping_first_warning_threshold_percentage:[18967,"int",50,50]
+     */
+    public static final ABProp NEW_CHAT_MSG_CAPPING_FIRST_WARNING_THRESHOLD_PERCENTAGE = new ABProp(18967, "50", "50");
+
+    /**
      * The {@code username_check_debounce_in_ms} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: username_check_debounce_in_ms:[18975,"int",600,600]
@@ -6250,13 +6453,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: channels_question_forward_message_types_chat_m1_enabled:[18988,"string","","22"]
      */
     public static final ABProp CHANNELS_QUESTION_FORWARD_MESSAGE_TYPES_CHAT_M1_ENABLED = new ABProp(18988, "", "22");
-
-    /**
-     * The {@code smoothie_performance_resize_followup} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smoothie_performance_resize_followup:[18992,"bool",!1,!1]
-     */
-    public static final ABProp SMOOTHIE_PERFORMANCE_RESIZE_FOLLOWUP = new ABProp(18992, "false", "false");
 
     /**
      * The {@code coex_edit_msg_enabled} AB prop.
@@ -6301,6 +6497,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_NOTIFICATIONS_BANNER_VARIANT = new ABProp(19168, "0", "0");
 
     /**
+     * The {@code prefer_lid_for_chatd_login} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: prefer_lid_for_chatd_login:[19191,"bool",!1,!1]
+     */
+    public static final ABProp PREFER_LID_FOR_CHATD_LOGIN = new ABProp(19191, "false", "false");
+
+    /**
      * The {@code dm_receiver_allowed_values} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: dm_receiver_allowed_values:[19232,"string","{\"timers\": [0, 86400, 604800, 7776000]}","{\"timers\": [0, 86400, 604800, 7776000]}"]
@@ -6327,13 +6530,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: chatlist_show_draft_for_empty_chat:[19287,"bool",!1,!1]
      */
     public static final ABProp CHATLIST_SHOW_DRAFT_FOR_EMPTY_CHAT = new ABProp(19287, "false", "false");
-
-    /**
-     * The {@code web_anr_throttle_history_sync_db_writes} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_anr_throttle_history_sync_db_writes:[19298,"bool",!1,!1]
-     */
-    public static final ABProp WEB_ANR_THROTTLE_HISTORY_SYNC_DB_WRITES = new ABProp(19298, "false", "false");
 
     /**
      * The {@code newsletter_rcat_field_generating_enabled} AB prop.
@@ -6373,9 +6569,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code channels_qpl_improvements_supported_types} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_qpl_improvements_supported_types:[19589,"string","","1,2"]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_qpl_improvements_supported_types:[19589,"string","",""]
      */
-    public static final ABProp CHANNELS_QPL_IMPROVEMENTS_SUPPORTED_TYPES = new ABProp(19589, "", "1,2");
+    public static final ABProp CHANNELS_QPL_IMPROVEMENTS_SUPPORTED_TYPES = new ABProp(19589, "", "");
 
     /**
      * The {@code ai_rich_response_forwarding_verification_enabled_v1} AB prop.
@@ -6406,18 +6602,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp LID_STATUS_NON_SOAKED_CLIENT_SUPPORT_ENABLED = new ABProp(19696, "true", "true");
 
     /**
-     * The {@code web_hybrid_getters_cache_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_hybrid_getters_cache_enabled:[19700,"bool",!1,!1]
-     */
-    public static final ABProp WEB_HYBRID_GETTERS_CACHE_ENABLED = new ABProp(19700, "false", "false");
-
-    /**
      * The {@code ctwa_per_customer_data_sharing_controls_do_not_show_msg_until_chosen} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_per_customer_data_sharing_controls_do_not_show_msg_until_chosen:[19763,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_per_customer_data_sharing_controls_do_not_show_msg_until_chosen:[19763,"bool",!1,!1]
      */
-    public static final ABProp CTWA_PER_CUSTOMER_DATA_SHARING_CONTROLS_DO_NOT_SHOW_MSG_UNTIL_CHOSEN = new ABProp(19763, "false", "true");
+    public static final ABProp CTWA_PER_CUSTOMER_DATA_SHARING_CONTROLS_DO_NOT_SHOW_MSG_UNTIL_CHOSEN = new ABProp(19763, "false", "false");
 
     /**
      * The {@code channels_quiz_sending_enabled} AB prop.
@@ -6432,6 +6621,20 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: channels_quiz_receiving_enabled:[19778,"bool",!1,!1]
      */
     public static final ABProp CHANNELS_QUIZ_RECEIVING_ENABLED = new ABProp(19778, "false", "false");
+
+    /**
+     * The {@code group_history_message_count_receiver_upper_limit} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_message_count_receiver_upper_limit:[19811,"int",100,100]
+     */
+    public static final ABProp GROUP_HISTORY_MESSAGE_COUNT_RECEIVER_UPPER_LIMIT = new ABProp(19811, "100", "100");
+
+    /**
+     * The {@code enable_waiting_room_ui} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_waiting_room_ui:[19819,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_WAITING_ROOM_UI = new ABProp(19819, "false", "false");
 
     /**
      * The {@code ai_metabot_document_upload_size_limit_mb} AB prop.
@@ -6560,18 +6763,25 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp BIZ_AI_AGENT_THREAD_STATUS_HISTORY_SYNC_ENABLED = new ABProp(20099, "false", "true");
 
     /**
-     * The {@code channels_sticker_pack_rendering} AB prop.
+     * The {@code smb_qp_bb_chat_list_banner} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_sticker_pack_rendering:[20182,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_qp_bb_chat_list_banner:[20172,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_STICKER_PACK_RENDERING = new ABProp(20182, "false", "true");
+    public static final ABProp SMB_QP_BB_CHAT_LIST_BANNER = new ABProp(20172, "false", "false");
 
     /**
-     * The {@code channel_sticker_pack_forwarding} AB prop.
+     * The {@code channels_sticker_pack_rendering} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channel_sticker_pack_forwarding:[20212,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_sticker_pack_rendering:[20182,"bool",!1,!1]
      */
-    public static final ABProp CHANNEL_STICKER_PACK_FORWARDING = new ABProp(20212, "false", "false");
+    public static final ABProp CHANNELS_STICKER_PACK_RENDERING = new ABProp(20182, "false", "false");
+
+    /**
+     * The {@code start_chat_context_request_timeout_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: start_chat_context_request_timeout_ms:[20199,"int",500,500]
+     */
+    public static final ABProp START_CHAT_CONTEXT_REQUEST_TIMEOUT_MS = new ABProp(20199, "500", "500");
 
     /**
      * The {@code ctwa_smb_detected_outcome_lists_enabled} AB prop.
@@ -6581,11 +6791,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CTWA_SMB_DETECTED_OUTCOME_LISTS_ENABLED = new ABProp(20220, "false", "true");
 
     /**
+     * The {@code win_hybrid_force_persistent_storage_permission} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_force_persistent_storage_permission:[20260,"bool",!0,!0]
+     */
+    public static final ABProp WIN_HYBRID_FORCE_PERSISTENT_STORAGE_PERMISSION = new ABProp(20260, "true", "true");
+
+    /**
      * The {@code channels_music_receiver_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_music_receiver_enabled:[20266,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_music_receiver_enabled:[20266,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_MUSIC_RECEIVER_ENABLED = new ABProp(20266, "false", "true");
+    public static final ABProp CHANNELS_MUSIC_RECEIVER_ENABLED = new ABProp(20266, "false", "false");
 
     /**
      * The {@code admin_only_mention_everyone_group_size} AB prop.
@@ -6602,11 +6819,25 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_USE_KALEIDOSCOPE_MEDIA_CHECK_ENABLED = new ABProp(20375, "false", "false");
 
     /**
+     * The {@code mm_user_controls_entry_points_update_m1_menu} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mm_user_controls_entry_points_update_m1_menu:[20381,"bool",!1,!0]
+     */
+    public static final ABProp MM_USER_CONTROLS_ENTRY_POINTS_UPDATE_M1_MENU = new ABProp(20381, "false", "true");
+
+    /**
      * The {@code mm_user_controls_entry_points_update_m1_icon} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: mm_user_controls_entry_points_update_m1_icon:[20388,"bool",!1,!0]
      */
     public static final ABProp MM_USER_CONTROLS_ENTRY_POINTS_UPDATE_M1_ICON = new ABProp(20388, "false", "true");
+
+    /**
+     * The {@code ai_chat_meta_ai_glasses_banner_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_meta_ai_glasses_banner_enabled:[20405,"bool",!1,!0]
+     */
+    public static final ABProp AI_CHAT_META_AI_GLASSES_BANNER_ENABLED = new ABProp(20405, "false", "true");
 
     /**
      * The {@code ctwa_native_ads_creation_web_hawk_tool_enabled} AB prop.
@@ -6616,11 +6847,39 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CTWA_NATIVE_ADS_CREATION_WEB_HAWK_TOOL_ENABLED = new ABProp(20442, "false", "false");
 
     /**
+     * The {@code username_max_length} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_max_length:[20459,"int",35,35]
+     */
+    public static final ABProp USERNAME_MAX_LENGTH = new ABProp(20459, "35", "35");
+
+    /**
      * The {@code smba_business_broadcast_genai_custom_user_prompt_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: smba_business_broadcast_genai_custom_user_prompt_enabled:[20464,"bool",!1,!0]
      */
     public static final ABProp SMBA_BUSINESS_BROADCAST_GENAI_CUSTOM_USER_PROMPT_ENABLED = new ABProp(20464, "false", "true");
+
+    /**
+     * The {@code coex_business_broadcast_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: coex_business_broadcast_enabled:[20480,"bool",!1,!0]
+     */
+    public static final ABProp COEX_BUSINESS_BROADCAST_ENABLED = new ABProp(20480, "false", "true");
+
+    /**
+     * The {@code username_min_length} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_min_length:[20494,"int",3,3]
+     */
+    public static final ABProp USERNAME_MIN_LENGTH = new ABProp(20494, "3", "3");
+
+    /**
+     * The {@code enable_video_metrics_fix} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_video_metrics_fix:[20520,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_VIDEO_METRICS_FIX = new ABProp(20520, "false", "false");
 
     /**
      * The {@code ai_web_meta_ai_image_input_enabled} AB prop.
@@ -6658,13 +6917,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_WEBTP_USE_THUMBNAIL_RENDERER = new ABProp(20555, "false", "false");
 
     /**
-     * The {@code web_voip_video_renderer} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_video_renderer:[20573,"int",0,0]
-     */
-    public static final ABProp WEB_VOIP_VIDEO_RENDERER = new ABProp(20573, "0", "0");
-
-    /**
      * The {@code ai_web_meta_ai_pdf_document_input_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_web_meta_ai_pdf_document_input_enabled:[20581,"bool",!1,!1]
@@ -6677,6 +6929,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_individual_new_chat_msg_latest_rampup_date:[20601,"int",0,0]
      */
     public static final ABProp WA_INDIVIDUAL_NEW_CHAT_MSG_LATEST_RAMPUP_DATE = new ABProp(20601, "0", "0");
+
+    /**
+     * The {@code ai_search_meta_ai_send_button_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_search_meta_ai_send_button_enabled:[20603,"bool",!0,!0]
+     */
+    public static final ABProp AI_SEARCH_META_AI_SEND_BUTTON_ENABLED = new ABProp(20603, "true", "true");
 
     /**
      * The {@code wa_webtp_use_pdf_renderer} AB prop.
@@ -6693,6 +6952,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_WEB_CLEAR_SELECTED_CHATS_ENABLED = new ABProp(20626, "false", "false");
 
     /**
+     * The {@code wa_individual_new_chat_msg_capping_fetch_ttl_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_individual_new_chat_msg_capping_fetch_ttl_seconds:[20649,"int",3600,3600]
+     */
+    public static final ABProp WA_INDIVIDUAL_NEW_CHAT_MSG_CAPPING_FETCH_TTL_SECONDS = new ABProp(20649, "3600", "3600");
+
+    /**
      * The {@code ai_chat_threads_infra_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_threads_infra_enabled:[20652,"bool",!1,!1]
@@ -6700,11 +6966,32 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_CHAT_THREADS_INFRA_ENABLED = new ABProp(20652, "false", "false");
 
     /**
+     * The {@code group_history_support_history_sync_receiver_pre_chat} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_support_history_sync_receiver_pre_chat:[20658,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_HISTORY_SUPPORT_HISTORY_SYNC_RECEIVER_PRE_CHAT = new ABProp(20658, "false", "false");
+
+    /**
+     * The {@code wa_individual_new_chat_msg_capping_mv_get_subscription_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_individual_new_chat_msg_capping_mv_get_subscription_v2:[20667,"bool",!1,!0]
+     */
+    public static final ABProp WA_INDIVIDUAL_NEW_CHAT_MSG_CAPPING_MV_GET_SUBSCRIPTION_V2 = new ABProp(20667, "false", "true");
+
+    /**
      * The {@code ctwa_native_ads_creation_web_targeting_modal_hawk_tool_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_native_ads_creation_web_targeting_modal_hawk_tool_enabled:[20731,"bool",!1,!1]
      */
     public static final ABProp CTWA_NATIVE_ADS_CREATION_WEB_TARGETING_MODAL_HAWK_TOOL_ENABLED = new ABProp(20731, "false", "false");
+
+    /**
+     * The {@code ai_rich_response_forward_media_sending_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_forward_media_sending_enabled:[20747,"bool",!1,!1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_FORWARD_MEDIA_SENDING_ENABLED = new ABProp(20747, "false", "false");
 
     /**
      * The {@code profile_scraping_privacy_token_in_about_usync} AB prop.
@@ -6749,11 +7036,25 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CHANNELS_INVITE_CONTACTS_TO_FOLLOW_SENDER_LOGGING_ENABLED = new ABProp(20837, "false", "false");
 
     /**
+     * The {@code enable_3p_contacts_share_hybrid} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_3p_contacts_share_hybrid:[20849,"bool",!1,!0]
+     */
+    public static final ABProp ENABLE_3P_CONTACTS_SHARE_HYBRID = new ABProp(20849, "false", "true");
+
+    /**
      * The {@code hide_auto_quotes_on_web} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: hide_auto_quotes_on_web:[20892,"bool",!1,!1]
      */
     public static final ABProp HIDE_AUTO_QUOTES_ON_WEB = new ABProp(20892, "false", "false");
+
+    /**
+     * The {@code enable_windows_jumplist_hybrid} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_windows_jumplist_hybrid:[20899,"bool",!1,!0]
+     */
+    public static final ABProp ENABLE_WINDOWS_JUMPLIST_HYBRID = new ABProp(20899, "false", "true");
 
     /**
      * The {@code ai_rewrite_load_more_enabled} AB prop.
@@ -6768,13 +7069,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_group_calling:[20924,"bool",!1,!1]
      */
     public static final ABProp ENABLE_WEB_GROUP_CALLING = new ABProp(20924, "false", "false");
-
-    /**
-     * The {@code smba_business_broadcast_genai_share_message_history} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smba_business_broadcast_genai_share_message_history:[20926,"bool",!1,!1]
-     */
-    public static final ABProp SMBA_BUSINESS_BROADCAST_GENAI_SHARE_MESSAGE_HISTORY = new ABProp(20926, "false", "false");
 
     /**
      * The {@code smba_business_broadcast_genai_text_model} AB prop.
@@ -6840,6 +7134,27 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp ENABLE_SHARING_FILES_FROM_WEB_WINDOWS_HYBRID = new ABProp(21184, "false", "true");
 
     /**
+     * The {@code pq_keys_upload} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pq_keys_upload:[21198,"bool",!1,!1]
+     */
+    public static final ABProp PQ_KEYS_UPLOAD = new ABProp(21198, "false", "false");
+
+    /**
+     * The {@code pq_max_keys_on_server} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pq_max_keys_on_server:[21200,"int",200,200]
+     */
+    public static final ABProp PQ_MAX_KEYS_ON_SERVER = new ABProp(21200, "200", "200");
+
+    /**
+     * The {@code pq_batch_upload_size} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pq_batch_upload_size:[21201,"int",10,10]
+     */
+    public static final ABProp PQ_BATCH_UPLOAD_SIZE = new ABProp(21201, "10", "10");
+
+    /**
      * The {@code paa_support_for_disabled_epehemerality} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: paa_support_for_disabled_epehemerality:[21235,"bool",!1,!0]
@@ -6847,11 +7162,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp PAA_SUPPORT_FOR_DISABLED_EPEHEMERALITY = new ABProp(21235, "false", "true");
 
     /**
-     * The {@code web_navigation_bar_updates_tab} AB prop.
+     * The {@code ctwa_smb_ae_onboarding_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_navigation_bar_updates_tab:[21250,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_smb_ae_onboarding_enabled:[21259,"bool",!1,!0]
      */
-    public static final ABProp WEB_NAVIGATION_BAR_UPDATES_TAB = new ABProp(21250, "false", "false");
+    public static final ABProp CTWA_SMB_AE_ONBOARDING_ENABLED = new ABProp(21259, "false", "true");
 
     /**
      * The {@code group_history_settings} AB prop.
@@ -6870,9 +7185,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code group_history_messages_time_limit_receiver_enforcement_secs} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_messages_time_limit_receiver_enforcement_secs:[21313,"int",1209600,1209600]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_messages_time_limit_receiver_enforcement_secs:[21313,"int",3888000,3888000]
      */
-    public static final ABProp GROUP_HISTORY_MESSAGES_TIME_LIMIT_RECEIVER_ENFORCEMENT_SECS = new ABProp(21313, "1209600", "1209600");
+    public static final ABProp GROUP_HISTORY_MESSAGES_TIME_LIMIT_RECEIVER_ENFORCEMENT_SECS = new ABProp(21313, "3888000", "3888000");
 
     /**
      * The {@code web_voip_video_capture_impl} AB prop.
@@ -6880,6 +7195,20 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_video_capture_impl:[21350,"int",0,0]
      */
     public static final ABProp WEB_VOIP_VIDEO_CAPTURE_IMPL = new ABProp(21350, "0", "0");
+
+    /**
+     * The {@code ai_rich_response_forward_media_receiving_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_forward_media_receiving_enabled:[21363,"bool",!1,!1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_FORWARD_MEDIA_RECEIVING_ENABLED = new ABProp(21363, "false", "false");
+
+    /**
+     * The {@code wa_individual_new_chat_msg_fci_staleness_ttl_in_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_individual_new_chat_msg_fci_staleness_ttl_in_seconds:[21410,"int",120,120]
+     */
+    public static final ABProp WA_INDIVIDUAL_NEW_CHAT_MSG_FCI_STALENESS_TTL_IN_SECONDS = new ABProp(21410, "120", "120");
 
     /**
      * The {@code smba_bb_genai_composer_min_words} AB prop.
@@ -6915,6 +7244,20 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_continuous_session_transparency_notice_enabled:[21510,"bool",!1,!1]
      */
     public static final ABProp AI_CONTINUOUS_SESSION_TRANSPARENCY_NOTICE_ENABLED = new ABProp(21510, "false", "false");
+
+    /**
+     * The {@code enable_tooltip_for_media_hub} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_tooltip_for_media_hub:[21535,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_TOOLTIP_FOR_MEDIA_HUB = new ABProp(21535, "false", "false");
+
+    /**
+     * The {@code group_history_receiver_floating_banner} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_receiver_floating_banner:[21568,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_HISTORY_RECEIVER_FLOATING_BANNER = new ABProp(21568, "false", "false");
 
     /**
      * The {@code unified_calling_entry_point_desktop_type} AB prop.
@@ -7029,6 +7372,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp MM_OPTIMIZED_DELIVERY_REPLACING_SHIMMED_LINKS_ENABLED = new ABProp(21782, "false", "false");
 
     /**
+     * The {@code media_quality_auto_download_settings_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_quality_auto_download_settings_enabled:[21784,"bool",!1,!1]
+     */
+    public static final ABProp MEDIA_QUALITY_AUTO_DOWNLOAD_SETTINGS_ENABLED = new ABProp(21784, "false", "false");
+
+    /**
      * The {@code functional_chatlist_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: functional_chatlist_enabled:[21799,"bool",!1,!0]
@@ -7064,6 +7414,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WAVOIP_ML_BWE_GC_HD_TARGET_MODEL_DOWNLOAD_VERSIONS = new ABProp(21822, "", "");
 
     /**
+     * The {@code username_lid_migration_calling} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_lid_migration_calling:[21890,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_LID_MIGRATION_CALLING = new ABProp(21890, "false", "false");
+
+    /**
      * The {@code wa_web_enable_granular_notifications} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_enable_granular_notifications:[21909,"bool",!1,!1]
@@ -7076,6 +7433,20 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_disable_prefetch_loadables:[21917,"bool",!1,!1]
      */
     public static final ABProp WA_WEB_DISABLE_PREFETCH_LOADABLES = new ABProp(21917, "false", "false");
+
+    /**
+     * The {@code defense_mode_quarantine_message_expiration_window} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: defense_mode_quarantine_message_expiration_window:[21918,"int",1210000,1210000]
+     */
+    public static final ABProp DEFENSE_MODE_QUARANTINE_MESSAGE_EXPIRATION_WINDOW = new ABProp(21918, "1210000", "1210000");
+
+    /**
+     * The {@code defense_mode_quarantine_bulk_unblock_limit} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: defense_mode_quarantine_bulk_unblock_limit:[21921,"int",50,50]
+     */
+    public static final ABProp DEFENSE_MODE_QUARANTINE_BULK_UNBLOCK_LIMIT = new ABProp(21921, "50", "50");
 
     /**
      * The {@code username_suggestions_enabled} AB prop.
@@ -7111,6 +7482,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_thread_capability_enabled:[22038,"bool",!1,!1]
      */
     public static final ABProp AI_CHAT_THREAD_CAPABILITY_ENABLED = new ABProp(22038, "false", "false");
+
+    /**
+     * The {@code ctwa_smb_ae_onboarding_compatability_code} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_smb_ae_onboarding_compatability_code:[22067,"int",0,127]
+     */
+    public static final ABProp CTWA_SMB_AE_ONBOARDING_COMPATABILITY_CODE = new ABProp(22067, "0", "127");
 
     /**
      * The {@code ai_chat_threads_historical_messages_migration_enabled} AB prop.
@@ -7211,6 +7589,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp IS_SPOILER_RICH_FORMAT_ENABLED = new ABProp(22221, "false", "false");
 
     /**
+     * The {@code group_history_settings_query} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_settings_query:[22230,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_HISTORY_SETTINGS_QUERY = new ABProp(22230, "false", "false");
+
+    /**
      * The {@code ai_group_participation_add_tee_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_participation_add_tee_enabled:[22236,"bool",!1,!1]
@@ -7230,6 +7615,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: channels_invite_contacts_to_follow_receiver_invalid_message_drop_endabled:[22280,"bool",!0,!0]
      */
     public static final ABProp CHANNELS_INVITE_CONTACTS_TO_FOLLOW_RECEIVER_INVALID_MESSAGE_DROP_ENDABLED = new ABProp(22280, "true", "true");
+
+    /**
+     * The {@code ai_pdfn_nux_ai_group_notice_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_pdfn_nux_ai_group_notice_id:[22298,"string"," "," "]
+     */
+    public static final ABProp AI_PDFN_NUX_AI_GROUP_NOTICE_ID = new ABProp(22298, " ", " ");
 
     /**
      * The {@code ai_metabot_document_ocr_image_conversion_enabled} AB prop.
@@ -7260,6 +7652,27 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CHANNELS_ADMIN_PROFILES_RECEIVER_ENABLED = new ABProp(22318, "false", "true");
 
     /**
+     * The {@code group_history_reporting} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_reporting:[22329,"bool",!0,!0]
+     */
+    public static final ABProp GROUP_HISTORY_REPORTING = new ABProp(22329, "true", "true");
+
+    /**
+     * The {@code in_app_bug_reporting_description_good_quality_chars} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: in_app_bug_reporting_description_good_quality_chars:[22361,"int",50,50]
+     */
+    public static final ABProp IN_APP_BUG_REPORTING_DESCRIPTION_GOOD_QUALITY_CHARS = new ABProp(22361, "50", "50");
+
+    /**
+     * The {@code in_app_bug_reporting_show_quality_hints_v1} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: in_app_bug_reporting_show_quality_hints_v1:[22363,"bool",!1,!0]
+     */
+    public static final ABProp IN_APP_BUG_REPORTING_SHOW_QUALITY_HINTS_V1 = new ABProp(22363, "false", "true");
+
+    /**
      * The {@code smba_business_broadcast_genai_master_abprop} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: smba_business_broadcast_genai_master_abprop:[22384,"bool",!1,!1]
@@ -7272,13 +7685,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: utility_payment_reminder_m1_enabled:[22434,"bool",!1,!1]
      */
     public static final ABProp UTILITY_PAYMENT_REMINDER_M1_ENABLED = new ABProp(22434, "false", "false");
-
-    /**
-     * The {@code wa_web_reactions_2} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_reactions_2:[22469,"bool",!1,!0]
-     */
-    public static final ABProp WA_WEB_REACTIONS_2 = new ABProp(22469, "false", "true");
 
     /**
      * The {@code ai_contextual_writing_help_enabled} AB prop.
@@ -7337,11 +7743,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_PHONE_NUMBER_GLOBAL_SEARCH = new ABProp(22603, "false", "false");
 
     /**
-     * The {@code wa_web_create_group_in_filter} AB prop.
+     * The {@code win_hybrid_voip_anr_optimizations} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_create_group_in_filter:[22617,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_voip_anr_optimizations:[22616,"int",0,0]
      */
-    public static final ABProp WA_WEB_CREATE_GROUP_IN_FILTER = new ABProp(22617, "false", "true");
+    public static final ABProp WIN_HYBRID_VOIP_ANR_OPTIMIZATIONS = new ABProp(22616, "0", "0");
 
     /**
      * The {@code member_name_tag_web_sender_enabled} AB prop.
@@ -7386,6 +7792,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_CONTEXTUAL_WRITING_HELP_NUM_SUGGESTIONS = new ABProp(22759, "4", "4");
 
     /**
+     * The {@code ai_pdfn_nux_ai_group_tee_notice_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_pdfn_nux_ai_group_tee_notice_id:[22773,"string"," "," "]
+     */
+    public static final ABProp AI_PDFN_NUX_AI_GROUP_TEE_NOTICE_ID = new ABProp(22773, " ", " ");
+
+    /**
      * The {@code mm_optimized_delivery_app_cta_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: mm_optimized_delivery_app_cta_enabled:[22776,"bool",!1,!1]
@@ -7398,6 +7811,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_image_upload_cache:[22784,"bool",!1,!1]
      */
     public static final ABProp WA_MEDIA_IMAGE_UPLOAD_CACHE = new ABProp(22784, "false", "false");
+
+    /**
+     * The {@code utility_payment_reminder_m1_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: utility_payment_reminder_m1_logging_enabled:[22785,"bool",!1,!1]
+     */
+    public static final ABProp UTILITY_PAYMENT_REMINDER_M1_LOGGING_ENABLED = new ABProp(22785, "false", "false");
 
     /**
      * The {@code ai_imagine_loading_indicator_enabled} AB prop.
@@ -7435,13 +7855,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp SYNCED_MESSAGE_KEYS_PROCESSING_TYPE = new ABProp(22825, "control", "control");
 
     /**
-     * The {@code wa_web_favicon_badging_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_favicon_badging_enabled:[22924,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_FAVICON_BADGING_ENABLED = new ABProp(22924, "false", "false");
-
-    /**
      * The {@code web_anr_file_size_threshold_to_use_worker_mb} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_anr_file_size_threshold_to_use_worker_mb:[22930,"int",0,0]
@@ -7470,20 +7883,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WAWEB_CHATINFO_REFRESH = new ABProp(23018, "false", "true");
 
     /**
-     * The {@code smb_graphql_merchant_info_set_compliance} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_graphql_merchant_info_set_compliance:[23026,"bool",!1,!1]
-     */
-    public static final ABProp SMB_GRAPHQL_MERCHANT_INFO_SET_COMPLIANCE = new ABProp(23026, "false", "false");
-
-    /**
-     * The {@code smb_graphql_merchant_info_get_compliance} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_graphql_merchant_info_get_compliance:[23027,"bool",!1,!1]
-     */
-    public static final ABProp SMB_GRAPHQL_MERCHANT_INFO_GET_COMPLIANCE = new ABProp(23027, "false", "false");
-
-    /**
      * The {@code br_smb_paymentshome_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: br_smb_paymentshome_enabled:[23042,"bool",!1,!1]
@@ -7498,11 +7897,25 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_VOIP_LOAD_WASM_VARIANT = new ABProp(23045, "prod-nonlab", "prod-nonlab");
 
     /**
+     * The {@code webview2_disable_gpu_acceleration_memory_threshold_mb} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: webview2_disable_gpu_acceleration_memory_threshold_mb:[23073,"int",-1,-1]
+     */
+    public static final ABProp WEBVIEW2_DISABLE_GPU_ACCELERATION_MEMORY_THRESHOLD_MB = new ABProp(23073, "-1", "-1");
+
+    /**
+     * The {@code channels_admin_profiles_update_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_admin_profiles_update_enabled:[23168,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_ADMIN_PROFILES_UPDATE_ENABLED = new ABProp(23168, "false", "false");
+
+    /**
      * The {@code ai_chat_threads_web_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_threads_web_enabled:[23169,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_threads_web_enabled:[23169,"bool",!1,!1]
      */
-    public static final ABProp AI_CHAT_THREADS_WEB_ENABLED = new ABProp(23169, "false", "true");
+    public static final ABProp AI_CHAT_THREADS_WEB_ENABLED = new ABProp(23169, "false", "false");
 
     /**
      * The {@code channels_admin_profiles_forwarding_to_chats_enabled} AB prop.
@@ -7510,6 +7923,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: channels_admin_profiles_forwarding_to_chats_enabled:[23170,"bool",!1,!1]
      */
     public static final ABProp CHANNELS_ADMIN_PROFILES_FORWARDING_TO_CHATS_ENABLED = new ABProp(23170, "false", "false");
+
+    /**
+     * The {@code channels_admin_profiles_forwarding_to_status_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_admin_profiles_forwarding_to_status_enabled:[23171,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_ADMIN_PROFILES_FORWARDING_TO_STATUS_ENABLED = new ABProp(23171, "false", "false");
 
     /**
      * The {@code channels_admin_profiles_list_enabled} AB prop.
@@ -7605,9 +8025,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code mex_get_privacy_settings_mode} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: mex_get_privacy_settings_mode:[23463,"int",0,0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mex_get_privacy_settings_mode:[23463,"int",0,1]
      */
-    public static final ABProp MEX_GET_PRIVACY_SETTINGS_MODE = new ABProp(23463, "0", "0");
+    public static final ABProp MEX_GET_PRIVACY_SETTINGS_MODE = new ABProp(23463, "0", "1");
 
     /**
      * The {@code coex_calling_permissions_3p_enabled} AB prop.
@@ -7659,6 +8079,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CHANNEL_VIEWS_VPV_DEFINITION_ENABLED = new ABProp(23616, "false", "false");
 
     /**
+     * The {@code ctwa_smb_ae_onboarding_nux_auto_trigger_on_list_home} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_smb_ae_onboarding_nux_auto_trigger_on_list_home:[23677,"bool",!1,!0]
+     */
+    public static final ABProp CTWA_SMB_AE_ONBOARDING_NUX_AUTO_TRIGGER_ON_LIST_HOME = new ABProp(23677, "false", "true");
+
+    /**
      * The {@code aigc_version} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: aigc_version:[23692,"int",1,1]
@@ -7666,18 +8093,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AIGC_VERSION = new ABProp(23692, "1", "1");
 
     /**
-     * The {@code ai_chat_threads_web_msgs_load_limit} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_threads_web_msgs_load_limit:[23694,"int",50,50]
-     */
-    public static final ABProp AI_CHAT_THREADS_WEB_MSGS_LOAD_LIMIT = new ABProp(23694, "50", "50");
-
-    /**
      * The {@code web_chatpsa_forwarding} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_chatpsa_forwarding:[23695,"bool",!1,!1]
      */
     public static final ABProp WEB_CHATPSA_FORWARDING = new ABProp(23695, "false", "false");
+
+    /**
+     * The {@code utility_appointment_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: utility_appointment_logging_enabled:[23709,"bool",!1,!0]
+     */
+    public static final ABProp UTILITY_APPOINTMENT_LOGGING_ENABLED = new ABProp(23709, "false", "true");
 
     /**
      * The {@code ai_web_ask_meta_ai_enabled} AB prop.
@@ -7696,9 +8123,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code web_voip_dynamic_thread_preallocate_count} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_dynamic_thread_preallocate_count:[23789,"int",0,0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_dynamic_thread_preallocate_count:[23789,"int",6,6]
      */
-    public static final ABProp WEB_VOIP_DYNAMIC_THREAD_PREALLOCATE_COUNT = new ABProp(23789, "0", "0");
+    public static final ABProp WEB_VOIP_DYNAMIC_THREAD_PREALLOCATE_COUNT = new ABProp(23789, "6", "6");
 
     /**
      * The {@code username_channels_pn_privacy_enabled} AB prop.
@@ -7745,9 +8172,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code scheduled_messages_sender_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: scheduled_messages_sender_enabled:[23845,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: scheduled_messages_sender_enabled:[23845,"bool",!1,!0]
      */
-    public static final ABProp SCHEDULED_MESSAGES_SENDER_ENABLED = new ABProp(23845, "false", "false");
+    public static final ABProp SCHEDULED_MESSAGES_SENDER_ENABLED = new ABProp(23845, "false", "true");
 
     /**
      * The {@code smbi_premium_broadcast_max_recipient_limit} AB prop.
@@ -7785,11 +8212,25 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_MODE_SELECTOR_ENABLED = new ABProp(23885, "false", "false");
 
     /**
+     * The {@code coex_calling_enabled_business} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: coex_calling_enabled_business:[23933,"bool",!1,!0]
+     */
+    public static final ABProp COEX_CALLING_ENABLED_BUSINESS = new ABProp(23933, "false", "true");
+
+    /**
      * The {@code pix_onboarding_new_content_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: pix_onboarding_new_content_enabled:[23953,"bool",!1,!1]
      */
     public static final ABProp PIX_ONBOARDING_NEW_CONTENT_ENABLED = new ABProp(23953, "false", "false");
+
+    /**
+     * The {@code bug_reporting_async_attachments_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bug_reporting_async_attachments_enabled:[23978,"bool",!1,!1]
+     */
+    public static final ABProp BUG_REPORTING_ASYNC_ATTACHMENTS_ENABLED = new ABProp(23978, "false", "false");
 
     /**
      * The {@code channel_status_creation} AB prop.
@@ -7815,9 +8256,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code group_from_group} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: group_from_group:[24024,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_from_group:[24024,"bool",!1,!1]
      */
-    public static final ABProp GROUP_FROM_GROUP = new ABProp(24024, "false", "true");
+    public static final ABProp GROUP_FROM_GROUP = new ABProp(24024, "false", "false");
 
     /**
      * The {@code aura_ringtones_enabled} AB prop.
@@ -7834,11 +8275,32 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AURA_RINGTONES_BENEFIT_ACTIVE = new ABProp(24050, "false", "false");
 
     /**
+     * The {@code ctwa_3pd_post_dc_depth_limit} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_3pd_post_dc_depth_limit:[24061,"int",0,7]
+     */
+    public static final ABProp CTWA_3PD_POST_DC_DEPTH_LIMIT = new ABProp(24061, "0", "7");
+
+    /**
      * The {@code ai_unified_response_imagine_receiver_web_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_unified_response_imagine_receiver_web_enabled:[24109,"bool",!1,!1]
      */
     public static final ABProp AI_UNIFIED_RESPONSE_IMAGINE_RECEIVER_WEB_ENABLED = new ABProp(24109, "false", "false");
+
+    /**
+     * The {@code wa_status_chain_new_at_end} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_status_chain_new_at_end:[24110,"bool",!1,!1]
+     */
+    public static final ABProp WA_STATUS_CHAIN_NEW_AT_END = new ABProp(24110, "false", "false");
+
+    /**
+     * The {@code biz_ai_agent_3p_store_links_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_agent_3p_store_links_enabled:[24114,"int",0,0]
+     */
+    public static final ABProp BIZ_AI_AGENT_3P_STORE_LINKS_ENABLED = new ABProp(24114, "0", "0");
 
     /**
      * The {@code lists_chat_list_row_pill_enabled} AB prop.
@@ -7853,6 +8315,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_history_sync_worker_enabled:[24147,"bool",!1,!1]
      */
     public static final ABProp WEB_HISTORY_SYNC_WORKER_ENABLED = new ABProp(24147, "false", "false");
+
+    /**
+     * The {@code pq_1on1_message_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pq_1on1_message_enabled:[24160,"bool",!1,!1]
+     */
+    public static final ABProp PQ_1ON1_MESSAGE_ENABLED = new ABProp(24160, "false", "false");
 
     /**
      * The {@code bug_reporting_using_graphql} AB prop.
@@ -7876,6 +8345,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WAVOIP_ML_NADL_MODEL_DOWNLOAD_VERSIONS = new ABProp(24174, "", "");
 
     /**
+     * The {@code peer_message_lid_migration_outgoing} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: peer_message_lid_migration_outgoing:[24184,"bool",!1,!1]
+     */
+    public static final ABProp PEER_MESSAGE_LID_MIGRATION_OUTGOING = new ABProp(24184, "false", "false");
+
+    /**
      * The {@code is_spoiler_rich_format_sender_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: is_spoiler_rich_format_sender_enabled:[24210,"bool",!1,!0]
@@ -7885,16 +8361,16 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code flows_wa_web_agm_cta} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: flows_wa_web_agm_cta:[24215,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: flows_wa_web_agm_cta:[24215,"bool",!0,!0]
      */
-    public static final ABProp FLOWS_WA_WEB_AGM_CTA = new ABProp(24215, "false", "true");
+    public static final ABProp FLOWS_WA_WEB_AGM_CTA = new ABProp(24215, "true", "true");
 
     /**
      * The {@code flows_wa_web_responses_download} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: flows_wa_web_responses_download:[24216,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: flows_wa_web_responses_download:[24216,"bool",!0,!0]
      */
-    public static final ABProp FLOWS_WA_WEB_RESPONSES_DOWNLOAD = new ABProp(24216, "false", "true");
+    public static final ABProp FLOWS_WA_WEB_RESPONSES_DOWNLOAD = new ABProp(24216, "true", "true");
 
     /**
      * The {@code enable_mention_everyone_syncd_sender} AB prop.
@@ -7902,6 +8378,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_mention_everyone_syncd_sender:[24244,"bool",!1,!1]
      */
     public static final ABProp ENABLE_MENTION_EVERYONE_SYNCD_SENDER = new ABProp(24244, "false", "false");
+
+    /**
+     * The {@code hide_silent_system_message_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: hide_silent_system_message_enabled:[24268,"bool",!1,!1]
+     */
+    public static final ABProp HIDE_SILENT_SYSTEM_MESSAGE_ENABLED = new ABProp(24268, "false", "false");
 
     /**
      * The {@code web_display_lid_contacts} AB prop.
@@ -7925,6 +8408,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_FORCE_LID_CHATS_IN_HISTORY = new ABProp(24343, "true", "true");
 
     /**
+     * The {@code channels_admin_profiles_settings_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_admin_profiles_settings_enabled:[24347,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_ADMIN_PROFILES_SETTINGS_ENABLED = new ABProp(24347, "false", "false");
+
+    /**
      * The {@code ai_group_send_mentioned_pushname_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_send_mentioned_pushname_enabled:[24361,"bool",!1,!1]
@@ -7939,25 +8429,32 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_LOG_CAPACITY_OVERRIDE = new ABProp(24363, "0", "0");
 
     /**
-     * The {@code wa_consumer_entry_point_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_consumer_entry_point_enabled:[24380,"bool",!1,!1]
-     */
-    public static final ABProp WA_CONSUMER_ENTRY_POINT_ENABLED = new ABProp(24380, "false", "false");
-
-    /**
-     * The {@code web_attach_menu_add_drawing_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_attach_menu_add_drawing_enabled:[24384,"bool",!1,!1]
-     */
-    public static final ABProp WEB_ATTACH_MENU_ADD_DRAWING_ENABLED = new ABProp(24384, "false", "false");
-
-    /**
      * The {@code br_smb_pix_payment_request_variant} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: br_smb_pix_payment_request_variant:[24388,"int",0,0]
      */
     public static final ABProp BR_SMB_PIX_PAYMENT_REQUEST_VARIANT = new ABProp(24388, "0", "0");
+
+    /**
+     * The {@code poll_end_time_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_end_time_enabled:[24405,"bool",!1,!1]
+     */
+    public static final ABProp POLL_END_TIME_ENABLED = new ABProp(24405, "false", "false");
+
+    /**
+     * The {@code bug_reporting_rid_in_flytrap} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bug_reporting_rid_in_flytrap:[24421,"bool",!1,!1]
+     */
+    public static final ABProp BUG_REPORTING_RID_IN_FLYTRAP = new ABProp(24421, "false", "false");
+
+    /**
+     * The {@code bug_reporting_pre_uploaded_attachments_on_bug_creation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bug_reporting_pre_uploaded_attachments_on_bug_creation_enabled:[24422,"bool",!1,!1]
+     */
+    public static final ABProp BUG_REPORTING_PRE_UPLOADED_ATTACHMENTS_ON_BUG_CREATION_ENABLED = new ABProp(24422, "false", "false");
 
     /**
      * The {@code wa_web_horizontal_link_previews} AB prop.
@@ -7981,11 +8478,25 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_WEB_ANYONE_CAN_LINK_M2 = new ABProp(24432, "false", "false");
 
     /**
+     * The {@code group_username_updates_as_member_updates_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_username_updates_as_member_updates_enabled:[24477,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_USERNAME_UPDATES_AS_MEMBER_UPDATES_ENABLED = new ABProp(24477, "false", "false");
+
+    /**
      * The {@code ai_unified_response_qpl_logging} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_unified_response_qpl_logging:[24484,"bool",!1,!1]
      */
     public static final ABProp AI_UNIFIED_RESPONSE_QPL_LOGGING = new ABProp(24484, "false", "false");
+
+    /**
+     * The {@code channels_albums_v2_forwarding_to_status_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_albums_v2_forwarding_to_status_enabled:[24488,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_ALBUMS_V2_FORWARDING_TO_STATUS_ENABLED = new ABProp(24488, "false", "false");
 
     /**
      * The {@code is_ai_mode_selector_visible} AB prop.
@@ -8002,11 +8513,32 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_CONSUMER_NOVA_ENTRY_POINT_SETTINGS_ENABLED = new ABProp(24495, "false", "false");
 
     /**
+     * The {@code wa_status_chain_unseen_min_pog} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_status_chain_unseen_min_pog:[24500,"int",3,3]
+     */
+    public static final ABProp WA_STATUS_CHAIN_UNSEEN_MIN_POG = new ABProp(24500, "3", "3");
+
+    /**
      * The {@code enable_web_calling_nux} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_calling_nux:[24504,"bool",!1,!1]
      */
     public static final ABProp ENABLE_WEB_CALLING_NUX = new ABProp(24504, "false", "false");
+
+    /**
+     * The {@code poll_add_option_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_add_option_enabled:[24517,"bool",!1,!1]
+     */
+    public static final ABProp POLL_ADD_OPTION_ENABLED = new ABProp(24517, "false", "false");
+
+    /**
+     * The {@code poll_hide_voters_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_hide_voters_enabled:[24518,"bool",!1,!1]
+     */
+    public static final ABProp POLL_HIDE_VOTERS_ENABLED = new ABProp(24518, "false", "false");
 
     /**
      * The {@code wa_web_reduce_forced_layout_chat_open} AB prop.
@@ -8023,25 +8555,25 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_WEB_CHANNELS_COMET_VIDEO_PLAYER_ENABLED_V2 = new ABProp(24541, "false", "false");
 
     /**
-     * The {@code wa_web_global_search_prefix_based} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_global_search_prefix_based:[24559,"bool",!1,!0]
-     */
-    public static final ABProp WA_WEB_GLOBAL_SEARCH_PREFIX_BASED = new ABProp(24559, "false", "true");
-
-    /**
-     * The {@code wa_web_multi_ppl_typing_indicator_for_chatlist_groups_variant} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_multi_ppl_typing_indicator_for_chatlist_groups_variant:[24560,"int",0,0]
-     */
-    public static final ABProp WA_WEB_MULTI_PPL_TYPING_INDICATOR_FOR_CHATLIST_GROUPS_VARIANT = new ABProp(24560, "0", "0");
-
-    /**
      * The {@code group_member_updates_hide_in_thread_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: group_member_updates_hide_in_thread_enabled:[24584,"bool",!1,!1]
      */
     public static final ABProp GROUP_MEMBER_UPDATES_HIDE_IN_THREAD_ENABLED = new ABProp(24584, "false", "false");
+
+    /**
+     * The {@code group_member_updates_usernames_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_member_updates_usernames_ui_enabled:[24585,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_MEMBER_UPDATES_USERNAMES_UI_ENABLED = new ABProp(24585, "false", "false");
+
+    /**
+     * The {@code group_member_updates_usernames_db_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_member_updates_usernames_db_enabled:[24586,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_MEMBER_UPDATES_USERNAMES_DB_ENABLED = new ABProp(24586, "false", "false");
 
     /**
      * The {@code calling_av_sync_webrtc} AB prop.
@@ -8053,9 +8585,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code scheduled_messages_receiver_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: scheduled_messages_receiver_enabled:[24610,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: scheduled_messages_receiver_enabled:[24610,"bool",!1,!0]
      */
-    public static final ABProp SCHEDULED_MESSAGES_RECEIVER_ENABLED = new ABProp(24610, "false", "false");
+    public static final ABProp SCHEDULED_MESSAGES_RECEIVER_ENABLED = new ABProp(24610, "false", "true");
 
     /**
      * The {@code group_member_updates_usernames_enabled} AB prop.
@@ -8063,6 +8595,20 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: group_member_updates_usernames_enabled:[24617,"bool",!1,!1]
      */
     public static final ABProp GROUP_MEMBER_UPDATES_USERNAMES_ENABLED = new ABProp(24617, "false", "false");
+
+    /**
+     * The {@code ai_group_call_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_call_version:[24652,"int",0,0]
+     */
+    public static final ABProp AI_GROUP_CALL_VERSION = new ABProp(24652, "0", "0");
+
+    /**
+     * The {@code ai_group_call_add_in_call_ahgc_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_call_add_in_call_ahgc_enabled:[24654,"bool",!1,!1]
+     */
+    public static final ABProp AI_GROUP_CALL_ADD_IN_CALL_AHGC_ENABLED = new ABProp(24654, "false", "false");
 
     /**
      * The {@code ai_group_call_max_version_by_platform} AB prop.
@@ -8086,27 +8632,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp PAYMENT_LINKS_TRUST_SIGNALS_OTHER_METATAG_KILL_SWITCH_ENABLED = new ABProp(24662, "false", "false");
 
     /**
-     * The {@code ctwa_web_native_ads_mvp_qe1_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_mvp_qe1_enabled:[24668,"bool",!1,!1]
-     */
-    public static final ABProp CTWA_WEB_NATIVE_ADS_MVP_QE1_ENABLED = new ABProp(24668, "false", "false");
-
-    /**
-     * The {@code ctwa_web_native_ads_mvp_qe2_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_mvp_qe2_enabled:[24669,"bool",!1,!1]
-     */
-    public static final ABProp CTWA_WEB_NATIVE_ADS_MVP_QE2_ENABLED = new ABProp(24669, "false", "false");
-
-    /**
-     * The {@code lists_smb_web_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: lists_smb_web_enabled:[24732,"bool",!1,!1]
-     */
-    public static final ABProp LISTS_SMB_WEB_ENABLED = new ABProp(24732, "false", "false");
-
-    /**
      * The {@code rt_ghs_sender_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: rt_ghs_sender_enabled:[24741,"bool",!1,!0]
@@ -8126,13 +8651,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_consumer_tos_notice_iq_web:[24754,"bool",!1,!1]
      */
     public static final ABProp BIZ_AI_CONSUMER_TOS_NOTICE_IQ_WEB = new ABProp(24754, "false", "false");
-
-    /**
-     * The {@code ctwa_web_native_ads_mvp_qe1_enabled_no_exposure} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_mvp_qe1_enabled_no_exposure:[24761,"bool",!1,!1]
-     */
-    public static final ABProp CTWA_WEB_NATIVE_ADS_MVP_QE1_ENABLED_NO_EXPOSURE = new ABProp(24761, "false", "false");
 
     /**
      * The {@code wa_web_contact_search_tokenized_enabled} AB prop.
@@ -8198,6 +8716,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp ENABLE_MENTION_EVERYONE_SENDER_WEB = new ABProp(24844, "false", "false");
 
     /**
+     * The {@code bug_reporting_abprops_uploaded_on_submissoin} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bug_reporting_abprops_uploaded_on_submissoin:[24850,"bool",!1,!1]
+     */
+    public static final ABProp BUG_REPORTING_ABPROPS_UPLOADED_ON_SUBMISSOIN = new ABProp(24850, "false", "false");
+
+    /**
      * The {@code enhanced_mention_suggestions_non_group_members_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: enhanced_mention_suggestions_non_group_members_enabled:[24852,"bool",!1,!1]
@@ -8212,11 +8737,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp CCI_COMPLIANCE_MM = new ABProp(24853, "false", "false");
 
     /**
-     * The {@code web_bulk_add_contacts_enabled} AB prop.
+     * The {@code windows_contacts_sync_interval} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_bulk_add_contacts_enabled:[24875,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: windows_contacts_sync_interval:[24882,"int",60,5]
      */
-    public static final ABProp WEB_BULK_ADD_CONTACTS_ENABLED = new ABProp(24875, "false", "false");
+    public static final ABProp WINDOWS_CONTACTS_SYNC_INTERVAL = new ABProp(24882, "60", "5");
+
+    /**
+     * The {@code windows_contacts_initial_sync_delay} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: windows_contacts_initial_sync_delay:[24883,"int",10,1]
+     */
+    public static final ABProp WINDOWS_CONTACTS_INITIAL_SYNC_DELAY = new ABProp(24883, "10", "1");
 
     /**
      * The {@code poll_end_time_receiving_enabled} AB prop.
@@ -8238,6 +8770,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: poll_creator_edit_receiving_version:[24886,"int",0,0]
      */
     public static final ABProp POLL_CREATOR_EDIT_RECEIVING_VERSION = new ABProp(24886, "0", "0");
+
+    /**
+     * The {@code poll_creator_edit_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_creator_edit_enabled:[24887,"bool",!1,!1]
+     */
+    public static final ABProp POLL_CREATOR_EDIT_ENABLED = new ABProp(24887, "false", "false");
 
     /**
      * The {@code wa_web_video_comet_video_player_enabled} AB prop.
@@ -8291,9 +8830,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code defense_mode_quarantine} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: defense_mode_quarantine:[24959,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: defense_mode_quarantine:[24959,"bool",!1,!1]
      */
-    public static final ABProp DEFENSE_MODE_QUARANTINE = new ABProp(24959, "false", "true");
+    public static final ABProp DEFENSE_MODE_QUARANTINE = new ABProp(24959, "false", "false");
 
     /**
      * The {@code cci_compliance_ctwa} AB prop.
@@ -8352,11 +8891,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp STATUS_INFRA_1_1_SESSION_SPLIT = new ABProp(25034, "0", "0");
 
     /**
+     * The {@code username_contacts_ui_refresh} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_contacts_ui_refresh:[25059,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_CONTACTS_UI_REFRESH = new ABProp(25059, "false", "false");
+
+    /**
      * The {@code wa_web_comet_video_player_snapl} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_comet_video_player_snapl:[25065,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_comet_video_player_snapl:[25065,"bool",!0,!0]
      */
-    public static final ABProp WA_WEB_COMET_VIDEO_PLAYER_SNAPL = new ABProp(25065, "false", "false");
+    public static final ABProp WA_WEB_COMET_VIDEO_PLAYER_SNAPL = new ABProp(25065, "true", "true");
 
     /**
      * The {@code im_bloks_widget_enable} AB prop.
@@ -8389,9 +8935,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code ai_file_upload_count_limit} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_file_upload_count_limit:[25093,"int",0,1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_file_upload_count_limit:[25093,"int",0,0]
      */
-    public static final ABProp AI_FILE_UPLOAD_COUNT_LIMIT = new ABProp(25093, "0", "1");
+    public static final ABProp AI_FILE_UPLOAD_COUNT_LIMIT = new ABProp(25093, "0", "0");
 
     /**
      * The {@code ai_bot_integration_enabled} AB prop.
@@ -8478,6 +9024,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_BOT_INTEGRATION_BOT_PROFILE = new ABProp(25268, "", "");
 
     /**
+     * The {@code ai_bot_integration_history_sync_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_bot_integration_history_sync_enabled:[25269,"bool",!1,!1]
+     */
+    public static final ABProp AI_BOT_INTEGRATION_HISTORY_SYNC_ENABLED = new ABProp(25269, "false", "false");
+
+    /**
      * The {@code ai_dynamic_mode_selector_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_dynamic_mode_selector_enabled:[25287,"bool",!1,!1]
@@ -8490,6 +9043,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_group_info_notification_row:[25292,"bool",!1,!1]
      */
     public static final ABProp WA_WEB_GROUP_INFO_NOTIFICATION_ROW = new ABProp(25292, "false", "false");
+
+    /**
+     * The {@code may_have_messages_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: may_have_messages_enabled:[25303,"bool",!1,!1]
+     */
+    public static final ABProp MAY_HAVE_MESSAGES_ENABLED = new ABProp(25303, "false", "false");
 
     /**
      * The {@code wa_web_wam_falco_mode} AB prop.
@@ -8562,13 +9122,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_CONSUMER_NOVA_ELIGIBILITY_SUBSCRIPTION_STATUS_CHECK_ENABLED = new ABProp(25388, "false", "false");
 
     /**
-     * The {@code enable_web_voip_dynamic_fps_throttle} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_dynamic_fps_throttle:[25394,"bool",!0,!0]
-     */
-    public static final ABProp ENABLE_WEB_VOIP_DYNAMIC_FPS_THROTTLE = new ABProp(25394, "true", "true");
-
-    /**
      * The {@code wa_web_highlight_me_mention} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_highlight_me_mention:[25408,"bool",!1,!1]
@@ -8611,6 +9164,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp BIZ_VPV_IMPRESSION_LOGGING_ENABLED = new ABProp(25465, "false", "false");
 
     /**
+     * The {@code ai_bot_integration_history_sync_pre_chatd_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_bot_integration_history_sync_pre_chatd_enabled:[25469,"bool",!1,!1]
+     */
+    public static final ABProp AI_BOT_INTEGRATION_HISTORY_SYNC_PRE_CHATD_ENABLED = new ABProp(25469, "false", "false");
+
+    /**
      * The {@code ai_chat_threads_pin_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_threads_pin_enabled:[25517,"bool",!1,!1]
@@ -8625,18 +9185,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_CHAT_THREADS_PIN_MAX_COUNT = new ABProp(25520, "3", "3");
 
     /**
+     * The {@code ai_video_upload_size_limit_mb} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_video_upload_size_limit_mb:[25523,"int",40,40]
+     */
+    public static final ABProp AI_VIDEO_UPLOAD_SIZE_LIMIT_MB = new ABProp(25523, "40", "40");
+
+    /**
      * The {@code ai_file_upload_size_limit_mb} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_file_upload_size_limit_mb:[25524,"int",40,40]
      */
     public static final ABProp AI_FILE_UPLOAD_SIZE_LIMIT_MB = new ABProp(25524, "40", "40");
-
-    /**
-     * The {@code wa_web_notify_for} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_notify_for:[25544,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_NOTIFY_FOR = new ABProp(25544, "false", "false");
 
     /**
      * The {@code br_payments_payment_request_cta} AB prop.
@@ -8695,13 +9255,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_WEB_BASE_VIDEO_COMET_VIDEO_PLAYER_ENABLED = new ABProp(25660, "false", "false");
 
     /**
-     * The {@code wa_web_group_discard_dialog_contact_threshold} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_group_discard_dialog_contact_threshold:[25682,"int",-1,2]
-     */
-    public static final ABProp WA_WEB_GROUP_DISCARD_DIALOG_CONTACT_THRESHOLD = new ABProp(25682, "-1", "2");
-
-    /**
      * The {@code poll_add_option_receiving_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: poll_add_option_receiving_enabled:[25758,"int",0,0]
@@ -8730,6 +9283,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_DYNAMIC_MODE_SELECTOR_TTL_SECONDS = new ABProp(25797, "86400", "86400");
 
     /**
+     * The {@code hsm_tag_in_history_sync_deserialization_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: hsm_tag_in_history_sync_deserialization_enabled:[25804,"bool",!1,!1]
+     */
+    public static final ABProp HSM_TAG_IN_HISTORY_SYNC_DESERIALIZATION_ENABLED = new ABProp(25804, "false", "false");
+
+    /**
      * The {@code wa_web_lists_full_width_filters} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_lists_full_width_filters:[25805,"bool",!1,!1]
@@ -8749,13 +9309,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_date_marker_calendar_enabled:[25811,"bool",!1,!0]
      */
     public static final ABProp WEB_DATE_MARKER_CALENDAR_ENABLED = new ABProp(25811, "false", "true");
-
-    /**
-     * The {@code contacts_from_common_groups_section_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: contacts_from_common_groups_section_enabled:[25817,"bool",!1,!0]
-     */
-    public static final ABProp CONTACTS_FROM_COMMON_GROUPS_SECTION_ENABLED = new ABProp(25817, "false", "true");
 
     /**
      * The {@code channel_us_ncii_reporting_enabled} AB prop.
@@ -8793,13 +9346,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_WEB_BIZ_PROFILE_GRAPHQL_MIGRATION = new ABProp(25846, "false", "false");
 
     /**
-     * The {@code enable_web_voip_video_resolution_cap} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_video_resolution_cap:[25899,"bool",!0,!0]
-     */
-    public static final ABProp ENABLE_WEB_VOIP_VIDEO_RESOLUTION_CAP = new ABProp(25899, "true", "true");
-
-    /**
      * The {@code group_history_bundle_time_limit_receiver_enforcement_secs} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_bundle_time_limit_receiver_enforcement_secs:[25910,"int",1209600,1209600]
@@ -8812,6 +9358,20 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_anr_noop_gc_enabled:[25915,"bool",!1,!1]
      */
     public static final ABProp WEB_ANR_NOOP_GC_ENABLED = new ABProp(25915, "false", "false");
+
+    /**
+     * The {@code enable_join_group_context} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_join_group_context:[25925,"int",0,0]
+     */
+    public static final ABProp ENABLE_JOIN_GROUP_CONTEXT = new ABProp(25925, "0", "0");
+
+    /**
+     * The {@code ai_subscription_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_subscription_enabled:[25927,"bool",!1,!1]
+     */
+    public static final ABProp AI_SUBSCRIPTION_ENABLED = new ABProp(25927, "false", "false");
 
     /**
      * The {@code ai_unified_response_receiver_web_enabled_v2} AB prop.
@@ -8840,13 +9400,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: enhanced_mention_limit:[25951,"int",5,5]
      */
     public static final ABProp ENHANCED_MENTION_LIMIT = new ABProp(25951, "5", "5");
-
-    /**
-     * The {@code acp_removal_epoch_time} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: acp_removal_epoch_time:[25993,"int",1782518400,1782518400]
-     */
-    public static final ABProp ACP_REMOVAL_EPOCH_TIME = new ABProp(25993, "1782518400", "1782518400");
 
     /**
      * The {@code support_contact_form_using_graphql} AB prop.
@@ -8900,9 +9453,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code enable_webcodec_video_encode} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_webcodec_video_encode:[26079,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_webcodec_video_encode:[26079,"bool",!0,!0]
      */
-    public static final ABProp ENABLE_WEBCODEC_VIDEO_ENCODE = new ABProp(26079, "false", "false");
+    public static final ABProp ENABLE_WEBCODEC_VIDEO_ENCODE = new ABProp(26079, "true", "true");
 
     /**
      * The {@code aura_subscription_simulation_enabled} AB prop.
@@ -8928,9 +9481,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code channels_follower_invite_creation_modal_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_follower_invite_creation_modal_enabled:[26120,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_follower_invite_creation_modal_enabled:[26120,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_FOLLOWER_INVITE_CREATION_MODAL_ENABLED = new ABProp(26120, "false", "true");
+    public static final ABProp CHANNELS_FOLLOWER_INVITE_CREATION_MODAL_ENABLED = new ABProp(26120, "false", "false");
 
     /**
      * The {@code web_worker_prekey_processing_enabled} AB prop.
@@ -8996,20 +9549,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp IS_INDIVIDUAL_SUSPICIOUS_FMX_ENABLED = new ABProp(26191, "false", "true");
 
     /**
-     * The {@code web_thread_loading_infra_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_thread_loading_infra_enabled:[26192,"bool",!1,!0]
-     */
-    public static final ABProp WEB_THREAD_LOADING_INFRA_ENABLED = new ABProp(26192, "false", "true");
-
-    /**
-     * The {@code wa_web_wam_falco_logging_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_wam_falco_logging_enabled:[26200,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_WAM_FALCO_LOGGING_ENABLED = new ABProp(26200, "false", "false");
-
-    /**
      * The {@code wa_web_export_chat} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_export_chat:[26201,"bool",!1,!1]
@@ -9031,13 +9570,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_PNLESS_STANZAS = new ABProp(26211, "false", "false");
 
     /**
-     * The {@code newsletter_status_receiver_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: newsletter_status_receiver_enabled:[26217,"bool",!1,!0]
-     */
-    public static final ABProp NEWSLETTER_STATUS_RECEIVER_ENABLED = new ABProp(26217, "false", "true");
-
-    /**
      * The {@code dm_receiver_after_read_allow_values} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: dm_receiver_after_read_allow_values:[26218,"string","{\"timers\": [0, 900]}","{\"timers\": [0, 900]}"]
@@ -9047,9 +9579,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code username_key_upsell_mode} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: username_key_upsell_mode:[26220,"int",0,1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_key_upsell_mode:[26220,"int",0,0]
      */
-    public static final ABProp USERNAME_KEY_UPSELL_MODE = new ABProp(26220, "0", "1");
+    public static final ABProp USERNAME_KEY_UPSELL_MODE = new ABProp(26220, "0", "0");
 
     /**
      * The {@code after_read_fallback_duration} AB prop.
@@ -9064,13 +9596,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_asteria_enabled:[26234,"bool",!1,!1]
      */
     public static final ABProp WA_ASTERIA_ENABLED = new ABProp(26234, "false", "false");
-
-    /**
-     * The {@code web_calling_enable_on_windows} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_calling_enable_on_windows:[26259,"bool",!1,!1]
-     */
-    public static final ABProp WEB_CALLING_ENABLE_ON_WINDOWS = new ABProp(26259, "false", "false");
 
     /**
      * The {@code group_suspension_appeals_redesign_enabled} AB prop.
@@ -9124,9 +9649,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code bug_reporting_attach_view_dump_pre_bug_creation} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: bug_reporting_attach_view_dump_pre_bug_creation:[26307,"bool",!0,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bug_reporting_attach_view_dump_pre_bug_creation:[26307,"bool",!0,!0]
      */
-    public static final ABProp BUG_REPORTING_ATTACH_VIEW_DUMP_PRE_BUG_CREATION = new ABProp(26307, "true", "false");
+    public static final ABProp BUG_REPORTING_ATTACH_VIEW_DUMP_PRE_BUG_CREATION = new ABProp(26307, "true", "true");
 
     /**
      * The {@code bug_reporting_attach_pathfinder_pre_bug_creation} AB prop.
@@ -9134,20 +9659,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: bug_reporting_attach_pathfinder_pre_bug_creation:[26311,"bool",!0,!1]
      */
     public static final ABProp BUG_REPORTING_ATTACH_PATHFINDER_PRE_BUG_CREATION = new ABProp(26311, "true", "false");
-
-    /**
-     * The {@code smb_qp_conversion_tracking_infra} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_qp_conversion_tracking_infra:[26331,"bool",!1,!1]
-     */
-    public static final ABProp SMB_QP_CONVERSION_TRACKING_INFRA = new ABProp(26331, "false", "false");
-
-    /**
-     * The {@code calling_rust_migration_incoming_stanza_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_rust_migration_incoming_stanza_enabled:[26338,"string","",""]
-     */
-    public static final ABProp CALLING_RUST_MIGRATION_INCOMING_STANZA_ENABLED = new ABProp(26338, "", "");
 
     /**
      * The {@code aura_status_search_enabled} AB prop.
@@ -9171,13 +9682,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp SCHEDULED_MESSAGES_WINDOW_DURATION_MIN_SECONDS = new ABProp(26348, "600", "600");
 
     /**
-     * The {@code wa_web_attach_icon_variant} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_attach_icon_variant:[26386,"int",0,0]
-     */
-    public static final ABProp WA_WEB_ATTACH_ICON_VARIANT = new ABProp(26386, "0", "0");
-
-    /**
      * The {@code inapp_signup_confirmation_message_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: inapp_signup_confirmation_message_enabled:[26390,"bool",!1,!0]
@@ -9199,18 +9703,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_ASTERIA_ELIGIBILITY_SUBSCRIPTION_STATUS_CHECK_ENABLED = new ABProp(26399, "false", "false");
 
     /**
-     * The {@code calling_e2e_keygen_via_self_lid} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_e2e_keygen_via_self_lid:[26411,"int",0,0]
-     */
-    public static final ABProp CALLING_E2E_KEYGEN_VIA_SELF_LID = new ABProp(26411, "0", "0");
-
-    /**
      * The {@code native_lib_sandboxing_enable_libwebp} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: native_lib_sandboxing_enable_libwebp:[26414,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: native_lib_sandboxing_enable_libwebp:[26414,"bool",!1,!1]
      */
-    public static final ABProp NATIVE_LIB_SANDBOXING_ENABLE_LIBWEBP = new ABProp(26414, "false", "true");
+    public static final ABProp NATIVE_LIB_SANDBOXING_ENABLE_LIBWEBP = new ABProp(26414, "false", "false");
 
     /**
      * The {@code business_broadcast_campaign_syncd_enabled} AB prop.
@@ -9225,13 +9722,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_offer_v2_upgrade:[26435,"bool",!1,!1]
      */
     public static final ABProp ENABLE_OFFER_V2_UPGRADE = new ABProp(26435, "false", "false");
-
-    /**
-     * The {@code smb_core_biz_profile_preview} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_core_biz_profile_preview:[26441,"bool",!1,!1]
-     */
-    public static final ABProp SMB_CORE_BIZ_PROFILE_PREVIEW = new ABProp(26441, "false", "false");
 
     /**
      * The {@code ai_hatch_integration_history_sync_pre_chatd_enabled} AB prop.
@@ -9288,13 +9778,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_integration_history_sync_enabled:[26517,"bool",!1,!1]
      */
     public static final ABProp AI_HATCH_INTEGRATION_HISTORY_SYNC_ENABLED = new ABProp(26517, "false", "false");
-
-    /**
-     * The {@code ctwa_lead_taxonomy} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_lead_taxonomy:[26531,"bool",!1,!0]
-     */
-    public static final ABProp CTWA_LEAD_TAXONOMY = new ABProp(26531, "false", "true");
 
     /**
      * The {@code aura_status_search_max_viewers} AB prop.
@@ -9367,18 +9850,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_WEB_SHOW_HD_PHOTO = new ABProp(26610, "false", "false");
 
     /**
-     * The {@code ai_bizai_2way_integration_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_bizai_2way_integration_enabled:[26613,"bool",!1,!1]
-     */
-    public static final ABProp AI_BIZAI_2WAY_INTEGRATION_ENABLED = new ABProp(26613, "false", "false");
-
-    /**
      * The {@code ai_bizai_2way_integration_history_sync_pre_chatd_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_bizai_2way_integration_history_sync_pre_chatd_enabled:[26614,"bool",!1,!1]
      */
     public static final ABProp AI_BIZAI_2WAY_INTEGRATION_HISTORY_SYNC_PRE_CHATD_ENABLED = new ABProp(26614, "false", "false");
+
+    /**
+     * The {@code events_v2_invitation_message_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: events_v2_invitation_message_version:[26618,"int",0,0]
+     */
+    public static final ABProp EVENTS_V2_INVITATION_MESSAGE_VERSION = new ABProp(26618, "0", "0");
 
     /**
      * The {@code wa_web_chat_themes} AB prop.
@@ -9395,13 +9878,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WAWEB_STATUS_CLOSE_FRIENDS_VIEWER_SIDE_ENABLED = new ABProp(26659, "false", "false");
 
     /**
-     * The {@code newsletter_status_creation_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: newsletter_status_creation_enabled:[26669,"bool",!1,!0]
-     */
-    public static final ABProp NEWSLETTER_STATUS_CREATION_ENABLED = new ABProp(26669, "false", "true");
-
-    /**
      * The {@code biz_ai_responding_list_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_responding_list_enabled:[26670,"bool",!1,!0]
@@ -9409,32 +9885,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp BIZ_AI_RESPONDING_LIST_ENABLED = new ABProp(26670, "false", "true");
 
     /**
-     * The {@code interactive_bloks_widget_web_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: interactive_bloks_widget_web_enabled:[26685,"bool",!1,!0]
-     */
-    public static final ABProp INTERACTIVE_BLOKS_WIDGET_WEB_ENABLED = new ABProp(26685, "false", "true");
-
-    /**
      * The {@code ctwa_smb_multiselect_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_smb_multiselect_enabled:[26719,"bool",!1,!1]
      */
     public static final ABProp CTWA_SMB_MULTISELECT_ENABLED = new ABProp(26719, "false", "false");
-
-    /**
-     * The {@code wa_web_contact_and_chat_fuzzy_search_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_contact_and_chat_fuzzy_search_enabled:[26728,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_CONTACT_AND_CHAT_FUZZY_SEARCH_ENABLED = new ABProp(26728, "false", "false");
-
-    /**
-     * The {@code wa_web_contact_and_chat_fuzzy_search_similarity_optimization_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_contact_and_chat_fuzzy_search_similarity_optimization_enabled:[26729,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_CONTACT_AND_CHAT_FUZZY_SEARCH_SIMILARITY_OPTIMIZATION_ENABLED = new ABProp(26729, "false", "false");
 
     /**
      * The {@code wa_web_contact_and_chat_fuzzy_search_distance_threshold} AB prop.
@@ -9479,11 +9934,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WDS_WEB_COMPOSER_TOOLBAR_V2 = new ABProp(26773, "false", "true");
 
     /**
-     * The {@code ai_chat_threads_infra_web_enabled} AB prop.
+     * The {@code channel_status_consumption_music_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_threads_infra_web_enabled:[26776,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channel_status_consumption_music_enabled:[26774,"bool",!1,!1]
      */
-    public static final ABProp AI_CHAT_THREADS_INFRA_WEB_ENABLED = new ABProp(26776, "false", "true");
+    public static final ABProp CHANNEL_STATUS_CONSUMPTION_MUSIC_ENABLED = new ABProp(26774, "false", "false");
 
     /**
      * The {@code mm_signal_sharing_verification_new_signal_type_origin} AB prop.
@@ -9491,27 +9946,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: mm_signal_sharing_verification_new_signal_type_origin:[26784,"bool",!1,!0]
      */
     public static final ABProp MM_SIGNAL_SHARING_VERIFICATION_NEW_SIGNAL_TYPE_ORIGIN = new ABProp(26784, "false", "true");
-
-    /**
-     * The {@code large_screens_new_chat_button_variants} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: large_screens_new_chat_button_variants:[26788,"int",0,0]
-     */
-    public static final ABProp LARGE_SCREENS_NEW_CHAT_BUTTON_VARIANTS = new ABProp(26788, "0", "0");
-
-    /**
-     * The {@code ai_chat_threads_web_killswitch_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_threads_web_killswitch_enabled:[26806,"bool",!1,!0]
-     */
-    public static final ABProp AI_CHAT_THREADS_WEB_KILLSWITCH_ENABLED = new ABProp(26806, "false", "true");
-
-    /**
-     * The {@code wa_web_discuss_privately} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_discuss_privately:[26815,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_DISCUSS_PRIVATELY = new ABProp(26815, "false", "false");
 
     /**
      * The {@code enable_web_voip_virtual_video_capture_driver} AB prop.
@@ -9535,25 +9969,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp FEATURE_KEY_STORE_INFRA_ENABLED = new ABProp(26829, "false", "true");
 
     /**
-     * The {@code enable_web_voip_virtual_audio_capture_driver} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_virtual_audio_capture_driver:[26838,"bool",!1,!1]
-     */
-    public static final ABProp ENABLE_WEB_VOIP_VIRTUAL_AUDIO_CAPTURE_DRIVER = new ABProp(26838, "false", "false");
-
-    /**
      * The {@code payments_br_p2p_pix_copy_key_buyer_logging} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: payments_br_p2p_pix_copy_key_buyer_logging:[26847,"bool",!1,!0]
      */
     public static final ABProp PAYMENTS_BR_P2P_PIX_COPY_KEY_BUYER_LOGGING = new ABProp(26847, "false", "true");
-
-    /**
-     * The {@code web_menu_share_group} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_menu_share_group:[26850,"bool",!1,!1]
-     */
-    public static final ABProp WEB_MENU_SHARE_GROUP = new ABProp(26850, "false", "false");
 
     /**
      * The {@code calling_rust_migration_incoming_stanza_bitmap} AB prop.
@@ -9575,13 +9995,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_add_contact:[26892,"string","",""]
      */
     public static final ABProp WEB_ADD_CONTACT = new ABProp(26892, "", "");
-
-    /**
-     * The {@code smb_bb_web_audience_expression_sync_read} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_bb_web_audience_expression_sync_read:[26894,"bool",!0,!0]
-     */
-    public static final ABProp SMB_BB_WEB_AUDIENCE_EXPRESSION_SYNC_READ = new ABProp(26894, "true", "true");
 
     /**
      * The {@code channels_question_admin_m2_enabled} AB prop.
@@ -9661,20 +10074,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WAVOIP_ENABLE_ML_NAMESPACE_V2 = new ABProp(26947, "false", "false");
 
     /**
-     * The {@code integrity_checkpoints_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: integrity_checkpoints_enabled:[26961,"bool",!1,!0]
-     */
-    public static final ABProp INTEGRITY_CHECKPOINTS_ENABLED = new ABProp(26961, "false", "true");
-
-    /**
-     * The {@code ks_use_component_model} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ks_use_component_model:[26966,"bool",!1,!1]
-     */
-    public static final ABProp KS_USE_COMPONENT_MODEL = new ABProp(26966, "false", "false");
-
-    /**
      * The {@code enable_wds_calling_dropdown} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_wds_calling_dropdown:[26974,"bool",!1,!0]
@@ -9689,18 +10088,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_ASTERIA_ROLLOUT_ENABLED = new ABProp(26996, "false", "false");
 
     /**
-     * The {@code pix_payment_request_update_status_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: pix_payment_request_update_status_enabled:[27006,"bool",!1,!1]
-     */
-    public static final ABProp PIX_PAYMENT_REQUEST_UPDATE_STATUS_ENABLED = new ABProp(27006, "false", "false");
-
-    /**
      * The {@code payments_br_p2m_order_details_buyer_logging} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: payments_br_p2m_order_details_buyer_logging:[27008,"bool",!1,!0]
      */
     public static final ABProp PAYMENTS_BR_P2M_ORDER_DETAILS_BUYER_LOGGING = new ABProp(27008, "false", "true");
+
+    /**
+     * The {@code status_chain_from_my_interaction_limit} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_chain_from_my_interaction_limit:[27011,"int",3,3]
+     */
+    public static final ABProp STATUS_CHAIN_FROM_MY_INTERACTION_LIMIT = new ABProp(27011, "3", "3");
 
     /**
      * The {@code payments_br_p2m_pix_copy_key_buyer_logging} AB prop.
@@ -9724,13 +10123,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp PAYMENTS_BR_P2M_PIX_COPY_CODE_BUYER_LOGGING = new ABProp(27028, "false", "true");
 
     /**
-     * The {@code payments_br_p2m_pix_in_groups_buyer_logging} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_br_p2m_pix_in_groups_buyer_logging:[27029,"bool",!1,!0]
-     */
-    public static final ABProp PAYMENTS_BR_P2M_PIX_IN_GROUPS_BUYER_LOGGING = new ABProp(27029, "false", "true");
-
-    /**
      * The {@code status_likes_fifa_lottie_full_screen_animation_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: status_likes_fifa_lottie_full_screen_animation_enabled:[27054,"bool",!1,!1]
@@ -9752,13 +10144,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_WEB_ENABLE_SYNCD_KEY_PERSISTENCE_ONLY_AFTER_SERVER_ACK = new ABProp(27069, "false", "true");
 
     /**
-     * The {@code smb_payment_request_status_update} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_payment_request_status_update:[27077,"bool",!1,!1]
-     */
-    public static final ABProp SMB_PAYMENT_REQUEST_STATUS_UPDATE = new ABProp(27077, "false", "false");
-
-    /**
      * The {@code business_broadcast_insights_sync_past_x_days} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: business_broadcast_insights_sync_past_x_days:[27082,"int",30,30]
@@ -9775,9 +10160,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code ai_maiba_wass_migration_sending} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_maiba_wass_migration_sending:[27084,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_maiba_wass_migration_sending:[27084,"bool",!1,!0]
      */
-    public static final ABProp AI_MAIBA_WASS_MIGRATION_SENDING = new ABProp(27084, "false", "false");
+    public static final ABProp AI_MAIBA_WASS_MIGRATION_SENDING = new ABProp(27084, "false", "true");
 
     /**
      * The {@code payments_br_p2m_pay_now_buyer_logging} AB prop.
@@ -9843,13 +10228,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_ASTERIA_META_AI_SETTINGS_TAB_ENTRYPOINT_ENABLED = new ABProp(27118, "false", "false");
 
     /**
-     * The {@code wa_web_change_list_wds_submenu} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_change_list_wds_submenu:[27123,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_CHANGE_LIST_WDS_SUBMENU = new ABProp(27123, "false", "false");
-
-    /**
      * The {@code md_syncd_mutation_logging} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: md_syncd_mutation_logging:[27124,"string","{\"allowlist\": []}","{\"allowlist\": []}"]
@@ -9911,13 +10289,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: disable_raise_hand_1on1:[27177,"bool",!1,!1]
      */
     public static final ABProp DISABLE_RAISE_HAND_1ON1 = new ABProp(27177, "false", "false");
-
-    /**
-     * The {@code ai_chat_threads_fuzzy_search_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_threads_fuzzy_search_enabled:[27199,"bool",!1,!1]
-     */
-    public static final ABProp AI_CHAT_THREADS_FUZZY_SEARCH_ENABLED = new ABProp(27199, "false", "false");
 
     /**
      * The {@code aura_settings_row_enabled} AB prop.
@@ -9990,20 +10361,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp ENABLE_WEB_VOIP_ANR_OPTIMIZATIONS = new ABProp(27268, "false", "true");
 
     /**
-     * The {@code web_test_abprop_delete_me} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_test_abprop_delete_me:[27274,"bool",!1,!1]
-     */
-    public static final ABProp WEB_TEST_ABPROP_DELETE_ME = new ABProp(27274, "false", "false");
-
-    /**
-     * The {@code opus_time} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: opus_time:[27277,"int",1784516400,1784516400]
-     */
-    public static final ABProp OPUS_TIME = new ABProp(27277, "1784516400", "1784516400");
-
-    /**
      * The {@code opus_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: opus_enabled:[27278,"bool",!1,!1]
@@ -10018,18 +10375,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp BR_PAYMENTS_PAYMENT_DETECTION_ENHANCEMENT = new ABProp(27309, "false", "false");
 
     /**
-     * The {@code ai_chat_threads_history_icon_variant} AB prop.
+     * The {@code status_chain_from_cl_mode} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_threads_history_icon_variant:[27316,"int",0,0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_chain_from_cl_mode:[27343,"int",0,0]
      */
-    public static final ABProp AI_CHAT_THREADS_HISTORY_ICON_VARIANT = new ABProp(27316, "0", "0");
-
-    /**
-     * The {@code wa_web_starred_msgs_search} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_starred_msgs_search:[27353,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_STARRED_MSGS_SEARCH = new ABProp(27353, "false", "false");
+    public static final ABProp STATUS_CHAIN_FROM_CL_MODE = new ABProp(27343, "0", "0");
 
     /**
      * The {@code ai_rich_response_unknown_sender_preview_enabled} AB prop.
@@ -10060,18 +10410,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_WEB_COMPOSER_HEIGHT_INCREASE_ENABLED = new ABProp(27441, "false", "false");
 
     /**
-     * The {@code channels_context_card_invite_followers_enabled} AB prop.
+     * The {@code give_dogfooders_task_id_for_bug_reporting} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_context_card_invite_followers_enabled:[27449,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: give_dogfooders_task_id_for_bug_reporting:[27444,"bool",!1,!0]
      */
-    public static final ABProp CHANNELS_CONTEXT_CARD_INVITE_FOLLOWERS_ENABLED = new ABProp(27449, "false", "true");
+    public static final ABProp GIVE_DOGFOODERS_TASK_ID_FOR_BUG_REPORTING = new ABProp(27444, "false", "true");
 
     /**
-     * The {@code web_msg_infra_remove_devices_on_406_error_enabled} AB prop.
+     * The {@code channels_context_card_invite_followers_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_msg_infra_remove_devices_on_406_error_enabled:[27463,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_context_card_invite_followers_enabled:[27449,"bool",!1,!1]
      */
-    public static final ABProp WEB_MSG_INFRA_REMOVE_DEVICES_ON_406_ERROR_ENABLED = new ABProp(27463, "false", "false");
+    public static final ABProp CHANNELS_CONTEXT_CARD_INVITE_FOLLOWERS_ENABLED = new ABProp(27449, "false", "false");
 
     /**
      * The {@code ai_hatch_video_upload_enabled} AB prop.
@@ -10121,20 +10471,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_threads_implicit_routing_strategy:[27519,"int",0,0]
      */
     public static final ABProp AI_CHAT_THREADS_IMPLICIT_ROUTING_STRATEGY = new ABProp(27519, "0", "0");
-
-    /**
-     * The {@code wa_webtp_preload_thumbnail_renderer_no_exposure} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_webtp_preload_thumbnail_renderer_no_exposure:[27534,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEBTP_PRELOAD_THUMBNAIL_RENDERER_NO_EXPOSURE = new ABProp(27534, "false", "false");
-
-    /**
-     * The {@code wa_webtp_thumbnail_renderer_mode} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_webtp_thumbnail_renderer_mode:[27535,"int",0,0]
-     */
-    public static final ABProp WA_WEBTP_THUMBNAIL_RENDERER_MODE = new ABProp(27535, "0", "0");
 
     /**
      * The {@code smb_core_rec_card} AB prop.
@@ -10216,9 +10552,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code enable_order_details_for_payment_key} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_order_details_for_payment_key:[27643,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_order_details_for_payment_key:[27643,"bool",!1,!1]
      */
-    public static final ABProp ENABLE_ORDER_DETAILS_FOR_PAYMENT_KEY = new ABProp(27643, "false", "true");
+    public static final ABProp ENABLE_ORDER_DETAILS_FOR_PAYMENT_KEY = new ABProp(27643, "false", "false");
 
     /**
      * The {@code ai_hatch_commands_enabled} AB prop.
@@ -10228,20 +10564,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_HATCH_COMMANDS_ENABLED = new ABProp(27660, "false", "false");
 
     /**
-     * The {@code expand_fmx_mex_should_use_fmx_use_case} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: expand_fmx_mex_should_use_fmx_use_case:[27662,"bool",!1,!1]
-     */
-    public static final ABProp EXPAND_FMX_MEX_SHOULD_USE_FMX_USE_CASE = new ABProp(27662, "false", "false");
-
-    /**
-     * The {@code integrity_checkpoints_default_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: integrity_checkpoints_default_enabled:[27663,"bool",!0,!0]
-     */
-    public static final ABProp INTEGRITY_CHECKPOINTS_DEFAULT_ENABLED = new ABProp(27663, "true", "true");
-
-    /**
      * The {@code web_drawer_descriptor_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_drawer_descriptor_enabled:[27677,"bool",!1,!0]
@@ -10249,53 +10571,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_DRAWER_DESCRIPTOR_ENABLED = new ABProp(27677, "false", "true");
 
     /**
-     * The {@code web_voip_sctp_worker_safari_exp} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_sctp_worker_safari_exp:[27695,"int",1,1]
-     */
-    public static final ABProp WEB_VOIP_SCTP_WORKER_SAFARI_EXP = new ABProp(27695, "1", "1");
-
-    /**
-     * The {@code wa_web_scrollable_reaction_tray_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_scrollable_reaction_tray_enabled:[27709,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_SCROLLABLE_REACTION_TRAY_ENABLED = new ABProp(27709, "false", "false");
-
-    /**
-     * The {@code wa_web_frequent_reactions_store_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_frequent_reactions_store_enabled:[27710,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_FREQUENT_REACTIONS_STORE_ENABLED = new ABProp(27710, "false", "false");
-
-    /**
-     * The {@code wa_web_frequent_reactions_weight_reducer} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_frequent_reactions_weight_reducer:[27711,"int",90,90]
-     */
-    public static final ABProp WA_WEB_FREQUENT_REACTIONS_WEIGHT_REDUCER = new ABProp(27711, "90", "90");
-
-    /**
-     * The {@code wa_web_frequent_reactions_reacts_ago_threshold} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_frequent_reactions_reacts_ago_threshold:[27712,"int",10,10]
-     */
-    public static final ABProp WA_WEB_FREQUENT_REACTIONS_REACTS_AGO_THRESHOLD = new ABProp(27712, "10", "10");
-
-    /**
      * The {@code wa_web_enable_mention_message} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_enable_mention_message:[27714,"bool",!1,!1]
      */
     public static final ABProp WA_WEB_ENABLE_MENTION_MESSAGE = new ABProp(27714, "false", "false");
-
-    /**
-     * The {@code wa_web_focus_management_for_status_audience} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_focus_management_for_status_audience:[27719,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_FOCUS_MANAGEMENT_FOR_STATUS_AUDIENCE = new ABProp(27719, "false", "false");
 
     /**
      * The {@code animated_soccer_ball_test_enabled} AB prop.
@@ -10310,13 +10590,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: animated_soccer_ball_prod_enabled:[27751,"bool",!1,!1]
      */
     public static final ABProp ANIMATED_SOCCER_BALL_PROD_ENABLED = new ABProp(27751, "false", "false");
-
-    /**
-     * The {@code web_media_worker_split_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_media_worker_split_enabled:[27753,"bool",!1,!1]
-     */
-    public static final ABProp WEB_MEDIA_WORKER_SPLIT_ENABLED = new ABProp(27753, "false", "false");
 
     /**
      * The {@code wa_web_loader_button_uix_improvement} AB prop.
@@ -10345,13 +10618,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_media_upload_retry_retries_count:[27782,"int",0,0]
      */
     public static final ABProp WA_WEB_MEDIA_UPLOAD_RETRY_RETRIES_COUNT = new ABProp(27782, "0", "0");
-
-    /**
-     * The {@code remove_device_pn_dependencies} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: remove_device_pn_dependencies:[27791,"bool",!1,!1]
-     */
-    public static final ABProp REMOVE_DEVICE_PN_DEPENDENCIES = new ABProp(27791, "false", "false");
 
     /**
      * The {@code opus_t} AB prop.
@@ -10403,6 +10669,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp COEXV2_SEND_ENABLED = new ABProp(27839, "false", "false");
 
     /**
+     * The {@code voice_call_string_test} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: voice_call_string_test:[27841,"bool",!1,!1]
+     */
+    public static final ABProp VOICE_CALL_STRING_TEST = new ABProp(27841, "false", "false");
+
+    /**
      * The {@code web_biz_quality_telemetry_message_clicks_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_biz_quality_telemetry_message_clicks_enabled:[27854,"bool",!1,!0]
@@ -10415,20 +10688,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_biz_quality_telemetry_enabled:[27855,"bool",!1,!0]
      */
     public static final ABProp WEB_BIZ_QUALITY_TELEMETRY_ENABLED = new ABProp(27855, "false", "true");
-
-    /**
-     * The {@code wds_web_badge} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wds_web_badge:[27856,"bool",!1,!0]
-     */
-    public static final ABProp WDS_WEB_BADGE = new ABProp(27856, "false", "true");
-
-    /**
-     * The {@code wa_web_search_emoji_picker} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_search_emoji_picker:[27857,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_SEARCH_EMOJI_PICKER = new ABProp(27857, "false", "false");
 
     /**
      * The {@code inapp_signup_agm_cta_experiment} AB prop.
@@ -10459,11 +10718,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_HATCH_FORWARDING_HTML_ENABLED = new ABProp(27876, "false", "false");
 
     /**
-     * The {@code sender_secret_encrypted_message_remove_message_secret} AB prop.
+     * The {@code ai_hatch_media_upload_count_limit} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: sender_secret_encrypted_message_remove_message_secret:[27913,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_media_upload_count_limit:[27897,"int",10,10]
      */
-    public static final ABProp SENDER_SECRET_ENCRYPTED_MESSAGE_REMOVE_MESSAGE_SECRET = new ABProp(27913, "false", "false");
+    public static final ABProp AI_HATCH_MEDIA_UPLOAD_COUNT_LIMIT = new ABProp(27897, "10", "10");
+
+    /**
+     * The {@code wavoip_ml_bwe_undershoot_model_download_versions_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_bwe_undershoot_model_download_versions_v2:[27916,"string","",""]
+     */
+    public static final ABProp WAVOIP_ML_BWE_UNDERSHOOT_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(27916, "", "");
 
     /**
      * The {@code wa_web_jump_to_cart} AB prop.
@@ -10522,13 +10788,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp P2P_PILLS_ENABLED = new ABProp(27959, "false", "false");
 
     /**
-     * The {@code web_voip_capture_video_rotation_type} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_capture_video_rotation_type:[27973,"int",0,0]
-     */
-    public static final ABProp WEB_VOIP_CAPTURE_VIDEO_ROTATION_TYPE = new ABProp(27973, "0", "0");
-
-    /**
      * The {@code backfill_supports_coex_companion} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: backfill_supports_coex_companion:[27975,"bool",!1,!1]
@@ -10557,11 +10816,46 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WAVOIP_ML_BWE_CONG_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(27991, "", "");
 
     /**
+     * The {@code wavoip_ml_media_ns_model_download_versions_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_media_ns_model_download_versions_v2:[27992,"string","",""]
+     */
+    public static final ABProp WAVOIP_ML_MEDIA_NS_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(27992, "", "");
+
+    /**
+     * The {@code wavoip_ml_media_vmos_model_download_versions_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_media_vmos_model_download_versions_v2:[27993,"string","",""]
+     */
+    public static final ABProp WAVOIP_ML_MEDIA_VMOS_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(27993, "", "");
+
+    /**
+     * The {@code wavoip_ml_bwe_rl_model_download_versions_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_bwe_rl_model_download_versions_v2:[27994,"string","",""]
+     */
+    public static final ABProp WAVOIP_ML_BWE_RL_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(27994, "", "");
+
+    /**
+     * The {@code wavoip_ml_media_vsr_model_download_versions_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_media_vsr_model_download_versions_v2:[27995,"string","",""]
+     */
+    public static final ABProp WAVOIP_ML_MEDIA_VSR_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(27995, "", "");
+
+    /**
      * The {@code wavoip_ml_bwe_tr_model_download_versions_v2} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_bwe_tr_model_download_versions_v2:[27996,"string","",""]
      */
     public static final ABProp WAVOIP_ML_BWE_TR_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(27996, "", "");
+
+    /**
+     * The {@code wavoip_ml_media_automos_model_download_versions_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_media_automos_model_download_versions_v2:[27997,"string","",""]
+     */
+    public static final ABProp WAVOIP_ML_MEDIA_AUTOMOS_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(27997, "", "");
 
     /**
      * The {@code wavoip_ml_bwe_plc_model_download_versions_v2} AB prop.
@@ -10578,6 +10872,27 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp SMBW_BUSINESS_BROADCAST_SMART_COLUMN_DETECTION_ENABLED = new ABProp(27999, "false", "false");
 
     /**
+     * The {@code wavoip_ml_bwe_quickhd_model_download_versions_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_bwe_quickhd_model_download_versions_v2:[28012,"string","",""]
+     */
+    public static final ABProp WAVOIP_ML_BWE_QUICKHD_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(28012, "", "");
+
+    /**
+     * The {@code wavoip_ml_uvq_download_versions_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_uvq_download_versions_v2:[28013,"string","",""]
+     */
+    public static final ABProp WAVOIP_ML_UVQ_DOWNLOAD_VERSIONS_V2 = new ABProp(28013, "", "");
+
+    /**
+     * The {@code wavoip_ml_temp_model_download_versions_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_temp_model_download_versions_v2:[28014,"string","",""]
+     */
+    public static final ABProp WAVOIP_ML_TEMP_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(28014, "", "");
+
+    /**
      * The {@code wavoip_ml_nadl_model_download_versions_v2} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_nadl_model_download_versions_v2:[28015,"string","",""]
@@ -10590,6 +10905,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_bwe_gc_undershoot_model_download_versions_v2:[28019,"string","",""]
      */
     public static final ABProp WAVOIP_ML_BWE_GC_UNDERSHOOT_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(28019, "", "");
+
+    /**
+     * The {@code wavoip_ml_transport_download_versions_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_transport_download_versions_v2:[28020,"string","",""]
+     */
+    public static final ABProp WAVOIP_ML_TRANSPORT_DOWNLOAD_VERSIONS_V2 = new ABProp(28020, "", "");
 
     /**
      * The {@code wavoip_ml_bwe_gc_hd_target_model_download_versions_v2} AB prop.
@@ -10678,16 +11000,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code coexv2_recv_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: coexv2_recv_enabled:[28110,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: coexv2_recv_enabled:[28110,"bool",!1,!0]
      */
-    public static final ABProp COEXV2_RECV_ENABLED = new ABProp(28110, "false", "false");
-
-    /**
-     * The {@code always_backfill_to_coex_companion} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: always_backfill_to_coex_companion:[28124,"bool",!1,!1]
-     */
-    public static final ABProp ALWAYS_BACKFILL_TO_COEX_COMPANION = new ABProp(28124, "false", "false");
+    public static final ABProp COEXV2_RECV_ENABLED = new ABProp(28110, "false", "true");
 
     /**
      * The {@code consumer_graphql_enable_double_log_for_survey} AB prop.
@@ -10725,25 +11040,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp SYNCD_USE_INDEX_FOR_LTHASH_LOOKUP = new ABProp(28144, "false", "false");
 
     /**
-     * The {@code appointment_booking_bloks_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: appointment_booking_bloks_enabled:[28146,"bool",!1,!1]
-     */
-    public static final ABProp APPOINTMENT_BOOKING_BLOKS_ENABLED = new ABProp(28146, "false", "false");
-
-    /**
      * The {@code channels_visibility_logging_fullscreen_media_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: channels_visibility_logging_fullscreen_media_enabled:[28148,"bool",!1,!1]
      */
     public static final ABProp CHANNELS_VISIBILITY_LOGGING_FULLSCREEN_MEDIA_ENABLED = new ABProp(28148, "false", "false");
-
-    /**
-     * The {@code web_chat_theme_drawer_title} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_chat_theme_drawer_title:[28157,"bool",!1,!1]
-     */
-    public static final ABProp WEB_CHAT_THEME_DRAWER_TITLE = new ABProp(28157, "false", "false");
 
     /**
      * The {@code fetch_qp_via_graphql_web_enabled} AB prop.
@@ -10774,25 +11075,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_VOIP_LOW_RESOURCE_DEVICE = new ABProp(28203, "false", "false");
 
     /**
-     * The {@code channels_pulse_on_unread_badge_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_pulse_on_unread_badge_enabled:[28224,"bool",!1,!1]
-     */
-    public static final ABProp CHANNELS_PULSE_ON_UNREAD_BADGE_ENABLED = new ABProp(28224, "false", "false");
-
-    /**
      * The {@code enable_web_log_download} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_log_download:[28226,"bool",!1,!1]
      */
     public static final ABProp ENABLE_WEB_LOG_DOWNLOAD = new ABProp(28226, "false", "false");
-
-    /**
-     * The {@code ai_asset_replacement_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_asset_replacement_enabled:[28265,"bool",!1,!1]
-     */
-    public static final ABProp AI_ASSET_REPLACEMENT_ENABLED = new ABProp(28265, "false", "false");
 
     /**
      * The {@code ai_genai_straw_hat} AB prop.
@@ -10816,11 +11103,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_GROUP_TEE_HISTORY_SHARE_ENABLED = new ABProp(28278, "false", "false");
 
     /**
-     * The {@code web_enable_camera_capture_refresh} AB prop.
+     * The {@code ai_video_upload_support_languages} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_enable_camera_capture_refresh:[28316,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_video_upload_support_languages:[28336,"string","",""]
      */
-    public static final ABProp WEB_ENABLE_CAMERA_CAPTURE_REFRESH = new ABProp(28316, "false", "false");
+    public static final ABProp AI_VIDEO_UPLOAD_SUPPORT_LANGUAGES = new ABProp(28336, "", "");
 
     /**
      * The {@code cross_device_message_editing} AB prop.
@@ -10856,6 +11143,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: canonical_ent_companion_server_cached_nonce_enabled:[28399,"bool",!1,!1]
      */
     public static final ABProp CANONICAL_ENT_COMPANION_SERVER_CACHED_NONCE_ENABLED = new ABProp(28399, "false", "false");
+
+    /**
+     * The {@code calling_rust_migration_incoming_ack_stanza_bitmap} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_rust_migration_incoming_ack_stanza_bitmap:[28434,"int",0,0]
+     */
+    public static final ABProp CALLING_RUST_MIGRATION_INCOMING_ACK_STANZA_BITMAP = new ABProp(28434, "0", "0");
 
     /**
      * The {@code wa_web_mention_search} AB prop.
@@ -10949,13 +11243,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp MM_OPTIMIZED_DELIVERY_ARCHIVE_SIGNAL_SHARING_ENABLED = new ABProp(28558, "false", "false");
 
     /**
-     * The {@code wds_web_action_tile_refresh} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wds_web_action_tile_refresh:[28564,"bool",!1,!1]
-     */
-    public static final ABProp WDS_WEB_ACTION_TILE_REFRESH = new ABProp(28564, "false", "false");
-
-    /**
      * The {@code mm_disclosure_handle_tos_failures_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: mm_disclosure_handle_tos_failures_enabled:[28572,"bool",!1,!1]
@@ -11040,25 +11327,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp USERNAME_API_RATE_LIMIT_ENABLED = new ABProp(28678, "false", "false");
 
     /**
-     * The {@code web_biz_simple_signal_group_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_biz_simple_signal_group_enabled:[28679,"bool",!1,!1]
-     */
-    public static final ABProp WEB_BIZ_SIMPLE_SIGNAL_GROUP_ENABLED = new ABProp(28679, "false", "false");
-
-    /**
      * The {@code enable_setup_error_result_check} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_setup_error_result_check:[28689,"bool",!1,!1]
      */
     public static final ABProp ENABLE_SETUP_ERROR_RESULT_CHECK = new ABProp(28689, "false", "false");
-
-    /**
-     * The {@code wa_web_reshare_poster_side_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_reshare_poster_side_enabled:[28732,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_RESHARE_POSTER_SIDE_ENABLED = new ABProp(28732, "false", "false");
 
     /**
      * The {@code group_history_after_join_prerequisites} AB prop.
@@ -11068,18 +11341,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp GROUP_HISTORY_AFTER_JOIN_PREREQUISITES = new ABProp(28787, "false", "false");
 
     /**
-     * The {@code auth_agent_soft_offboarding_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: auth_agent_soft_offboarding_enabled:[28802,"bool",!1,!1]
-     */
-    public static final ABProp AUTH_AGENT_SOFT_OFFBOARDING_ENABLED = new ABProp(28802, "false", "false");
-
-    /**
      * The {@code inapp_signup_qpl_logging_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: inapp_signup_qpl_logging_enabled:[28806,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: inapp_signup_qpl_logging_enabled:[28806,"bool",!1,!1]
      */
-    public static final ABProp INAPP_SIGNUP_QPL_LOGGING_ENABLED = new ABProp(28806, "false", "true");
+    public static final ABProp INAPP_SIGNUP_QPL_LOGGING_ENABLED = new ABProp(28806, "false", "false");
 
     /**
      * The {@code wa_web_status_resharer_flow_enabled} AB prop.
@@ -11087,20 +11353,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_resharer_flow_enabled:[28812,"bool",!1,!1]
      */
     public static final ABProp WA_WEB_STATUS_RESHARER_FLOW_ENABLED = new ABProp(28812, "false", "false");
-
-    /**
-     * The {@code wa_web_status_reshare_attribution_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_reshare_attribution_enabled:[28813,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_STATUS_RESHARE_ATTRIBUTION_ENABLED = new ABProp(28813, "false", "false");
-
-    /**
-     * The {@code web_calling_full_screen_toggle_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_calling_full_screen_toggle_enabled:[28830,"bool",!1,!1]
-     */
-    public static final ABProp WEB_CALLING_FULL_SCREEN_TOGGLE_ENABLED = new ABProp(28830, "false", "false");
 
     /**
      * The {@code web_anr_throttle_signal_snapshot_enabled} AB prop.
@@ -11145,18 +11397,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_CONTACT_SORT_LETTERS_FIRST = new ABProp(28962, "-1", "-1");
 
     /**
-     * The {@code ctwa_native_web_draft_ad_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_native_web_draft_ad_enabled:[28989,"bool",!1,!1]
-     */
-    public static final ABProp CTWA_NATIVE_WEB_DRAFT_AD_ENABLED = new ABProp(28989, "false", "false");
-
-    /**
      * The {@code mm_optimized_delivery_token_fallback_disabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: mm_optimized_delivery_token_fallback_disabled:[29002,"bool",!0,!0]
      */
     public static final ABProp MM_OPTIMIZED_DELIVERY_TOKEN_FALLBACK_DISABLED = new ABProp(29002, "true", "true");
+
+    /**
+     * The {@code wa_smb_biz_profile_google_integration_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_smb_biz_profile_google_integration_enabled:[29007,"bool",!1,!1]
+     */
+    public static final ABProp WA_SMB_BIZ_PROFILE_GOOGLE_INTEGRATION_ENABLED = new ABProp(29007, "false", "false");
 
     /**
      * The {@code smbw_business_broadcast_duplicate_enabled} AB prop.
@@ -11175,9 +11427,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code smb_business_broadcast_pro_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_business_broadcast_pro_enabled:[29033,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_business_broadcast_pro_enabled:[29033,"bool",!1,!0]
      */
-    public static final ABProp SMB_BUSINESS_BROADCAST_PRO_ENABLED = new ABProp(29033, "false", "false");
+    public static final ABProp SMB_BUSINESS_BROADCAST_PRO_ENABLED = new ABProp(29033, "false", "true");
 
     /**
      * The {@code mm_optimized_delivery_unique_token_per_message_id_enabled} AB prop.
@@ -11185,20 +11437,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: mm_optimized_delivery_unique_token_per_message_id_enabled:[29037,"bool",!0,!0]
      */
     public static final ABProp MM_OPTIMIZED_DELIVERY_UNIQUE_TOKEN_PER_MESSAGE_ID_ENABLED = new ABProp(29037, "true", "true");
-
-    /**
-     * The {@code wa_web_blocked_participant_chat_warning} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_blocked_participant_chat_warning:[29038,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_BLOCKED_PARTICIPANT_CHAT_WARNING = new ABProp(29038, "false", "false");
-
-    /**
-     * The {@code wa_web_blocked_participant_call_warning} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_blocked_participant_call_warning:[29039,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_BLOCKED_PARTICIPANT_CALL_WARNING = new ABProp(29039, "false", "false");
 
     /**
      * The {@code web_anr_prune_cmc} AB prop.
@@ -11273,16 +11511,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code channels_questions_responses_drawer_loading_shimmer_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_questions_responses_drawer_loading_shimmer_enabled:[29209,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_questions_responses_drawer_loading_shimmer_enabled:[29209,"bool",!1,!1]
      */
-    public static final ABProp CHANNELS_QUESTIONS_RESPONSES_DRAWER_LOADING_SHIMMER_ENABLED = new ABProp(29209, "false", "true");
-
-    /**
-     * The {@code info_drawer_refresh} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: info_drawer_refresh:[29210,"bool",!1,!1]
-     */
-    public static final ABProp INFO_DRAWER_REFRESH = new ABProp(29210, "false", "false");
+    public static final ABProp CHANNELS_QUESTIONS_RESPONSES_DRAWER_LOADING_SHIMMER_ENABLED = new ABProp(29209, "false", "false");
 
     /**
      * The {@code vid_port_enable_capture_fps_median_filter} AB prop.
@@ -11378,9 +11609,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code ctwa_3pd_data_sharing_title_change} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_3pd_data_sharing_title_change:[29332,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_3pd_data_sharing_title_change:[29332,"bool",!1,!1]
      */
-    public static final ABProp CTWA_3PD_DATA_SHARING_TITLE_CHANGE = new ABProp(29332, "false", "true");
+    public static final ABProp CTWA_3PD_DATA_SHARING_TITLE_CHANGE = new ABProp(29332, "false", "false");
 
     /**
      * The {@code ctwa_3pd_data_sharing_additional_logging} AB prop.
@@ -11392,9 +11623,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code payments_upr_bubble_countries} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_bubble_countries:[29342,"string","",""]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_bubble_countries:[29342,"string","MX, ID, HK, TW, AE, EG, TR, AR, CA, CO, PE, SA, ZA, GH, ET, TZ, CI, DZ, AO, BH, BJ, BF, CM, CR, CD, DJ, SV, JO, KW, MR, MA, MZ, OM, PA, QA, SN, SL, TG, TN, GT, IQ, BO, CL, DO, EC, HN, NI, PY, UY, LB, LY, ML","MX, ID, HK, TW, AE, EG, TR, AR, CA, CO, PE, SA, ZA, GH, ET, TZ, CI, DZ, AO, BH, BJ, BF, CM, CR, CD, DJ, SV, JO, KW, MR, MA, MZ, OM, PA, QA, SN, SL, TG, TN, GT, IQ, BO, CL, DO, EC, HN, NI, PY, UY, LB, LY, ML"]
      */
-    public static final ABProp PAYMENTS_UPR_BUBBLE_COUNTRIES = new ABProp(29342, "", "");
+    public static final ABProp PAYMENTS_UPR_BUBBLE_COUNTRIES = new ABProp(29342, "MX, ID, HK, TW, AE, EG, TR, AR, CA, CO, PE, SA, ZA, GH, ET, TZ, CI, DZ, AO, BH, BJ, BF, CM, CR, CD, DJ, SV, JO, KW, MR, MA, MZ, OM, PA, QA, SN, SL, TG, TN, GT, IQ, BO, CL, DO, EC, HN, NI, PY, UY, LB, LY, ML", "MX, ID, HK, TW, AE, EG, TR, AR, CA, CO, PE, SA, ZA, GH, ET, TZ, CI, DZ, AO, BH, BJ, BF, CM, CR, CD, DJ, SV, JO, KW, MR, MA, MZ, OM, PA, QA, SN, SL, TG, TN, GT, IQ, BO, CL, DO, EC, HN, NI, PY, UY, LB, LY, ML");
 
     /**
      * The {@code mark_as_verified_enabled} AB prop.
@@ -11402,6 +11633,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: mark_as_verified_enabled:[29343,"bool",!1,!1]
      */
     public static final ABProp MARK_AS_VERIFIED_ENABLED = new ABProp(29343, "false", "false");
+
+    /**
+     * The {@code enable_events_v2_entry_points_creation} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_events_v2_entry_points_creation:[29361,"int",0,0]
+     */
+    public static final ABProp ENABLE_EVENTS_V2_ENTRY_POINTS_CREATION = new ABProp(29361, "0", "0");
 
     /**
      * The {@code wa_individual_new_chat_thread_capping_limit} AB prop.
@@ -11439,18 +11677,25 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_ANR_SPINNER_GPU_ANIMATION = new ABProp(29405, "false", "false");
 
     /**
+     * The {@code enable_events_v2_add_to_calendar} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_events_v2_add_to_calendar:[29417,"int",0,0]
+     */
+    public static final ABProp ENABLE_EVENTS_V2_ADD_TO_CALENDAR = new ABProp(29417, "0", "0");
+
+    /**
+     * The {@code rich_format_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: rich_format_logging_enabled:[29428,"bool",!1,!1]
+     */
+    public static final ABProp RICH_FORMAT_LOGGING_ENABLED = new ABProp(29428, "false", "false");
+
+    /**
      * The {@code wa_web_chat_themes_logging} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_chat_themes_logging:[29457,"bool",!1,!1]
      */
     public static final ABProp WA_WEB_CHAT_THEMES_LOGGING = new ABProp(29457, "false", "false");
-
-    /**
-     * The {@code bug_reporting_not_shipped_yet_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: bug_reporting_not_shipped_yet_enabled:[29458,"bool",!1,!1]
-     */
-    public static final ABProp BUG_REPORTING_NOT_SHIPPED_YET_ENABLED = new ABProp(29458, "false", "false");
 
     /**
      * The {@code web_anr_async_sqlite_bridge_operations} AB prop.
@@ -11460,11 +11705,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_ANR_ASYNC_SQLITE_BRIDGE_OPERATIONS = new ABProp(29460, "false", "false");
 
     /**
-     * The {@code wa_web_canonical_reg_reload_enabled} AB prop.
+     * The {@code ctwa_external_ad_reply_url_allowlist_domains} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_canonical_reg_reload_enabled:[29472,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_external_ad_reply_url_allowlist_domains:[29484,"string",".whatsapp.net,.whatsapp.com,.fbcdn.net,.facebook.com,.instagram.com,.cdninstagram.com",".whatsapp.net,.whatsapp.com,.fbcdn.net,.facebook.com,.instagram.com,.cdninstagram.com"]
      */
-    public static final ABProp WA_WEB_CANONICAL_REG_RELOAD_ENABLED = new ABProp(29472, "false", "false");
+    public static final ABProp CTWA_EXTERNAL_AD_REPLY_URL_ALLOWLIST_DOMAINS = new ABProp(29484, ".whatsapp.net,.whatsapp.com,.fbcdn.net,.facebook.com,.instagram.com,.cdninstagram.com", ".whatsapp.net,.whatsapp.com,.fbcdn.net,.facebook.com,.instagram.com,.cdninstagram.com");
 
     /**
      * The {@code web_remove_message_secret_from_quoted_enabled} AB prop.
@@ -11486,6 +11731,20 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_webcodec_require_keyframe:[29510,"bool",!0,!0]
      */
     public static final ABProp ENABLE_WEBCODEC_REQUIRE_KEYFRAME = new ABProp(29510, "true", "true");
+
+    /**
+     * The {@code channels_message_pin_admin_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_message_pin_admin_enabled:[29516,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_MESSAGE_PIN_ADMIN_ENABLED = new ABProp(29516, "false", "false");
+
+    /**
+     * The {@code channels_message_pin_follower_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_message_pin_follower_enabled:[29517,"bool",!1,!0]
+     */
+    public static final ABProp CHANNELS_MESSAGE_PIN_FOLLOWER_ENABLED = new ABProp(29517, "false", "true");
 
     /**
      * The {@code ctwa_favorites_list_sends_signals} AB prop.
@@ -11523,6 +11782,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_ANR_ASYNC_NATIVE_APP_STATE_BRIDGE_ENABLED = new ABProp(29551, "false", "false");
 
     /**
+     * The {@code p2p_pills_allowlist} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: p2p_pills_allowlist:[29554,"string","[{ \"business_id\": \"34666845417\", \"pills\": [\"CHAT\", \"PROFILE\", \"BOOK_APPOINTMENT\", \"CATALOG\", \"BESTSELLERS\", \"OFFERS\", \"ABOUT_US\"] }]","[{ \"business_id\": \"34666845417\", \"pills\": [\"CHAT\", \"PROFILE\", \"BOOK_APPOINTMENT\", \"CATALOG\", \"BESTSELLERS\", \"OFFERS\", \"ABOUT_US\"] }]"]
+     */
+    public static final ABProp P2P_PILLS_ALLOWLIST = new ABProp(29554, "[{ \"business_id\": \"34666845417\", \"pills\": [\"CHAT\", \"PROFILE\", \"BOOK_APPOINTMENT\", \"CATALOG\", \"BESTSELLERS\", \"OFFERS\", \"ABOUT_US\"] }]", "[{ \"business_id\": \"34666845417\", \"pills\": [\"CHAT\", \"PROFILE\", \"BOOK_APPOINTMENT\", \"CATALOG\", \"BESTSELLERS\", \"OFFERS\", \"ABOUT_US\"] }]");
+
+    /**
      * The {@code web_calling_offline_resume_ordering} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_calling_offline_resume_ordering:[29564,"bool",!1,!1]
@@ -11544,13 +11810,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_WHATS_NEW_BANNER = new ABProp(29619, "false", "false");
 
     /**
-     * The {@code web_whats_new_banner_short_cooldown} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_whats_new_banner_short_cooldown:[29620,"bool",!1,!1]
-     */
-    public static final ABProp WEB_WHATS_NEW_BANNER_SHORT_COOLDOWN = new ABProp(29620, "false", "false");
-
-    /**
      * The {@code web_whats_new_auto_modal} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: web_whats_new_auto_modal:[29621,"bool",!1,!1]
@@ -11570,6 +11829,20 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: premium_msg_bb_campaign_sync_enabled:[29650,"bool",!1,!1]
      */
     public static final ABProp PREMIUM_MSG_BB_CAMPAIGN_SYNC_ENABLED = new ABProp(29650, "false", "false");
+
+    /**
+     * The {@code group_enc_key_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_enc_key_enabled:[29673,"bool",!1,!0]
+     */
+    public static final ABProp GROUP_ENC_KEY_ENABLED = new ABProp(29673, "false", "true");
+
+    /**
+     * The {@code biz_ai_response_settings_ui_experiment} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_response_settings_ui_experiment:[29706,"string","NONE","NONE"]
+     */
+    public static final ABProp BIZ_AI_RESPONSE_SETTINGS_UI_EXPERIMENT = new ABProp(29706, "NONE", "NONE");
 
     /**
      * The {@code p2p_pills_allowlist_entries} AB prop.
@@ -11605,6 +11878,13 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_webtransport:[29764,"bool",!1,!1]
      */
     public static final ABProp ENABLE_WEB_VOIP_WEBTRANSPORT = new ABProp(29764, "false", "false");
+
+    /**
+     * The {@code enable_scheduled_calls_v2_entry_points_creation} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_scheduled_calls_v2_entry_points_creation:[29793,"int",0,0]
+     */
+    public static final ABProp ENABLE_SCHEDULED_CALLS_V2_ENTRY_POINTS_CREATION = new ABProp(29793, "0", "0");
 
     /**
      * The {@code ai_tab_unread_badge_recency_window_hours} AB prop.
@@ -11656,13 +11936,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WA_AUTH_AGENT_OFFBOARDING_ENABLED = new ABProp(29923, "false", "false");
 
     /**
-     * The {@code wa_web_biz_profile_graphql_migration_bypass_lid_check_dogfooding} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_biz_profile_graphql_migration_bypass_lid_check_dogfooding:[29965,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_BIZ_PROFILE_GRAPHQL_MIGRATION_BYPASS_LID_CHECK_DOGFOODING = new ABProp(29965, "false", "false");
-
-    /**
      * The {@code group_history_setting_decouple_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_setting_decouple_enabled:[29973,"bool",!1,!1]
@@ -11675,27 +11948,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: unified_response_ai_content_search_enabled:[30000,"bool",!1,!1]
      */
     public static final ABProp UNIFIED_RESPONSE_AI_CONTENT_SEARCH_ENABLED = new ABProp(30000, "false", "false");
-
-    /**
-     * The {@code wa_web_enable_chat_thread_and_info_status_ring} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_enable_chat_thread_and_info_status_ring:[30026,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_ENABLE_CHAT_THREAD_AND_INFO_STATUS_RING = new ABProp(30026, "false", "false");
-
-    /**
-     * The {@code wa_smb_forward_bb_web_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_smb_forward_bb_web_enabled:[30028,"bool",!1,!0]
-     */
-    public static final ABProp WA_SMB_FORWARD_BB_WEB_ENABLED = new ABProp(30028, "false", "true");
-
-    /**
-     * The {@code wa_web_select_all_chats_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_select_all_chats_enabled:[30040,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_SELECT_ALL_CHATS_ENABLED = new ABProp(30040, "false", "false");
 
     /**
      * The {@code win_hybrid_bt_enabled} AB prop.
@@ -11717,13 +11969,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: receipt_mode_bitmask_enabled:[30084,"bool",!1,!0]
      */
     public static final ABProp RECEIPT_MODE_BITMASK_ENABLED = new ABProp(30084, "false", "true");
-
-    /**
-     * The {@code smb_web_enable_fb_linking} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_enable_fb_linking:[30112,"bool",!1,!1]
-     */
-    public static final ABProp SMB_WEB_ENABLE_FB_LINKING = new ABProp(30112, "false", "false");
 
     /**
      * The {@code wa_web_adaptive_layout_enabled} AB prop.
@@ -11901,18 +12146,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp PTV_QUOTED_REPLIES_CUTOUT_ENABLED = new ABProp(30384, "false", "false");
 
     /**
-     * The {@code web_memory_reduction} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_memory_reduction:[30394,"bool",!1,!1]
-     */
-    public static final ABProp WEB_MEMORY_REDUCTION = new ABProp(30394, "false", "false");
-
-    /**
      * The {@code ctwa_smb_lists_dropdown_application_fix_enabled} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_smb_lists_dropdown_application_fix_enabled:[30401,"bool",!1,!1]
      */
     public static final ABProp CTWA_SMB_LISTS_DROPDOWN_APPLICATION_FIX_ENABLED = new ABProp(30401, "false", "false");
+
+    /**
+     * The {@code web_group_bulk_add_contact} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_group_bulk_add_contact:[30417,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GROUP_BULK_ADD_CONTACT = new ABProp(30417, "false", "false");
 
     /**
      * The {@code opus_admin} AB prop.
@@ -11948,20 +12193,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_rich_response_replying_enabled:[30493,"bool",!1,!0]
      */
     public static final ABProp WA_WEB_RICH_RESPONSE_REPLYING_ENABLED = new ABProp(30493, "false", "true");
-
-    /**
-     * The {@code wa_web_status_reaction_sticker_reply_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_reaction_sticker_reply_enabled:[30494,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_STATUS_REACTION_STICKER_REPLY_ENABLED = new ABProp(30494, "false", "false");
-
-    /**
-     * The {@code wa_web_status_question_sticker_reply_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_question_sticker_reply_enabled:[30495,"bool",!1,!1]
-     */
-    public static final ABProp WA_WEB_STATUS_QUESTION_STICKER_REPLY_ENABLED = new ABProp(30495, "false", "false");
 
     /**
      * The {@code inapp_signup_web_cta_logging_enabled} AB prop.
@@ -12020,11 +12251,11 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp P2P_PILLS_NEW_BUSINESS_METADATA_ENABLED = new ABProp(30578, "false", "false");
 
     /**
-     * The {@code web_bot_profile_pic_gql_migration_enabled} AB prop.
+     * The {@code wa_username_revocation_client_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_bot_profile_pic_gql_migration_enabled:[30597,"bool",!1,!0]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_username_revocation_client_enabled:[30603,"bool",!1,!1]
      */
-    public static final ABProp WEB_BOT_PROFILE_PIC_GQL_MIGRATION_ENABLED = new ABProp(30597, "false", "true");
+    public static final ABProp WA_USERNAME_REVOCATION_CLIENT_ENABLED = new ABProp(30603, "false", "false");
 
     /**
      * The {@code ai_search_ask_button_web_enabled} AB prop.
@@ -12043,9 +12274,9 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     /**
      * The {@code payments_upr_custom_payment_methods_sync_countries} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_custom_payment_methods_sync_countries:[30647,"string","",""]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_custom_payment_methods_sync_countries:[30647,"string",""," MX, ID, HK, TW, AE, EG, TR"]
      */
-    public static final ABProp PAYMENTS_UPR_CUSTOM_PAYMENT_METHODS_SYNC_COUNTRIES = new ABProp(30647, "", "");
+    public static final ABProp PAYMENTS_UPR_CUSTOM_PAYMENT_METHODS_SYNC_COUNTRIES = new ABProp(30647, "", " MX, ID, HK, TW, AE, EG, TR");
 
     /**
      * The {@code shortcake_companion_prologue__passkeys__assertion_timeout_seconds} AB prop.
@@ -12062,27 +12293,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp SHORTCAKE_COMPANION_PROLOGUE__PASSKEYS__REQUEST_OPTIONS_TTL_SECONDS = new ABProp(30662, "600", "600");
 
     /**
-     * The {@code wds_web_menu_reaction_detail_panel_v2} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: wds_web_menu_reaction_detail_panel_v2:[30694,"bool",!1,!1]
-     */
-    public static final ABProp WDS_WEB_MENU_REACTION_DETAIL_PANEL_V2 = new ABProp(30694, "false", "false");
-
-    /**
-     * The {@code web_read_self_watermark_processing} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_read_self_watermark_processing:[30736,"bool",!1,!1]
-     */
-    public static final ABProp WEB_READ_SELF_WATERMARK_PROCESSING = new ABProp(30736, "false", "false");
-
-    /**
-     * The {@code web_disable_compose_box_for_deprecated_chats} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_disable_compose_box_for_deprecated_chats:[30753,"bool",!1,!0]
-     */
-    public static final ABProp WEB_DISABLE_COMPOSE_BOX_FOR_DEPRECATED_CHATS = new ABProp(30753, "false", "true");
-
-    /**
      * The {@code wa_webtp_pdf_sharer_consent_copy_v2} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: wa_webtp_pdf_sharer_consent_copy_v2:[30771,"bool",!1,!1]
@@ -12097,18 +12307,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp WEB_GETTERS_LRU_CACHE_SIZE_LIMIT = new ABProp(30796, "0", "0");
 
     /**
-     * The {@code device_sync_on_stale_chat_open} AB prop.
+     * The {@code wa_catalog_graphql_use_lid_enabled} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: device_sync_on_stale_chat_open:[30820,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_catalog_graphql_use_lid_enabled:[30797,"bool",!1,!0]
      */
-    public static final ABProp DEVICE_SYNC_ON_STALE_CHAT_OPEN = new ABProp(30820, "false", "false");
+    public static final ABProp WA_CATALOG_GRAPHQL_USE_LID_ENABLED = new ABProp(30797, "false", "true");
 
     /**
-     * The {@code device_sync_on_stale_chat_open_threshold_seconds} AB prop.
+     * The {@code events_v2_hide_add_to_calendar_post_start_window_sec} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: device_sync_on_stale_chat_open_threshold_seconds:[30821,"int",43200,43200]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: events_v2_hide_add_to_calendar_post_start_window_sec:[30826,"int",1800,1800]
      */
-    public static final ABProp DEVICE_SYNC_ON_STALE_CHAT_OPEN_THRESHOLD_SECONDS = new ABProp(30821, "43200", "43200");
+    public static final ABProp EVENTS_V2_HIDE_ADD_TO_CALENDAR_POST_START_WINDOW_SEC = new ABProp(30826, "1800", "1800");
 
     /**
      * The {@code web_conversation_cleanup_temp_collection} AB prop.
@@ -12125,13 +12335,6 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp STATUS_PLAYER_AVATAR_STATUS_CREATION_ENTRYPOINT = new ABProp(30912, "false", "true");
 
     /**
-     * The {@code web_calling_speaker_strip_resize_enabled} AB prop.
-     *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: web_calling_speaker_strip_resize_enabled:[30928,"bool",!1,!1]
-     */
-    public static final ABProp WEB_CALLING_SPEAKER_STRIP_RESIZE_ENABLED = new ABProp(30928, "false", "false");
-
-    /**
      * The {@code p2p_pills_max_wait_on_contact_card_send} AB prop.
      *
      * <p>Source definition in {@code WAWebABPropsConfigs}: p2p_pills_max_wait_on_contact_card_send:[30943,"int",5,5]
@@ -12146,11 +12349,18 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
     public static final ABProp AI_SUBSCRIPTION_METERING_ENABLED = new ABProp(30960, "false", "false");
 
     /**
-     * The {@code send_sms_web_infra} AB prop.
+     * The {@code enable_events_v2_on_companion} AB prop.
      *
-     * <p>Source definition in {@code WAWebABPropsConfigs}: send_sms_web_infra:[31004,"bool",!1,!1]
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_events_v2_on_companion:[30964,"bool",!1,!1]
      */
-    public static final ABProp SEND_SMS_WEB_INFRA = new ABProp(31004, "false", "false");
+    public static final ABProp ENABLE_EVENTS_V2_ON_COMPANION = new ABProp(30964, "false", "false");
+
+    /**
+     * The {@code channel_status_help_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channel_status_help_enabled:[30999,"bool",!1,!1]
+     */
+    public static final ABProp CHANNEL_STATUS_HELP_ENABLED = new ABProp(30999, "false", "false");
 
     /**
      * The {@code smb_qp_web_debug_recunit} AB prop.
@@ -12158,6 +12368,9869 @@ public record ABProp(int code, String defaultValue, String debugDefaultValue) {
      * <p>Source definition in {@code WAWebABPropsConfigs}: smb_qp_web_debug_recunit:[31009,"bool",!1,!1]
      */
     public static final ABProp SMB_QP_WEB_DEBUG_RECUNIT = new ABProp(31009, "false", "false");
+
+    /**
+     * The {@code ai_rich_response_remove_grouped_citations_count} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_remove_grouped_citations_count:[31010,"bool",!1,!1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_REMOVE_GROUPED_CITATIONS_COUNT = new ABProp(31010, "false", "false");
+
+    /**
+     * The {@code ai_hatch_secret_encrypted_message_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_secret_encrypted_message_enabled:[31040,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_SECRET_ENCRYPTED_MESSAGE_ENABLED = new ABProp(31040, "false", "false");
+
+    /**
+     * The {@code web_anr_disable_memory_logging} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_anr_disable_memory_logging:[31047,"bool",!1,!0]
+     */
+    public static final ABProp WEB_ANR_DISABLE_MEMORY_LOGGING = new ABProp(31047, "false", "true");
+
+    /**
+     * The {@code ai_3p_agent_chat_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_3p_agent_chat_enabled:[31063,"bool",!1,!1]
+     */
+    public static final ABProp AI_3P_AGENT_CHAT_ENABLED = new ABProp(31063, "false", "false");
+
+    /**
+     * The {@code call_info_optimizations_lgc} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_info_optimizations_lgc:[31094,"bool",!1,!1]
+     */
+    public static final ABProp CALL_INFO_OPTIMIZATIONS_LGC = new ABProp(31094, "false", "false");
+
+    /**
+     * The {@code call_info_optimizations_1on1} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_info_optimizations_1on1:[31095,"bool",!1,!1]
+     */
+    public static final ABProp CALL_INFO_OPTIMIZATIONS_1ON1 = new ABProp(31095, "false", "false");
+
+    /**
+     * The {@code call_info_optimizations_ahgc_call_link} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_info_optimizations_ahgc_call_link:[31096,"bool",!1,!1]
+     */
+    public static final ABProp CALL_INFO_OPTIMIZATIONS_AHGC_CALL_LINK = new ABProp(31096, "false", "false");
+
+    /**
+     * The {@code p2b_calling_availability_experiment_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: p2b_calling_availability_experiment_enabled:[31098,"bool",!1,!0]
+     */
+    public static final ABProp P2B_CALLING_AVAILABILITY_EXPERIMENT_ENABLED = new ABProp(31098, "false", "true");
+
+    /**
+     * The {@code web_contact_collection_locale_listener} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_contact_collection_locale_listener:[31103,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CONTACT_COLLECTION_LOCALE_LISTENER = new ABProp(31103, "false", "false");
+
+    /**
+     * The {@code ai_video_upload_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_video_upload_web_enabled:[31107,"bool",!1,!1]
+     */
+    public static final ABProp AI_VIDEO_UPLOAD_WEB_ENABLED = new ABProp(31107, "false", "false");
+
+    /**
+     * The {@code web_send_hid_failed_decrypt_in_receipts_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_send_hid_failed_decrypt_in_receipts_enabled:[31113,"bool",!1,!0]
+     */
+    public static final ABProp WEB_SEND_HID_FAILED_DECRYPT_IN_RECEIPTS_ENABLED = new ABProp(31113, "false", "true");
+
+    /**
+     * The {@code web_send_orphan_in_receipts_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_send_orphan_in_receipts_enabled:[31114,"bool",!1,!0]
+     */
+    public static final ABProp WEB_SEND_ORPHAN_IN_RECEIPTS_ENABLED = new ABProp(31114, "false", "true");
+
+    /**
+     * The {@code web_ptt_render_throttling} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_ptt_render_throttling:[31126,"bool",!1,!0]
+     */
+    public static final ABProp WEB_PTT_RENDER_THROTTLING = new ABProp(31126, "false", "true");
+
+    /**
+     * The {@code web_new_event_emitter} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_new_event_emitter:[31127,"bool",!1,!0]
+     */
+    public static final ABProp WEB_NEW_EVENT_EMITTER = new ABProp(31127, "false", "true");
+
+    /**
+     * The {@code web_new_wds_icons} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_new_wds_icons:[31128,"bool",!1,!0]
+     */
+    public static final ABProp WEB_NEW_WDS_ICONS = new ABProp(31128, "false", "true");
+
+    /**
+     * The {@code web_optimized_event_handlers} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_optimized_event_handlers:[31129,"bool",!1,!0]
+     */
+    public static final ABProp WEB_OPTIMIZED_EVENT_HANDLERS = new ABProp(31129, "false", "true");
+
+    /**
+     * The {@code web_optimized_pills} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_optimized_pills:[31130,"bool",!1,!0]
+     */
+    public static final ABProp WEB_OPTIMIZED_PILLS = new ABProp(31130, "false", "true");
+
+    /**
+     * The {@code enable_windows_mocks_capture_drivers} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_windows_mocks_capture_drivers:[31159,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_WINDOWS_MOCKS_CAPTURE_DRIVERS = new ABProp(31159, "false", "false");
+
+    /**
+     * The {@code qp_banner_sticker_animation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: qp_banner_sticker_animation_enabled:[31213,"bool",!1,!1]
+     */
+    public static final ABProp QP_BANNER_STICKER_ANIMATION_ENABLED = new ABProp(31213, "false", "false");
+
+    /**
+     * The {@code ctwa_3pd_data_sharing_disclosure_on_lists_home} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_3pd_data_sharing_disclosure_on_lists_home:[31224,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_3PD_DATA_SHARING_DISCLOSURE_ON_LISTS_HOME = new ABProp(31224, "false", "false");
+
+    /**
+     * The {@code biz_ai_meta_one_integration} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_meta_one_integration:[31231,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_META_ONE_INTEGRATION = new ABProp(31231, "false", "false");
+
+    /**
+     * The {@code wa_web_biz_profile_google_integration_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_biz_profile_google_integration_enabled:[31246,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_BIZ_PROFILE_GOOGLE_INTEGRATION_ENABLED = new ABProp(31246, "false", "false");
+
+    /**
+     * The {@code web_optimized_avatars} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_optimized_avatars:[31257,"bool",!1,!0]
+     */
+    public static final ABProp WEB_OPTIMIZED_AVATARS = new ABProp(31257, "false", "true");
+
+    /**
+     * The {@code web_optimized_message_tails} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_optimized_message_tails:[31258,"bool",!1,!0]
+     */
+    public static final ABProp WEB_OPTIMIZED_MESSAGE_TAILS = new ABProp(31258, "false", "true");
+
+    /**
+     * The {@code web_chats_content_visibility} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_chats_content_visibility:[31259,"bool",!1,!0]
+     */
+    public static final ABProp WEB_CHATS_CONTENT_VISIBILITY = new ABProp(31259, "false", "true");
+
+    /**
+     * The {@code web_messages_content_visibility} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_messages_content_visibility:[31260,"bool",!1,!0]
+     */
+    public static final ABProp WEB_MESSAGES_CONTENT_VISIBILITY = new ABProp(31260, "false", "true");
+
+    /**
+     * The {@code username_antiscraping_send_cached_un} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_antiscraping_send_cached_un:[31261,"bool",!1,!0]
+     */
+    public static final ABProp USERNAME_ANTISCRAPING_SEND_CACHED_UN = new ABProp(31261, "false", "true");
+
+    /**
+     * The {@code lid_pn_username_mapping_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: lid_pn_username_mapping_logging_enabled:[31266,"bool",!1,!1]
+     */
+    public static final ABProp LID_PN_USERNAME_MAPPING_LOGGING_ENABLED = new ABProp(31266, "false", "false");
+
+    /**
+     * The {@code utility_order_view_mbs_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: utility_order_view_mbs_enabled:[31282,"bool",!1,!0]
+     */
+    public static final ABProp UTILITY_ORDER_VIEW_MBS_ENABLED = new ABProp(31282, "false", "true");
+
+    /**
+     * The {@code wa_ohai_new_vip_header_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_ohai_new_vip_header_enabled:[31340,"bool",!1,!1]
+     */
+    public static final ABProp WA_OHAI_NEW_VIP_HEADER_ENABLED = new ABProp(31340, "false", "false");
+
+    /**
+     * The {@code events_v2_enable_notifications} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: events_v2_enable_notifications:[31418,"bool",!1,!1]
+     */
+    public static final ABProp EVENTS_V2_ENABLE_NOTIFICATIONS = new ABProp(31418, "false", "false");
+
+    /**
+     * The {@code wa_ctwa_web_enable_continuous_duration} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_ctwa_web_enable_continuous_duration:[31426,"bool",!1,!1]
+     */
+    public static final ABProp WA_CTWA_WEB_ENABLE_CONTINUOUS_DURATION = new ABProp(31426, "false", "false");
+
+    /**
+     * The {@code p2p_pills_entries} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: p2p_pills_entries:[31469,"string","{\"enabled_for\": {\"sender\": true,\"receiver\": true},\"enabled_on\": {\"contact_card\": true,\"p2p_link\": true,\"phone_number\": true,\"username\": true}}","{\"enabled_for\": {\"sender\": true,\"receiver\": true},\"enabled_on\": {\"contact_card\": true,\"p2p_link\": true,\"phone_number\": true,\"username\": true}}"]
+     */
+    public static final ABProp P2P_PILLS_ENTRIES = new ABProp(31469, "{\"enabled_for\": {\"sender\": true,\"receiver\": true},\"enabled_on\": {\"contact_card\": true,\"p2p_link\": true,\"phone_number\": true,\"username\": true}}", "{\"enabled_for\": {\"sender\": true,\"receiver\": true},\"enabled_on\": {\"contact_card\": true,\"p2p_link\": true,\"phone_number\": true,\"username\": true}}");
+
+    /**
+     * The {@code p2p_pills_entries_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: p2p_pills_entries_enabled:[31471,"string","{\"enabled_for\": {\"sender\": true,\"receiver\": true},\"enabled_on\": {\"contact_card\": true,\"p2p_link\": true,\"phone_number\": true,\"username\": true}}","{\"enabled_for\": {\"sender\": true,\"receiver\": true},\"enabled_on\": {\"contact_card\": true,\"p2p_link\": true,\"phone_number\": true,\"username\": true}}"]
+     */
+    public static final ABProp P2P_PILLS_ENTRIES_ENABLED = new ABProp(31471, "{\"enabled_for\": {\"sender\": true,\"receiver\": true},\"enabled_on\": {\"contact_card\": true,\"p2p_link\": true,\"phone_number\": true,\"username\": true}}", "{\"enabled_for\": {\"sender\": true,\"receiver\": true},\"enabled_on\": {\"contact_card\": true,\"p2p_link\": true,\"phone_number\": true,\"username\": true}}");
+
+    /**
+     * The {@code web_voip_av_sync_debug_overlay} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_av_sync_debug_overlay:[31481,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_AV_SYNC_DEBUG_OVERLAY = new ABProp(31481, "false", "false");
+
+    /**
+     * The {@code ai_hatch_video_avatars_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_video_avatars_enabled:[31494,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_VIDEO_AVATARS_ENABLED = new ABProp(31494, "false", "true");
+
+    /**
+     * The {@code invite_deactivated_user_web} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: invite_deactivated_user_web:[31516,"bool",!1,!1]
+     */
+    public static final ABProp INVITE_DEACTIVATED_USER_WEB = new ABProp(31516, "false", "false");
+
+    /**
+     * The {@code web_guest_calling_representation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_guest_calling_representation_enabled:[31533,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GUEST_CALLING_REPRESENTATION_ENABLED = new ABProp(31533, "false", "false");
+
+    /**
+     * The {@code ai_pdfn_nux_ai_side_chat_notice_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_pdfn_nux_ai_side_chat_notice_id:[31542,"string"," 20260211"," 20260211"]
+     */
+    public static final ABProp AI_PDFN_NUX_AI_SIDE_CHAT_NOTICE_ID = new ABProp(31542, " 20260211", " 20260211");
+
+    /**
+     * The {@code wa_qp_exposure_log_via_graphql_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_qp_exposure_log_via_graphql_enabled:[31560,"bool",!1,!1]
+     */
+    public static final ABProp WA_QP_EXPOSURE_LOG_VIA_GRAPHQL_ENABLED = new ABProp(31560, "false", "false");
+
+    /**
+     * The {@code broadcast_to_your_followers_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: broadcast_to_your_followers_enabled:[31580,"bool",!1,!1]
+     */
+    public static final ABProp BROADCAST_TO_YOUR_FOLLOWERS_ENABLED = new ABProp(31580, "false", "false");
+
+    /**
+     * The {@code poll_tc_receiving_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_tc_receiving_enabled:[31592,"bool",!1,!1]
+     */
+    public static final ABProp POLL_TC_RECEIVING_ENABLED = new ABProp(31592, "false", "false");
+
+    /**
+     * The {@code poll_tc_sending_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_tc_sending_enabled:[31593,"bool",!1,!1]
+     */
+    public static final ABProp POLL_TC_SENDING_ENABLED = new ABProp(31593, "false", "false");
+
+    /**
+     * The {@code wa_meta_one_eligibility_check_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_meta_one_eligibility_check_enabled:[31606,"bool",!1,!0]
+     */
+    public static final ABProp WA_META_ONE_ELIGIBILITY_CHECK_ENABLED = new ABProp(31606, "false", "true");
+
+    /**
+     * The {@code group_member_updates_past_participant_migration_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_member_updates_past_participant_migration_enabled:[31614,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_MEMBER_UPDATES_PAST_PARTICIPANT_MIGRATION_ENABLED = new ABProp(31614, "false", "false");
+
+    /**
+     * The {@code channel_web_embedding_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channel_web_embedding_enabled:[31664,"bool",!1,!1]
+     */
+    public static final ABProp CHANNEL_WEB_EMBEDDING_ENABLED = new ABProp(31664, "false", "false");
+
+    /**
+     * The {@code smb_bb_in_thread_insight_metrics_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_bb_in_thread_insight_metrics_enabled:[31676,"bool",!1,!0]
+     */
+    public static final ABProp SMB_BB_IN_THREAD_INSIGHT_METRICS_ENABLED = new ABProp(31676, "false", "true");
+
+    /**
+     * The {@code wa_web_biz_broadcast_collection_based_campaigns_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_biz_broadcast_collection_based_campaigns_enabled:[31682,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_BIZ_BROADCAST_COLLECTION_BASED_CAMPAIGNS_ENABLED = new ABProp(31682, "false", "true");
+
+    /**
+     * The {@code smb_web_show_quick_reply_option_in_composer} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_show_quick_reply_option_in_composer:[31700,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_SHOW_QUICK_REPLY_OPTION_IN_COMPOSER = new ABProp(31700, "false", "false");
+
+    /**
+     * The {@code ai_group_call_start_call_lgc_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_call_start_call_lgc_enabled:[31713,"bool",!1,!1]
+     */
+    public static final ABProp AI_GROUP_CALL_START_CALL_LGC_ENABLED = new ABProp(31713, "false", "false");
+
+    /**
+     * The {@code ai_group_call_start_call_ahgc_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_call_start_call_ahgc_enabled:[31716,"bool",!1,!1]
+     */
+    public static final ABProp AI_GROUP_CALL_START_CALL_AHGC_ENABLED = new ABProp(31716, "false", "false");
+
+    /**
+     * The {@code ai_group_call_add_in_call_lgc_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_call_add_in_call_lgc_enabled:[31717,"bool",!1,!1]
+     */
+    public static final ABProp AI_GROUP_CALL_ADD_IN_CALL_LGC_ENABLED = new ABProp(31717, "false", "false");
+
+    /**
+     * The {@code channels_view_counts_sender_admin_exclusion_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_view_counts_sender_admin_exclusion_mode:[31729,"int",0,0]
+     */
+    public static final ABProp CHANNELS_VIEW_COUNTS_SENDER_ADMIN_EXCLUSION_MODE = new ABProp(31729, "0", "0");
+
+    /**
+     * The {@code ai_group_call_start_call_notice_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_call_start_call_notice_id:[31736,"string","",""]
+     */
+    public static final ABProp AI_GROUP_CALL_START_CALL_NOTICE_ID = new ABProp(31736, "", "");
+
+    /**
+     * The {@code unified_response_ai_sports_widget_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: unified_response_ai_sports_widget_enabled:[31780,"bool",!1,!1]
+     */
+    public static final ABProp UNIFIED_RESPONSE_AI_SPORTS_WIDGET_ENABLED = new ABProp(31780, "false", "false");
+
+    /**
+     * The {@code web_configurable_quick_actions_m1_channels} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_configurable_quick_actions_m1_channels:[31781,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CONFIGURABLE_QUICK_ACTIONS_M1_CHANNELS = new ABProp(31781, "false", "false");
+
+    /**
+     * The {@code web_configurable_quick_actions_m1_communities} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_configurable_quick_actions_m1_communities:[31782,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CONFIGURABLE_QUICK_ACTIONS_M1_COMMUNITIES = new ABProp(31782, "false", "false");
+
+    /**
+     * The {@code wa_web_velocity_animate_migration_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_velocity_animate_migration_enabled:[31784,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_VELOCITY_ANIMATE_MIGRATION_ENABLED = new ABProp(31784, "false", "false");
+
+    /**
+     * The {@code wds_web_text_layout} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wds_web_text_layout:[31789,"bool",!1,!1]
+     */
+    public static final ABProp WDS_WEB_TEXT_LAYOUT = new ABProp(31789, "false", "false");
+
+    /**
+     * The {@code enable_syncd_coex_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_syncd_coex_v2:[31810,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_SYNCD_COEX_V2 = new ABProp(31810, "false", "false");
+
+    /**
+     * The {@code wa_web_biz_profile_preload} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_biz_profile_preload:[31842,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_BIZ_PROFILE_PRELOAD = new ABProp(31842, "false", "false");
+
+    /**
+     * The {@code web_windows_calling_32p_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_windows_calling_32p_version:[31845,"int",3,3]
+     */
+    public static final ABProp WEB_WINDOWS_CALLING_32P_VERSION = new ABProp(31845, "3", "3");
+
+    /**
+     * The {@code payments_upr_turkey_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_turkey_enabled:[31848,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_TURKEY_ENABLED = new ABProp(31848, "false", "true");
+
+    /**
+     * The {@code payments_upr_uae_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_uae_enabled:[31860,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_UAE_ENABLED = new ABProp(31860, "false", "true");
+
+    /**
+     * The {@code web_streaming_document_encrypt_min_bytes} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_streaming_document_encrypt_min_bytes:[31864,"int",0,50000000]
+     */
+    public static final ABProp WEB_STREAMING_DOCUMENT_ENCRYPT_MIN_BYTES = new ABProp(31864, "0", "50000000");
+
+    /**
+     * The {@code payments_upr_hongkong_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_hongkong_enabled:[31868,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_HONGKONG_ENABLED = new ABProp(31868, "false", "true");
+
+    /**
+     * The {@code payments_upr_taiwan_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_taiwan_enabled:[31869,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_TAIWAN_ENABLED = new ABProp(31869, "false", "true");
+
+    /**
+     * The {@code payments_upr_egypt_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_egypt_enabled:[31870,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_EGYPT_ENABLED = new ABProp(31870, "false", "true");
+
+    /**
+     * The {@code channel_post_interaction_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channel_post_interaction_logging_enabled:[31879,"bool",!1,!0]
+     */
+    public static final ABProp CHANNEL_POST_INTERACTION_LOGGING_ENABLED = new ABProp(31879, "false", "true");
+
+    /**
+     * The {@code biz_ai_large_screens_gate_fetch_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_large_screens_gate_fetch_enabled:[31880,"bool",!1,!0]
+     */
+    public static final ABProp BIZ_AI_LARGE_SCREENS_GATE_FETCH_ENABLED = new ABProp(31880, "false", "true");
+
+    /**
+     * The {@code pinned_messages_infinite_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pinned_messages_infinite_receiver_enabled:[31886,"bool",!1,!0]
+     */
+    public static final ABProp PINNED_MESSAGES_INFINITE_RECEIVER_ENABLED = new ABProp(31886, "false", "true");
+
+    /**
+     * The {@code pinned_messages_infinite_sender_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pinned_messages_infinite_sender_enabled:[31887,"bool",!1,!0]
+     */
+    public static final ABProp PINNED_MESSAGES_INFINITE_SENDER_ENABLED = new ABProp(31887, "false", "true");
+
+    /**
+     * The {@code call_screen_share_dual_stream_app_update_dialog_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_screen_share_dual_stream_app_update_dialog_enabled:[31922,"bool",!0,!0]
+     */
+    public static final ABProp CALL_SCREEN_SHARE_DUAL_STREAM_APP_UPDATE_DIALOG_ENABLED = new ABProp(31922, "true", "true");
+
+    /**
+     * The {@code ai_meta_ai_prekey_cleanup_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_meta_ai_prekey_cleanup_enabled:[31941,"bool",!1,!1]
+     */
+    public static final ABProp AI_META_AI_PREKEY_CLEANUP_ENABLED = new ABProp(31941, "false", "false");
+
+    /**
+     * The {@code wavoip_ml_media_mlow_companion_model_download_versions_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_ml_media_mlow_companion_model_download_versions_v2:[31947,"string","",""]
+     */
+    public static final ABProp WAVOIP_ML_MEDIA_MLOW_COMPANION_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(31947, "", "");
+
+    /**
+     * The {@code bb_chat_list_mab_3} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_mab_3:[31960,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_MAB_3 = new ABProp(31960, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_mab_2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_mab_2:[31961,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_MAB_2 = new ABProp(31961, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_mab_5} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_mab_5:[31962,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_MAB_5 = new ABProp(31962, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_mab_8} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_mab_8:[31963,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_MAB_8 = new ABProp(31963, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_mab_4} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_mab_4:[31964,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_MAB_4 = new ABProp(31964, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_mab_1} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_mab_1:[31965,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_MAB_1 = new ABProp(31965, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_mab_10} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_mab_10:[31966,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_MAB_10 = new ABProp(31966, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_mab_6} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_mab_6:[31967,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_MAB_6 = new ABProp(31967, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_mab_9} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_mab_9:[31968,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_MAB_9 = new ABProp(31968, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_mab_7} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_mab_7:[31969,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_MAB_7 = new ABProp(31969, "false", "true");
+
+    /**
+     * The {@code ctwa_web_native_ads_sabr_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_sabr_enabled:[32007,"bool",!1,!0]
+     */
+    public static final ABProp CTWA_WEB_NATIVE_ADS_SABR_ENABLED = new ABProp(32007, "false", "true");
+
+    /**
+     * The {@code ai_unified_response_forwarding_sender_web_timestamp} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_unified_response_forwarding_sender_web_timestamp:[32008,"int",1781582400,1781582400]
+     */
+    public static final ABProp AI_UNIFIED_RESPONSE_FORWARDING_SENDER_WEB_TIMESTAMP = new ABProp(32008, "1781582400", "1781582400");
+
+    /**
+     * The {@code poll_tc_cleanup_cron_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_tc_cleanup_cron_enabled:[32038,"bool",!1,!1]
+     */
+    public static final ABProp POLL_TC_CLEANUP_CRON_ENABLED = new ABProp(32038, "false", "false");
+
+    /**
+     * The {@code payments_upr_mexico_wallet_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_mexico_wallet_enabled:[32043,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_MEXICO_WALLET_ENABLED = new ABProp(32043, "false", "true");
+
+    /**
+     * The {@code web_business_broadcast_genai_text} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_business_broadcast_genai_text:[32050,"bool",!1,!0]
+     */
+    public static final ABProp WEB_BUSINESS_BROADCAST_GENAI_TEXT = new ABProp(32050, "false", "true");
+
+    /**
+     * The {@code web_business_broadcast_genai_text_model} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_business_broadcast_genai_text_model:[32051,"string","LLAMA","LLAMA"]
+     */
+    public static final ABProp WEB_BUSINESS_BROADCAST_GENAI_TEXT_MODEL = new ABProp(32051, "LLAMA", "LLAMA");
+
+    /**
+     * The {@code web_business_broadcast_genai_text_max_tries} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_business_broadcast_genai_text_max_tries:[32053,"int",30,30]
+     */
+    public static final ABProp WEB_BUSINESS_BROADCAST_GENAI_TEXT_MAX_TRIES = new ABProp(32053, "30", "30");
+
+    /**
+     * The {@code web_bb_genai_composer_min_words} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_bb_genai_composer_min_words:[32054,"int",4,4]
+     */
+    public static final ABProp WEB_BB_GENAI_COMPOSER_MIN_WORDS = new ABProp(32054, "4", "4");
+
+    /**
+     * The {@code wa_web_anr_pushname_check_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_anr_pushname_check_enabled:[32065,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_ANR_PUSHNAME_CHECK_ENABLED = new ABProp(32065, "false", "true");
+
+    /**
+     * The {@code smb_web_customer_manager_date_range_filter_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_customer_manager_date_range_filter_enabled:[32096,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_CUSTOMER_MANAGER_DATE_RANGE_FILTER_ENABLED = new ABProp(32096, "false", "false");
+
+    /**
+     * The {@code username_creation_reservation_pp_disclosure_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_creation_reservation_pp_disclosure_enabled:[32098,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_CREATION_RESERVATION_PP_DISCLOSURE_ENABLED = new ABProp(32098, "false", "false");
+
+    /**
+     * The {@code ctwa_longest_call_duration} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_longest_call_duration:[32100,"int",120,120]
+     */
+    public static final ABProp CTWA_LONGEST_CALL_DURATION = new ABProp(32100, "120", "120");
+
+    /**
+     * The {@code ctwa_1pd_longest_call_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_1pd_longest_call_enabled:[32108,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_1PD_LONGEST_CALL_ENABLED = new ABProp(32108, "false", "false");
+
+    /**
+     * The {@code web_business_broadcast_genai_text_languages} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_business_broadcast_genai_text_languages:[32117,"string","en,es","en,es"]
+     */
+    public static final ABProp WEB_BUSINESS_BROADCAST_GENAI_TEXT_LANGUAGES = new ABProp(32117, "en,es", "en,es");
+
+    /**
+     * The {@code payments_upr_multiple_key_copy_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_multiple_key_copy_enabled:[32124,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_MULTIPLE_KEY_COPY_ENABLED = new ABProp(32124, "false", "true");
+
+    /**
+     * The {@code enable_sticker_thumbnails_in_chat_list} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_sticker_thumbnails_in_chat_list:[32138,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_STICKER_THUMBNAILS_IN_CHAT_LIST = new ABProp(32138, "false", "false");
+
+    /**
+     * The {@code message_partial_selection_m2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: message_partial_selection_m2:[32142,"bool",!1,!1]
+     */
+    public static final ABProp MESSAGE_PARTIAL_SELECTION_M2 = new ABProp(32142, "false", "false");
+
+    /**
+     * The {@code wa_webtp_use_pdf_annotations} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_webtp_use_pdf_annotations:[32144,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEBTP_USE_PDF_ANNOTATIONS = new ABProp(32144, "false", "true");
+
+    /**
+     * The {@code payments_upr_mx_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_mx_enabled:[32169,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_MX_ENABLED = new ABProp(32169, "false", "true");
+
+    /**
+     * The {@code payments_upr_id_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_id_enabled:[32170,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_ID_ENABLED = new ABProp(32170, "false", "true");
+
+    /**
+     * The {@code allow_backfill_with_v0_to_v1_primary_version_transition} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: allow_backfill_with_v0_to_v1_primary_version_transition:[32186,"bool",!1,!1]
+     */
+    public static final ABProp ALLOW_BACKFILL_WITH_V0_TO_V1_PRIMARY_VERSION_TRANSITION = new ABProp(32186, "false", "false");
+
+    /**
+     * The {@code bb_chat_list_banner_1} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_banner_1:[32208,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_BANNER_1 = new ABProp(32208, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_banner_2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_banner_2:[32209,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_BANNER_2 = new ABProp(32209, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_banner_3} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_banner_3:[32210,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_BANNER_3 = new ABProp(32210, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_banner_4} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_banner_4:[32211,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_BANNER_4 = new ABProp(32211, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_banner_5} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_banner_5:[32212,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_BANNER_5 = new ABProp(32212, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_banner_6} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_banner_6:[32213,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_BANNER_6 = new ABProp(32213, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_banner_7} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_banner_7:[32214,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_BANNER_7 = new ABProp(32214, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_banner_8} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_banner_8:[32215,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_BANNER_8 = new ABProp(32215, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_banner_9} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_banner_9:[32216,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_BANNER_9 = new ABProp(32216, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_banner_10} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_banner_10:[32217,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_BANNER_10 = new ABProp(32217, "false", "true");
+
+    /**
+     * The {@code wa_web_notifications_modal} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_notifications_modal:[32228,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_NOTIFICATIONS_MODAL = new ABProp(32228, "false", "false");
+
+    /**
+     * The {@code snapl_newsletter_logging_encrypted_rid_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: snapl_newsletter_logging_encrypted_rid_enabled:[32239,"bool",!1,!0]
+     */
+    public static final ABProp SNAPL_NEWSLETTER_LOGGING_ENCRYPTED_RID_ENABLED = new ABProp(32239, "false", "true");
+
+    /**
+     * The {@code ai_group_call_meta_ai_animation_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_call_meta_ai_animation_version:[32245,"int",0,0]
+     */
+    public static final ABProp AI_GROUP_CALL_META_AI_ANIMATION_VERSION = new ABProp(32245, "0", "0");
+
+    /**
+     * The {@code bloks_a2ui_steps_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bloks_a2ui_steps_enabled:[32251,"bool",!1,!1]
+     */
+    public static final ABProp BLOKS_A2UI_STEPS_ENABLED = new ABProp(32251, "false", "false");
+
+    /**
+     * The {@code a2ui_supported_elements} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: a2ui_supported_elements:[32276,"string","info_card, list_card, choices, confirmation, steps","info_card, list_card, choices, confirmation, steps"]
+     */
+    public static final ABProp A2UI_SUPPORTED_ELEMENTS = new ABProp(32276, "info_card, list_card, choices, confirmation, steps", "info_card, list_card, choices, confirmation, steps");
+
+    /**
+     * The {@code wa_web_notifications_modal_variants} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_notifications_modal_variants:[32277,"int",0,0]
+     */
+    public static final ABProp WA_WEB_NOTIFICATIONS_MODAL_VARIANTS = new ABProp(32277, "0", "0");
+
+    /**
+     * The {@code smb_web_customer_manager_export_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_customer_manager_export_enabled:[32287,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_CUSTOMER_MANAGER_EXPORT_ENABLED = new ABProp(32287, "false", "false");
+
+    /**
+     * The {@code enable_orbit_sso_bridge} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_orbit_sso_bridge:[32299,"bool",!1,!0]
+     */
+    public static final ABProp ENABLE_ORBIT_SSO_BRIDGE = new ABProp(32299, "false", "true");
+
+    /**
+     * The {@code enable_windows_xdr_wns_pkey} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_windows_xdr_wns_pkey:[32324,"bool",!1,!0]
+     */
+    public static final ABProp ENABLE_WINDOWS_XDR_WNS_PKEY = new ABProp(32324, "false", "true");
+
+    /**
+     * The {@code channel_status_admin_profile_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channel_status_admin_profile_receiver_enabled:[32363,"bool",!1,!0]
+     */
+    public static final ABProp CHANNEL_STATUS_ADMIN_PROFILE_RECEIVER_ENABLED = new ABProp(32363, "false", "true");
+
+    /**
+     * The {@code native_flow_response_message_params_json_max_size} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: native_flow_response_message_params_json_max_size:[32367,"int",262144,262144]
+     */
+    public static final ABProp NATIVE_FLOW_RESPONSE_MESSAGE_PARAMS_JSON_MAX_SIZE = new ABProp(32367, "262144", "262144");
+
+    /**
+     * The {@code bb_chat_list_banner_v1} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_banner_v1:[32373,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_BANNER_V1 = new ABProp(32373, "false", "true");
+
+    /**
+     * The {@code bb_chat_list_banner_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bb_chat_list_banner_v2:[32374,"bool",!1,!0]
+     */
+    public static final ABProp BB_CHAT_LIST_BANNER_V2 = new ABProp(32374, "false", "true");
+
+    /**
+     * The {@code ctwa_3pd_aggregated_call_logging_allowed} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_3pd_aggregated_call_logging_allowed:[32379,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_3PD_AGGREGATED_CALL_LOGGING_ALLOWED = new ABProp(32379, "false", "false");
+
+    /**
+     * The {@code wa_web_wam_falco_flush_interval_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_wam_falco_flush_interval_ms:[32393,"int",3000,3000]
+     */
+    public static final ABProp WA_WEB_WAM_FALCO_FLUSH_INTERVAL_MS = new ABProp(32393, "3000", "3000");
+
+    /**
+     * The {@code smb_tos_qp_chatlist_banner} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_tos_qp_chatlist_banner:[32396,"bool",!1,!1]
+     */
+    public static final ABProp SMB_TOS_QP_CHATLIST_BANNER = new ABProp(32396, "false", "false");
+
+    /**
+     * The {@code web_channel_status_likes_sending_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_channel_status_likes_sending_enabled:[32428,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CHANNEL_STATUS_LIKES_SENDING_ENABLED = new ABProp(32428, "false", "false");
+
+    /**
+     * The {@code mm_template_message_telemetry_is_first_mm_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mm_template_message_telemetry_is_first_mm_enabled:[32482,"bool",!1,!1]
+     */
+    public static final ABProp MM_TEMPLATE_MESSAGE_TELEMETRY_IS_FIRST_MM_ENABLED = new ABProp(32482, "false", "false");
+
+    /**
+     * The {@code maiba_meta_ai_fab_nullstate_is_deprecated} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: maiba_meta_ai_fab_nullstate_is_deprecated:[32490,"bool",!1,!1]
+     */
+    public static final ABProp MAIBA_META_AI_FAB_NULLSTATE_IS_DEPRECATED = new ABProp(32490, "false", "false");
+
+    /**
+     * The {@code ai_hatch_encrypted_media_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_encrypted_media_enabled:[32496,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_ENCRYPTED_MEDIA_ENABLED = new ABProp(32496, "false", "true");
+
+    /**
+     * The {@code hatch_pairing_from_companion_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: hatch_pairing_from_companion_enabled:[32497,"bool",!1,!0]
+     */
+    public static final ABProp HATCH_PAIRING_FROM_COMPANION_ENABLED = new ABProp(32497, "false", "true");
+
+    /**
+     * The {@code ctwa_web_native_ads_budget_recommendation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_budget_recommendation_enabled:[32511,"bool",!1,!0]
+     */
+    public static final ABProp CTWA_WEB_NATIVE_ADS_BUDGET_RECOMMENDATION_ENABLED = new ABProp(32511, "false", "true");
+
+    /**
+     * The {@code ai_group_call_start_call_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_call_start_call_logging_enabled:[32527,"bool",!1,!1]
+     */
+    public static final ABProp AI_GROUP_CALL_START_CALL_LOGGING_ENABLED = new ABProp(32527, "false", "false");
+
+    /**
+     * The {@code smb_web_customer_manager_bulk_edit_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_customer_manager_bulk_edit_enabled:[32550,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_CUSTOMER_MANAGER_BULK_EDIT_ENABLED = new ABProp(32550, "false", "false");
+
+    /**
+     * The {@code ai_rich_response_tee_forwarding_verification_enforcement_v1} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_tee_forwarding_verification_enforcement_v1:[32551,"string","none","none"]
+     */
+    public static final ABProp AI_RICH_RESPONSE_TEE_FORWARDING_VERIFICATION_ENFORCEMENT_V1 = new ABProp(32551, "none", "none");
+
+    /**
+     * The {@code scheduled_messages_photo_video_sender_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: scheduled_messages_photo_video_sender_enabled:[32553,"bool",!1,!0]
+     */
+    public static final ABProp SCHEDULED_MESSAGES_PHOTO_VIDEO_SENDER_ENABLED = new ABProp(32553, "false", "true");
+
+    /**
+     * The {@code enable_events_v2_invite_message_update} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_events_v2_invite_message_update:[32555,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_EVENTS_V2_INVITE_MESSAGE_UPDATE = new ABProp(32555, "false", "false");
+
+    /**
+     * The {@code biz_ai_web_bulk_thread_control_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_web_bulk_thread_control_enabled:[32588,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_WEB_BULK_THREAD_CONTROL_ENABLED = new ABProp(32588, "false", "false");
+
+    /**
+     * The {@code enable_events_v2_invite_message_with_datetime} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_events_v2_invite_message_with_datetime:[32612,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_EVENTS_V2_INVITE_MESSAGE_WITH_DATETIME = new ABProp(32612, "false", "false");
+
+    /**
+     * The {@code smb_web_bb_home_qp_surface_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_bb_home_qp_surface_enabled:[32613,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_BB_HOME_QP_SURFACE_ENABLED = new ABProp(32613, "false", "false");
+
+    /**
+     * The {@code username_contact_card_dedupe_icons} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_contact_card_dedupe_icons:[32614,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_CONTACT_CARD_DEDUPE_ICONS = new ABProp(32614, "false", "false");
+
+    /**
+     * The {@code wa_web_pathfinder_unsampling_config} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_pathfinder_unsampling_config:[32631,"string","{\"schema_version\":1,\"session_flag_rules\":[]}","{\"schema_version\":1,\"session_flag_rules\":[{\"rule_id\":\"about_2_creation\",\"trigger_screen_keys\":[\"settings-drawer\",\"self-profile\"]}]}"]
+     */
+    public static final ABProp WA_WEB_PATHFINDER_UNSAMPLING_CONFIG = new ABProp(32631, "{\"schema_version\":1,\"session_flag_rules\":[]}", "{\"schema_version\":1,\"session_flag_rules\":[{\"rule_id\":\"about_2_creation\",\"trigger_screen_keys\":[\"settings-drawer\",\"self-profile\"]}]}");
+
+    /**
+     * The {@code wa_web_wam_falco_critical_event_ids} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_wam_falco_critical_event_ids:[32632,"string","",""]
+     */
+    public static final ABProp WA_WEB_WAM_FALCO_CRITICAL_EVENT_IDS = new ABProp(32632, "", "");
+
+    /**
+     * The {@code ai_rich_response_tee_forward_sending_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_tee_forward_sending_enabled:[32683,"bool",!1,!1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_TEE_FORWARD_SENDING_ENABLED = new ABProp(32683, "false", "false");
+
+    /**
+     * The {@code ctwa_native_ads_inline_notice_modules} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_native_ads_inline_notice_modules:[32701,"string","AdsLWICTWAZeroOutcomeAdValidationModule,AdsLWICTWASimilarAdvertiserBudgetRecommendationValidationModule,AdsWaCtwaZeroOutcomeModelValidationModule","AdsLWICTWAZeroOutcomeAdValidationModule,AdsLWICTWASimilarAdvertiserBudgetRecommendationValidationModule,AdsWaCtwaZeroOutcomeModelValidationModule"]
+     */
+    public static final ABProp CTWA_NATIVE_ADS_INLINE_NOTICE_MODULES = new ABProp(32701, "AdsLWICTWAZeroOutcomeAdValidationModule,AdsLWICTWASimilarAdvertiserBudgetRecommendationValidationModule,AdsWaCtwaZeroOutcomeModelValidationModule", "AdsLWICTWAZeroOutcomeAdValidationModule,AdsLWICTWASimilarAdvertiserBudgetRecommendationValidationModule,AdsWaCtwaZeroOutcomeModelValidationModule");
+
+    /**
+     * The {@code web_evict_thumbnail_hq_on_inactive} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_evict_thumbnail_hq_on_inactive:[32702,"bool",!1,!0]
+     */
+    public static final ABProp WEB_EVICT_THUMBNAIL_HQ_ON_INACTIVE = new ABProp(32702, "false", "true");
+
+    /**
+     * The {@code aura_focus_lists_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_focus_lists_enabled:[32723,"bool",!1,!1]
+     */
+    public static final ABProp AURA_FOCUS_LISTS_ENABLED = new ABProp(32723, "false", "false");
+
+    /**
+     * The {@code aura_focus_lists_benefit_active} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_focus_lists_benefit_active:[32724,"bool",!1,!1]
+     */
+    public static final ABProp AURA_FOCUS_LISTS_BENEFIT_ACTIVE = new ABProp(32724, "false", "false");
+
+    /**
+     * The {@code br_payments_multiple_pix_keys_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_payments_multiple_pix_keys_enabled:[32752,"bool",!1,!1]
+     */
+    public static final ABProp BR_PAYMENTS_MULTIPLE_PIX_KEYS_ENABLED = new ABProp(32752, "false", "false");
+
+    /**
+     * The {@code ctwa_conversion_creation_from_delay_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_conversion_creation_from_delay_enabled:[32777,"bool",!1,!0]
+     */
+    public static final ABProp CTWA_CONVERSION_CREATION_FROM_DELAY_ENABLED = new ABProp(32777, "false", "true");
+
+    /**
+     * The {@code enable_poll_settings_label_improved_layout} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_poll_settings_label_improved_layout:[32778,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_POLL_SETTINGS_LABEL_IMPROVED_LAYOUT = new ABProp(32778, "false", "false");
+
+    /**
+     * The {@code channels_sgi_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_sgi_receiver_enabled:[32801,"bool",!1,!0]
+     */
+    public static final ABProp CHANNELS_SGI_RECEIVER_ENABLED = new ABProp(32801, "false", "true");
+
+    /**
+     * The {@code channels_sgi_sender_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_sgi_sender_enabled:[32802,"bool",!1,!0]
+     */
+    public static final ABProp CHANNELS_SGI_SENDER_ENABLED = new ABProp(32802, "false", "true");
+
+    /**
+     * The {@code web_voip_adaptive_sctp_prewarm} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_adaptive_sctp_prewarm:[32804,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_ADAPTIVE_SCTP_PREWARM = new ABProp(32804, "false", "false");
+
+    /**
+     * The {@code channels_admin_notifications_forwards_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_admin_notifications_forwards_enabled:[32808,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_ADMIN_NOTIFICATIONS_FORWARDS_ENABLED = new ABProp(32808, "false", "false");
+
+    /**
+     * The {@code username_activation_qp} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_activation_qp:[32809,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_ACTIVATION_QP = new ABProp(32809, "false", "false");
+
+    /**
+     * The {@code payments_upr_send_key_from_web} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_send_key_from_web:[32826,"string",""," MX, ID, HK, TW, AE, EG, TR"]
+     */
+    public static final ABProp PAYMENTS_UPR_SEND_KEY_FROM_WEB = new ABProp(32826, "", " MX, ID, HK, TW, AE, EG, TR");
+
+    /**
+     * The {@code enable_video_thumbnails_in_chat_list} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_video_thumbnails_in_chat_list:[32841,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_VIDEO_THUMBNAILS_IN_CHAT_LIST = new ABProp(32841, "false", "false");
+
+    /**
+     * The {@code enable_photo_thumbnails_in_chat_list} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_photo_thumbnails_in_chat_list:[32842,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_PHOTO_THUMBNAILS_IN_CHAT_LIST = new ABProp(32842, "false", "false");
+
+    /**
+     * The {@code mc_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mc_enabled:[32843,"bool",!1,!1]
+     */
+    public static final ABProp MC_ENABLED = new ABProp(32843, "false", "false");
+
+    /**
+     * The {@code wa_web_chat_themes_solid_wallpaper_sync_encode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_chat_themes_solid_wallpaper_sync_encode:[32878,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CHAT_THEMES_SOLID_WALLPAPER_SYNC_ENCODE = new ABProp(32878, "false", "false");
+
+    /**
+     * The {@code wmi_jm_to_ts_m1} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wmi_jm_to_ts_m1:[32880,"bool",!1,!1]
+     */
+    public static final ABProp WMI_JM_TO_TS_M1 = new ABProp(32880, "false", "false");
+
+    /**
+     * The {@code enable_calluser_video_deeplink} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_calluser_video_deeplink:[32881,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_CALLUSER_VIDEO_DEEPLINK = new ABProp(32881, "false", "false");
+
+    /**
+     * The {@code calling_dual_stream_camera_auto_off_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_dual_stream_camera_auto_off_enabled:[32896,"bool",!1,!1]
+     */
+    public static final ABProp CALLING_DUAL_STREAM_CAMERA_AUTO_OFF_ENABLED = new ABProp(32896, "false", "false");
+
+    /**
+     * The {@code biz_ai_web_gdrive_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_web_gdrive_enabled:[32906,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_WEB_GDRIVE_ENABLED = new ABProp(32906, "false", "false");
+
+    /**
+     * The {@code reveal_username_non_linking_rejection_reason_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: reveal_username_non_linking_rejection_reason_enabled:[32910,"bool",!0,!0]
+     */
+    public static final ABProp REVEAL_USERNAME_NON_LINKING_REJECTION_REASON_ENABLED = new ABProp(32910, "true", "true");
+
+    /**
+     * The {@code show_username_non_linking_rejection_reason_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: show_username_non_linking_rejection_reason_enabled:[32920,"bool",!1,!1]
+     */
+    public static final ABProp SHOW_USERNAME_NON_LINKING_REJECTION_REASON_ENABLED = new ABProp(32920, "false", "false");
+
+    /**
+     * The {@code unknown_user_wam_max_events_per_window} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: unknown_user_wam_max_events_per_window:[32946,"int",10,10]
+     */
+    public static final ABProp UNKNOWN_USER_WAM_MAX_EVENTS_PER_WINDOW = new ABProp(32946, "10", "10");
+
+    /**
+     * The {@code username_search_without_atsign_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_search_without_atsign_enabled:[32948,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_SEARCH_WITHOUT_ATSIGN_ENABLED = new ABProp(32948, "false", "false");
+
+    /**
+     * The {@code ai_standard_bot_profile_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_standard_bot_profile_enabled:[32961,"bool",!1,!0]
+     */
+    public static final ABProp AI_STANDARD_BOT_PROFILE_ENABLED = new ABProp(32961, "false", "true");
+
+    /**
+     * The {@code username_unknown_user_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_unknown_user_logging_enabled:[32978,"bool",!0,!0]
+     */
+    public static final ABProp USERNAME_UNKNOWN_USER_LOGGING_ENABLED = new ABProp(32978, "true", "true");
+
+    /**
+     * The {@code channels_sgi_sender_self_disclosure_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_sgi_sender_self_disclosure_enabled:[32990,"bool",!1,!0]
+     */
+    public static final ABProp CHANNELS_SGI_SENDER_SELF_DISCLOSURE_ENABLED = new ABProp(32990, "false", "true");
+
+    /**
+     * The {@code wa_web_calling_sidenav_calls_tab_nux_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_sidenav_calls_tab_nux_enabled:[33008,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CALLING_SIDENAV_CALLS_TAB_NUX_ENABLED = new ABProp(33008, "false", "false");
+
+    /**
+     * The {@code primary_initiated_companion_contact_refresh} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: primary_initiated_companion_contact_refresh:[33013,"bool",!1,!1]
+     */
+    public static final ABProp PRIMARY_INITIATED_COMPANION_CONTACT_REFRESH = new ABProp(33013, "false", "false");
+
+    /**
+     * The {@code wa_web_chaining_from_my_status} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_chaining_from_my_status:[33019,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CHAINING_FROM_MY_STATUS = new ABProp(33019, "false", "false");
+
+    /**
+     * The {@code ai_group_tee_require_additional_member_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_tee_require_additional_member_enabled:[33050,"bool",!1,!1]
+     */
+    public static final ABProp AI_GROUP_TEE_REQUIRE_ADDITIONAL_MEMBER_ENABLED = new ABProp(33050, "false", "false");
+
+    /**
+     * The {@code dedupe_lid_pn_identity_key_stores} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: dedupe_lid_pn_identity_key_stores:[33083,"bool",!1,!1]
+     */
+    public static final ABProp DEDUPE_LID_PN_IDENTITY_KEY_STORES = new ABProp(33083, "false", "false");
+
+    /**
+     * The {@code ai_3p_bot_product_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_3p_bot_product_enabled:[33090,"bool",!1,!1]
+     */
+    public static final ABProp AI_3P_BOT_PRODUCT_ENABLED = new ABProp(33090, "false", "false");
+
+    /**
+     * The {@code companion_contact_refresh} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: companion_contact_refresh:[33093,"bool",!1,!0]
+     */
+    public static final ABProp COMPANION_CONTACT_REFRESH = new ABProp(33093, "false", "true");
+
+    /**
+     * The {@code channels_sgi_ui_label_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_sgi_ui_label_enabled:[33109,"bool",!1,!0]
+     */
+    public static final ABProp CHANNELS_SGI_UI_LABEL_ENABLED = new ABProp(33109, "false", "true");
+
+    /**
+     * The {@code web_voip_outgoing_call_setup_latency_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_outgoing_call_setup_latency_mode:[33122,"int",0,0]
+     */
+    public static final ABProp WEB_VOIP_OUTGOING_CALL_SETUP_LATENCY_MODE = new ABProp(33122, "0", "0");
+
+    /**
+     * The {@code companion_initiated_companion_contact_refresh} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: companion_initiated_companion_contact_refresh:[33123,"bool",!1,!1]
+     */
+    public static final ABProp COMPANION_INITIATED_COMPANION_CONTACT_REFRESH = new ABProp(33123, "false", "false");
+
+    /**
+     * The {@code web_calling_smooth_call_link_lobby} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_calling_smooth_call_link_lobby:[33131,"bool",!0,!0]
+     */
+    public static final ABProp WEB_CALLING_SMOOTH_CALL_LINK_LOBBY = new ABProp(33131, "true", "true");
+
+    /**
+     * The {@code web_voip_runtime_stack_selection_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_runtime_stack_selection_enabled:[33151,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_RUNTIME_STACK_SELECTION_ENABLED = new ABProp(33151, "false", "false");
+
+    /**
+     * The {@code wa_web_calling_chat_empty_state_update_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_chat_empty_state_update_enabled:[33153,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CALLING_CHAT_EMPTY_STATE_UPDATE_ENABLED = new ABProp(33153, "false", "false");
+
+    /**
+     * The {@code wa_web_calling_calls_tab_empty_state_update_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_calls_tab_empty_state_update_enabled:[33154,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CALLING_CALLS_TAB_EMPTY_STATE_UPDATE_ENABLED = new ABProp(33154, "false", "false");
+
+    /**
+     * The {@code wa_web_calling_whats_new_modal_update_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_whats_new_modal_update_enabled:[33155,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CALLING_WHATS_NEW_MODAL_UPDATE_ENABLED = new ABProp(33155, "false", "false");
+
+    /**
+     * The {@code show_fishfooding_toggle_in_bug_reporting_form} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: show_fishfooding_toggle_in_bug_reporting_form:[33156,"bool",!1,!1]
+     */
+    public static final ABProp SHOW_FISHFOODING_TOGGLE_IN_BUG_REPORTING_FORM = new ABProp(33156, "false", "false");
+
+    /**
+     * The {@code mm_template_message_telemetry_strict_first_mm_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mm_template_message_telemetry_strict_first_mm_enabled:[33160,"bool",!1,!0]
+     */
+    public static final ABProp MM_TEMPLATE_MESSAGE_TELEMETRY_STRICT_FIRST_MM_ENABLED = new ABProp(33160, "false", "true");
+
+    /**
+     * The {@code smb_business_broadcast_pro_web_scheduled_sends_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_business_broadcast_pro_web_scheduled_sends_enabled:[33169,"bool",!1,!1]
+     */
+    public static final ABProp SMB_BUSINESS_BROADCAST_PRO_WEB_SCHEDULED_SENDS_ENABLED = new ABProp(33169, "false", "false");
+
+    /**
+     * The {@code wa_biz_payment_template_click_signals} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_biz_payment_template_click_signals:[33170,"bool",!1,!1]
+     */
+    public static final ABProp WA_BIZ_PAYMENT_TEMPLATE_CLICK_SIGNALS = new ABProp(33170, "false", "false");
+
+    /**
+     * The {@code web_chatlist_fts_listener_cleanup} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_chatlist_fts_listener_cleanup:[33181,"bool",!1,!0]
+     */
+    public static final ABProp WEB_CHATLIST_FTS_LISTENER_CLEANUP = new ABProp(33181, "false", "true");
+
+    /**
+     * The {@code aura_stickers_qp_banner_upsell_sheet_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_stickers_qp_banner_upsell_sheet_enabled:[33209,"bool",!1,!1]
+     */
+    public static final ABProp AURA_STICKERS_QP_BANNER_UPSELL_SHEET_ENABLED = new ABProp(33209, "false", "false");
+
+    /**
+     * The {@code br_consumer_pix_sync_receive_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_consumer_pix_sync_receive_enabled:[33219,"bool",!1,!1]
+     */
+    public static final ABProp BR_CONSUMER_PIX_SYNC_RECEIVE_ENABLED = new ABProp(33219, "false", "false");
+
+    /**
+     * The {@code ai_subscription_imagine_intent_metering_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_subscription_imagine_intent_metering_enabled:[33229,"bool",!1,!1]
+     */
+    public static final ABProp AI_SUBSCRIPTION_IMAGINE_INTENT_METERING_ENABLED = new ABProp(33229, "false", "false");
+
+    /**
+     * The {@code calling_dual_stream_camera_auto_off_include_low_data_usage} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_dual_stream_camera_auto_off_include_low_data_usage:[33235,"bool",!0,!0]
+     */
+    public static final ABProp CALLING_DUAL_STREAM_CAMERA_AUTO_OFF_INCLUDE_LOW_DATA_USAGE = new ABProp(33235, "true", "true");
+
+    /**
+     * The {@code br_consumer_pix_sync_receive_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_consumer_pix_sync_receive_web_enabled:[33244,"bool",!1,!1]
+     */
+    public static final ABProp BR_CONSUMER_PIX_SYNC_RECEIVE_WEB_ENABLED = new ABProp(33244, "false", "false");
+
+    /**
+     * The {@code support_email_contact_form_logged_in_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: support_email_contact_form_logged_in_enabled:[33263,"bool",!1,!0]
+     */
+    public static final ABProp SUPPORT_EMAIL_CONTACT_FORM_LOGGED_IN_ENABLED = new ABProp(33263, "false", "true");
+
+    /**
+     * The {@code gc_device_switch_show_entry_point} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: gc_device_switch_show_entry_point:[33281,"bool",!0,!0]
+     */
+    public static final ABProp GC_DEVICE_SWITCH_SHOW_ENTRY_POINT = new ABProp(33281, "true", "true");
+
+    /**
+     * The {@code web_voip_skip_offline_wait_on_call_intent} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_skip_offline_wait_on_call_intent:[33310,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_SKIP_OFFLINE_WAIT_ON_CALL_INTENT = new ABProp(33310, "false", "false");
+
+    /**
+     * The {@code wa_web_inline_message_edit} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_inline_message_edit:[33334,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_INLINE_MESSAGE_EDIT = new ABProp(33334, "false", "false");
+
+    /**
+     * The {@code web_link_preview_debounce_period_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_link_preview_debounce_period_ms:[33339,"int",700,700]
+     */
+    public static final ABProp WEB_LINK_PREVIEW_DEBOUNCE_PERIOD_MS = new ABProp(33339, "700", "700");
+
+    /**
+     * The {@code wa_win_webtp_pdf_viewer_preload_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_win_webtp_pdf_viewer_preload_enabled:[33347,"bool",!0,!0]
+     */
+    public static final ABProp WA_WIN_WEBTP_PDF_VIEWER_PRELOAD_ENABLED = new ABProp(33347, "true", "true");
+
+    /**
+     * The {@code wa_native_ads_xplat_draft_ads_ms1a_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_native_ads_xplat_draft_ads_ms1a_enabled:[33372,"bool",!1,!1]
+     */
+    public static final ABProp WA_NATIVE_ADS_XPLAT_DRAFT_ADS_MS1A_ENABLED = new ABProp(33372, "false", "false");
+
+    /**
+     * The {@code wa_native_ads_xplat_draft_ads_ms1a_dummy_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_native_ads_xplat_draft_ads_ms1a_dummy_enabled:[33374,"bool",!1,!1]
+     */
+    public static final ABProp WA_NATIVE_ADS_XPLAT_DRAFT_ADS_MS1A_DUMMY_ENABLED = new ABProp(33374, "false", "false");
+
+    /**
+     * The {@code device_capabilities_v2_sync_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: device_capabilities_v2_sync_enabled:[33380,"bool",!1,!0]
+     */
+    public static final ABProp DEVICE_CAPABILITIES_V2_SYNC_ENABLED = new ABProp(33380, "false", "true");
+
+    /**
+     * The {@code web_guest_calling_waiting_room_admin_xp_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_guest_calling_waiting_room_admin_xp_enabled:[33384,"bool",!1,!0]
+     */
+    public static final ABProp WEB_GUEST_CALLING_WAITING_ROOM_ADMIN_XP_ENABLED = new ABProp(33384, "false", "true");
+
+    /**
+     * The {@code web_guest_calling_waiting_room_approval_note_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_guest_calling_waiting_room_approval_note_enabled:[33385,"bool",!1,!0]
+     */
+    public static final ABProp WEB_GUEST_CALLING_WAITING_ROOM_APPROVAL_NOTE_ENABLED = new ABProp(33385, "false", "true");
+
+    /**
+     * The {@code web_voip_use_content_addressed_wasm} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_use_content_addressed_wasm:[33389,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_USE_CONTENT_ADDRESSED_WASM = new ABProp(33389, "false", "false");
+
+    /**
+     * The {@code web_detached_dom_unmount_cleanup} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_detached_dom_unmount_cleanup:[33393,"bool",!1,!0]
+     */
+    public static final ABProp WEB_DETACHED_DOM_UNMOUNT_CLEANUP = new ABProp(33393, "false", "true");
+
+    /**
+     * The {@code wa_web_status_chain_from_chatlist} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_chain_from_chatlist:[33399,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_STATUS_CHAIN_FROM_CHATLIST = new ABProp(33399, "false", "false");
+
+    /**
+     * The {@code wa_web_status_chain_new_at_end} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_chain_new_at_end:[33400,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_STATUS_CHAIN_NEW_AT_END = new ABProp(33400, "false", "false");
+
+    /**
+     * The {@code aura_focus_lists_schedule_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_focus_lists_schedule_enabled:[33413,"bool",!1,!0]
+     */
+    public static final ABProp AURA_FOCUS_LISTS_SCHEDULE_ENABLED = new ABProp(33413, "false", "true");
+
+    /**
+     * The {@code wa_web_contact_and_chat_fuzzy_search_async_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_contact_and_chat_fuzzy_search_async_enabled:[33433,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CONTACT_AND_CHAT_FUZZY_SEARCH_ASYNC_ENABLED = new ABProp(33433, "false", "false");
+
+    /**
+     * The {@code rust_accel_wacall_foundation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: rust_accel_wacall_foundation_enabled:[33446,"bool",!1,!1]
+     */
+    public static final ABProp RUST_ACCEL_WACALL_FOUNDATION_ENABLED = new ABProp(33446, "false", "false");
+
+    /**
+     * The {@code backfill_check_primary_identity_key} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: backfill_check_primary_identity_key:[33448,"bool",!1,!1]
+     */
+    public static final ABProp BACKFILL_CHECK_PRIMARY_IDENTITY_KEY = new ABProp(33448, "false", "false");
+
+    /**
+     * The {@code music_on_chats_standalone_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: music_on_chats_standalone_receiver_enabled:[33469,"bool",!1,!1]
+     */
+    public static final ABProp MUSIC_ON_CHATS_STANDALONE_RECEIVER_ENABLED = new ABProp(33469, "false", "false");
+
+    /**
+     * The {@code music_on_chats_standalone_producer_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: music_on_chats_standalone_producer_enabled:[33470,"bool",!1,!1]
+     */
+    public static final ABProp MUSIC_ON_CHATS_STANDALONE_PRODUCER_ENABLED = new ABProp(33470, "false", "false");
+
+    /**
+     * The {@code web_whats_new_auto_modal_content_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_whats_new_auto_modal_content_version:[33475,"int",2,2]
+     */
+    public static final ABProp WEB_WHATS_NEW_AUTO_MODAL_CONTENT_VERSION = new ABProp(33475, "2", "2");
+
+    /**
+     * The {@code companion_contact_refresh_debounce_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: companion_contact_refresh_debounce_ms:[33497,"int",0,0]
+     */
+    public static final ABProp COMPANION_CONTACT_REFRESH_DEBOUNCE_MS = new ABProp(33497, "0", "0");
+
+    /**
+     * The {@code inapp_signup_received_card_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: inapp_signup_received_card_enabled:[33503,"bool",!1,!0]
+     */
+    public static final ABProp INAPP_SIGNUP_RECEIVED_CARD_ENABLED = new ABProp(33503, "false", "true");
+
+    /**
+     * The {@code cap_context_info_max_array_length} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: cap_context_info_max_array_length:[33504,"bool",!0,!0]
+     */
+    public static final ABProp CAP_CONTEXT_INFO_MAX_ARRAY_LENGTH = new ABProp(33504, "true", "true");
+
+    /**
+     * The {@code ctwa_1pd_web_nbf_signals_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_1pd_web_nbf_signals_enabled:[33508,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_1PD_WEB_NBF_SIGNALS_ENABLED = new ABProp(33508, "false", "false");
+
+    /**
+     * The {@code aura_group_reactions_blocking_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_group_reactions_blocking_enabled:[33522,"bool",!1,!1]
+     */
+    public static final ABProp AURA_GROUP_REACTIONS_BLOCKING_ENABLED = new ABProp(33522, "false", "false");
+
+    /**
+     * The {@code biz_ai_fab_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_fab_enabled:[33531,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_FAB_ENABLED = new ABProp(33531, "false", "false");
+
+    /**
+     * The {@code enable_web_voip_webtransport_fallback} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_webtransport_fallback:[33539,"bool",!0,!0]
+     */
+    public static final ABProp ENABLE_WEB_VOIP_WEBTRANSPORT_FALLBACK = new ABProp(33539, "true", "true");
+
+    /**
+     * The {@code wa_web_defense_mode_quarantine_extra_pn_check} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_defense_mode_quarantine_extra_pn_check:[33541,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_DEFENSE_MODE_QUARANTINE_EXTRA_PN_CHECK = new ABProp(33541, "false", "true");
+
+    /**
+     * The {@code calling_dual_stream_camera_auto_off_poor_network_time_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_dual_stream_camera_auto_off_poor_network_time_ms:[33548,"int",5800,5800]
+     */
+    public static final ABProp CALLING_DUAL_STREAM_CAMERA_AUTO_OFF_POOR_NETWORK_TIME_MS = new ABProp(33548, "5800", "5800");
+
+    /**
+     * The {@code calling_dual_stream_camera_auto_off_battery_threshold_pct} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_dual_stream_camera_auto_off_battery_threshold_pct:[33552,"int",15,15]
+     */
+    public static final ABProp CALLING_DUAL_STREAM_CAMERA_AUTO_OFF_BATTERY_THRESHOLD_PCT = new ABProp(33552, "15", "15");
+
+    /**
+     * The {@code web_email_invites_group_info} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_email_invites_group_info:[33556,"bool",!1,!1]
+     */
+    public static final ABProp WEB_EMAIL_INVITES_GROUP_INFO = new ABProp(33556, "false", "false");
+
+    /**
+     * The {@code web_memlab_fixes} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_memlab_fixes:[33563,"bool",!1,!0]
+     */
+    public static final ABProp WEB_MEMLAB_FIXES = new ABProp(33563, "false", "true");
+
+    /**
+     * The {@code enable_web_voip_audio_driver_lifetime_fix} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_audio_driver_lifetime_fix:[33581,"bool",!0,!0]
+     */
+    public static final ABProp ENABLE_WEB_VOIP_AUDIO_DRIVER_LIFETIME_FIX = new ABProp(33581, "true", "true");
+
+    /**
+     * The {@code enable_web_voip_worker_pool_reclaim_on_rejoin} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_worker_pool_reclaim_on_rejoin:[33597,"bool",!0,!0]
+     */
+    public static final ABProp ENABLE_WEB_VOIP_WORKER_POOL_RECLAIM_ON_REJOIN = new ABProp(33597, "true", "true");
+
+    /**
+     * The {@code biz_ai_handoff_timing_sync_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_handoff_timing_sync_enabled:[33602,"bool",!1,!0]
+     */
+    public static final ABProp BIZ_AI_HANDOFF_TIMING_SYNC_ENABLED = new ABProp(33602, "false", "true");
+
+    /**
+     * The {@code wa_settings_read_receipts_copy_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_settings_read_receipts_copy_v2:[33610,"bool",!1,!0]
+     */
+    public static final ABProp WA_SETTINGS_READ_RECEIPTS_COPY_V2 = new ABProp(33610, "false", "true");
+
+    /**
+     * The {@code android_inbox_mentions_replies_filter} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: android_inbox_mentions_replies_filter:[33633,"bool",!1,!1]
+     */
+    public static final ABProp ANDROID_INBOX_MENTIONS_REPLIES_FILTER = new ABProp(33633, "false", "false");
+
+    /**
+     * The {@code companion_contact_refresh_receiver} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: companion_contact_refresh_receiver:[33635,"bool",!1,!1]
+     */
+    public static final ABProp COMPANION_CONTACT_REFRESH_RECEIVER = new ABProp(33635, "false", "false");
+
+    /**
+     * The {@code wa_native_ads_web_creation_rollout} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_native_ads_web_creation_rollout:[33639,"bool",!1,!1]
+     */
+    public static final ABProp WA_NATIVE_ADS_WEB_CREATION_ROLLOUT = new ABProp(33639, "false", "false");
+
+    /**
+     * The {@code wa_native_ads_web_creation_dummy} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_native_ads_web_creation_dummy:[33640,"bool",!1,!1]
+     */
+    public static final ABProp WA_NATIVE_ADS_WEB_CREATION_DUMMY = new ABProp(33640, "false", "false");
+
+    /**
+     * The {@code ctwa_coex_state_sync_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_coex_state_sync_enabled:[33676,"bool",!1,!0]
+     */
+    public static final ABProp CTWA_COEX_STATE_SYNC_ENABLED = new ABProp(33676, "false", "true");
+
+    /**
+     * The {@code smb_contact_manager_sublist_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_contact_manager_sublist_enabled:[33708,"bool",!1,!1]
+     */
+    public static final ABProp SMB_CONTACT_MANAGER_SUBLIST_ENABLED = new ABProp(33708, "false", "false");
+
+    /**
+     * The {@code wa_native_ads_web_creation_rollout_no_exposure} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_native_ads_web_creation_rollout_no_exposure:[33752,"bool",!1,!1]
+     */
+    public static final ABProp WA_NATIVE_ADS_WEB_CREATION_ROLLOUT_NO_EXPOSURE = new ABProp(33752, "false", "false");
+
+    /**
+     * The {@code wa_web_win_hybrid_plus_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_win_hybrid_plus_enabled:[33753,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_WIN_HYBRID_PLUS_ENABLED = new ABProp(33753, "false", "false");
+
+    /**
+     * The {@code channels_recommendation_unit_removal_v1_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_recommendation_unit_removal_v1_enabled:[33761,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_RECOMMENDATION_UNIT_REMOVAL_V1_ENABLED = new ABProp(33761, "false", "false");
+
+    /**
+     * The {@code enable_fsa_save_as} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_fsa_save_as:[33783,"bool",!1,!0]
+     */
+    public static final ABProp ENABLE_FSA_SAVE_AS = new ABProp(33783, "false", "true");
+
+    /**
+     * The {@code whatsapp_orgs_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: whatsapp_orgs_enabled:[33809,"bool",!1,!1]
+     */
+    public static final ABProp WHATSAPP_ORGS_ENABLED = new ABProp(33809, "false", "false");
+
+    /**
+     * The {@code wa_web_buttons_response_prop_removal_killswitch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_buttons_response_prop_removal_killswitch:[33817,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_BUTTONS_RESPONSE_PROP_REMOVAL_KILLSWITCH = new ABProp(33817, "false", "false");
+
+    /**
+     * The {@code enable_poll_results_contact_info_entry_point} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_poll_results_contact_info_entry_point:[33818,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_POLL_RESULTS_CONTACT_INFO_ENTRY_POINT = new ABProp(33818, "false", "false");
+
+    /**
+     * The {@code channel_status_creation_profile_ring_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channel_status_creation_profile_ring_enabled:[33840,"bool",!1,!1]
+     */
+    public static final ABProp CHANNEL_STATUS_CREATION_PROFILE_RING_ENABLED = new ABProp(33840, "false", "false");
+
+    /**
+     * The {@code wa_web_background_notifications} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_background_notifications:[33844,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_BACKGROUND_NOTIFICATIONS = new ABProp(33844, "false", "false");
+
+    /**
+     * The {@code ctwa_smb_ae_companion_onboarding_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_smb_ae_companion_onboarding_enabled:[33883,"bool",!1,!0]
+     */
+    public static final ABProp CTWA_SMB_AE_COMPANION_ONBOARDING_ENABLED = new ABProp(33883, "false", "true");
+
+    /**
+     * The {@code ios_reaction_picker_wds_header_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ios_reaction_picker_wds_header_enabled:[33885,"bool",!1,!1]
+     */
+    public static final ABProp IOS_REACTION_PICKER_WDS_HEADER_ENABLED = new ABProp(33885, "false", "false");
+
+    /**
+     * The {@code payments_upr_saudi_arabia_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_saudi_arabia_enabled:[33886,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_SAUDI_ARABIA_ENABLED = new ABProp(33886, "false", "true");
+
+    /**
+     * The {@code payments_upr_argentina_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_argentina_enabled:[33887,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_ARGENTINA_ENABLED = new ABProp(33887, "false", "true");
+
+    /**
+     * The {@code payments_upr_canada_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_canada_enabled:[33888,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_CANADA_ENABLED = new ABProp(33888, "false", "true");
+
+    /**
+     * The {@code payments_upr_colombia_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_colombia_enabled:[33889,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_COLOMBIA_ENABLED = new ABProp(33889, "false", "true");
+
+    /**
+     * The {@code payments_upr_peru_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_peru_enabled:[33890,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_PERU_ENABLED = new ABProp(33890, "false", "true");
+
+    /**
+     * The {@code payments_upr_ghana_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_ghana_enabled:[33891,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_GHANA_ENABLED = new ABProp(33891, "false", "true");
+
+    /**
+     * The {@code payments_upr_ethiopia_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_ethiopia_enabled:[33892,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_ETHIOPIA_ENABLED = new ABProp(33892, "false", "true");
+
+    /**
+     * The {@code payments_upr_tanzania_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_tanzania_enabled:[33893,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_TANZANIA_ENABLED = new ABProp(33893, "false", "true");
+
+    /**
+     * The {@code payments_upr_cote_divoire_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_cote_divoire_enabled:[33894,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_COTE_DIVOIRE_ENABLED = new ABProp(33894, "false", "true");
+
+    /**
+     * The {@code channels_admin_profiles_banner_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_admin_profiles_banner_enabled:[33896,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_ADMIN_PROFILES_BANNER_ENABLED = new ABProp(33896, "false", "false");
+
+    /**
+     * The {@code channels_scheduling_updates_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_scheduling_updates_enabled:[33897,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_SCHEDULING_UPDATES_ENABLED = new ABProp(33897, "false", "false");
+
+    /**
+     * The {@code channels_scheduling_updates_message_types} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_scheduling_updates_message_types:[33898,"string","1","1"]
+     */
+    public static final ABProp CHANNELS_SCHEDULING_UPDATES_MESSAGE_TYPES = new ABProp(33898, "1", "1");
+
+    /**
+     * The {@code payments_upr_south_africa_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_south_africa_enabled:[33922,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_SOUTH_AFRICA_ENABLED = new ABProp(33922, "false", "true");
+
+    /**
+     * The {@code fmx_persistent_country_trust_signal_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: fmx_persistent_country_trust_signal_enabled:[33926,"bool",!1,!0]
+     */
+    public static final ABProp FMX_PERSISTENT_COUNTRY_TRUST_SIGNAL_ENABLED = new ABProp(33926, "false", "true");
+
+    /**
+     * The {@code aura_focus_lists_exclusion_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_focus_lists_exclusion_enabled:[33928,"bool",!1,!1]
+     */
+    public static final ABProp AURA_FOCUS_LISTS_EXCLUSION_ENABLED = new ABProp(33928, "false", "false");
+
+    /**
+     * The {@code updates_tab_channels_header_explore_entry_point_visibility} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: updates_tab_channels_header_explore_entry_point_visibility:[33934,"int",1,1]
+     */
+    public static final ABProp UPDATES_TAB_CHANNELS_HEADER_EXPLORE_ENTRY_POINT_VISIBILITY = new ABProp(33934, "1", "1");
+
+    /**
+     * The {@code updates_tab_channels_section_header_visibility} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: updates_tab_channels_section_header_visibility:[33935,"int",1,1]
+     */
+    public static final ABProp UPDATES_TAB_CHANNELS_SECTION_HEADER_VISIBILITY = new ABProp(33935, "1", "1");
+
+    /**
+     * The {@code updates_tab_channels_show_unfollowed_search_results_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: updates_tab_channels_show_unfollowed_search_results_enabled:[33936,"bool",!0,!0]
+     */
+    public static final ABProp UPDATES_TAB_CHANNELS_SHOW_UNFOLLOWED_SEARCH_RESULTS_ENABLED = new ABProp(33936, "true", "true");
+
+    /**
+     * The {@code updates_tab_channels_show_recommendation_unit_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: updates_tab_channels_show_recommendation_unit_enabled:[33937,"bool",!0,!0]
+     */
+    public static final ABProp UPDATES_TAB_CHANNELS_SHOW_RECOMMENDATION_UNIT_ENABLED = new ABProp(33937, "true", "true");
+
+    /**
+     * The {@code enable_web_voip_video_capture_dom_attach} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_video_capture_dom_attach:[33953,"bool",!0,!0]
+     */
+    public static final ABProp ENABLE_WEB_VOIP_VIDEO_CAPTURE_DOM_ATTACH = new ABProp(33953, "true", "true");
+
+    /**
+     * The {@code biz_ai_web_integration_hub_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_web_integration_hub_enabled:[33956,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_WEB_INTEGRATION_HUB_ENABLED = new ABProp(33956, "false", "false");
+
+    /**
+     * The {@code teamlink_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: teamlink_enabled:[33978,"bool",!1,!1]
+     */
+    public static final ABProp TEAMLINK_ENABLED = new ABProp(33978, "false", "false");
+
+    /**
+     * The {@code screening_audio_hint_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: screening_audio_hint_enabled:[34019,"bool",!1,!1]
+     */
+    public static final ABProp SCREENING_AUDIO_HINT_ENABLED = new ABProp(34019, "false", "false");
+
+    /**
+     * The {@code group_settings_ia_prototype} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_settings_ia_prototype:[34025,"int",0,0]
+     */
+    public static final ABProp GROUP_SETTINGS_IA_PROTOTYPE = new ABProp(34025, "0", "0");
+
+    /**
+     * The {@code attach_invitee_user_pn_in_offer} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: attach_invitee_user_pn_in_offer:[34040,"bool",!1,!1]
+     */
+    public static final ABProp ATTACH_INVITEE_USER_PN_IN_OFFER = new ABProp(34040, "false", "false");
+
+    /**
+     * The {@code ctwa_3pd_conversion_on_ae_detection} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_3pd_conversion_on_ae_detection:[34045,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_3PD_CONVERSION_ON_AE_DETECTION = new ABProp(34045, "false", "false");
+
+    /**
+     * The {@code functional_emoji_text_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: functional_emoji_text_enabled:[34047,"bool",!1,!1]
+     */
+    public static final ABProp FUNCTIONAL_EMOJI_TEXT_ENABLED = new ABProp(34047, "false", "false");
+
+    /**
+     * The {@code screening_audio_hint_supported_locales} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: screening_audio_hint_supported_locales:[34053,"string","",""]
+     */
+    public static final ABProp SCREENING_AUDIO_HINT_SUPPORTED_LOCALES = new ABProp(34053, "", "");
+
+    /**
+     * The {@code br_consumer_delete_payment_info_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_consumer_delete_payment_info_web_enabled:[34062,"bool",!1,!1]
+     */
+    public static final ABProp BR_CONSUMER_DELETE_PAYMENT_INFO_WEB_ENABLED = new ABProp(34062, "false", "false");
+
+    /**
+     * The {@code ai_chat_threads_export_by_threads_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_threads_export_by_threads_enabled:[34081,"bool",!1,!1]
+     */
+    public static final ABProp AI_CHAT_THREADS_EXPORT_BY_THREADS_ENABLED = new ABProp(34081, "false", "false");
+
+    /**
+     * The {@code enable_join_ongoing_call_refactor} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_join_ongoing_call_refactor:[34093,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_JOIN_ONGOING_CALL_REFACTOR = new ABProp(34093, "false", "false");
+
+    /**
+     * The {@code enable_sticker_thumbnails_creation} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_sticker_thumbnails_creation:[34116,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_STICKER_THUMBNAILS_CREATION = new ABProp(34116, "false", "false");
+
+    /**
+     * The {@code web_calling_pause_bg_during_call_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_calling_pause_bg_during_call_mode:[34144,"int",0,0]
+     */
+    public static final ABProp WEB_CALLING_PAUSE_BG_DURING_CALL_MODE = new ABProp(34144, "0", "0");
+
+    /**
+     * The {@code lid_migration_daily_group_composition_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: lid_migration_daily_group_composition_enabled:[34155,"bool",!0,!0]
+     */
+    public static final ABProp LID_MIGRATION_DAILY_GROUP_COMPOSITION_ENABLED = new ABProp(34155, "true", "true");
+
+    /**
+     * The {@code enable_hybrid_open_with_shared_buffer} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_hybrid_open_with_shared_buffer:[34175,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_HYBRID_OPEN_WITH_SHARED_BUFFER = new ABProp(34175, "false", "false");
+
+    /**
+     * The {@code ai_3p_bot_product_chat_rendering_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_3p_bot_product_chat_rendering_enabled:[34186,"bool",!1,!0]
+     */
+    public static final ABProp AI_3P_BOT_PRODUCT_CHAT_RENDERING_ENABLED = new ABProp(34186, "false", "true");
+
+    /**
+     * The {@code pix_payment_request_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pix_payment_request_web_enabled:[34199,"bool",!1,!1]
+     */
+    public static final ABProp PIX_PAYMENT_REQUEST_WEB_ENABLED = new ABProp(34199, "false", "false");
+
+    /**
+     * The {@code wa_biz_ai_appointment_connector_infra_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_biz_ai_appointment_connector_infra_enabled:[34202,"bool",!1,!1]
+     */
+    public static final ABProp WA_BIZ_AI_APPOINTMENT_CONNECTOR_INFRA_ENABLED = new ABProp(34202, "false", "false");
+
+    /**
+     * The {@code biz_ai_web_hub_chat_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_web_hub_chat_enabled:[34203,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_WEB_HUB_CHAT_ENABLED = new ABProp(34203, "false", "false");
+
+    /**
+     * The {@code biz_ai_web_ai_hub_chat_nav_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_web_ai_hub_chat_nav_enabled:[34204,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_WEB_AI_HUB_CHAT_NAV_ENABLED = new ABProp(34204, "false", "false");
+
+    /**
+     * The {@code username_key_entry_ui_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_key_entry_ui_v2:[34226,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_KEY_ENTRY_UI_V2 = new ABProp(34226, "false", "false");
+
+    /**
+     * The {@code wa_biz_ai_1p_calendar_m1_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_biz_ai_1p_calendar_m1_enabled:[34231,"bool",!1,!1]
+     */
+    public static final ABProp WA_BIZ_AI_1P_CALENDAR_M1_ENABLED = new ABProp(34231, "false", "false");
+
+    /**
+     * The {@code unknown_user_target_rid_logging} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: unknown_user_target_rid_logging:[34232,"bool",!1,!1]
+     */
+    public static final ABProp UNKNOWN_USER_TARGET_RID_LOGGING = new ABProp(34232, "false", "false");
+
+    /**
+     * The {@code aura_focus_lists_default_list_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_focus_lists_default_list_enabled:[34252,"bool",!1,!1]
+     */
+    public static final ABProp AURA_FOCUS_LISTS_DEFAULT_LIST_ENABLED = new ABProp(34252, "false", "false");
+
+    /**
+     * The {@code ai_web_ask_meta_ai_media_forward_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_web_ask_meta_ai_media_forward_enabled:[34257,"bool",!1,!0]
+     */
+    public static final ABProp AI_WEB_ASK_META_AI_MEDIA_FORWARD_ENABLED = new ABProp(34257, "false", "true");
+
+    /**
+     * The {@code web_status_recv_via_smax} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_recv_via_smax:[34258,"bool",!1,!0]
+     */
+    public static final ABProp WEB_STATUS_RECV_VIA_SMAX = new ABProp(34258, "false", "true");
+
+    /**
+     * The {@code web_status_send_via_smax} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_send_via_smax:[34259,"bool",!1,!1]
+     */
+    public static final ABProp WEB_STATUS_SEND_VIA_SMAX = new ABProp(34259, "false", "false");
+
+    /**
+     * The {@code win_hybrid_vsr_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_vsr_enabled:[34271,"bool",!1,!0]
+     */
+    public static final ABProp WIN_HYBRID_VSR_ENABLED = new ABProp(34271, "false", "true");
+
+    /**
+     * The {@code win_hybrid_vsr_button_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_vsr_button_enabled:[34272,"bool",!1,!0]
+     */
+    public static final ABProp WIN_HYBRID_VSR_BUTTON_ENABLED = new ABProp(34272, "false", "true");
+
+    /**
+     * The {@code wa_coex_biz_ai_capping_eligible} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_coex_biz_ai_capping_eligible:[34276,"bool",!1,!0]
+     */
+    public static final ABProp WA_COEX_BIZ_AI_CAPPING_ELIGIBLE = new ABProp(34276, "false", "true");
+
+    /**
+     * The {@code win_hybrid_vsr_button_enabled_2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_vsr_button_enabled_2:[34279,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_VSR_BUTTON_ENABLED_2 = new ABProp(34279, "false", "false");
+
+    /**
+     * The {@code win_hybrid_vsr_enabled_2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_vsr_enabled_2:[34280,"bool",!1,!0]
+     */
+    public static final ABProp WIN_HYBRID_VSR_ENABLED_2 = new ABProp(34280, "false", "true");
+
+    /**
+     * The {@code biz_ai_suggested_reply_coaching_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_suggested_reply_coaching_enabled:[34282,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_SUGGESTED_REPLY_COACHING_ENABLED = new ABProp(34282, "false", "false");
+
+    /**
+     * The {@code wa_biz_gap_enforcement_rules_sync_to_meta_enabled_ac_linked_user} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_biz_gap_enforcement_rules_sync_to_meta_enabled_ac_linked_user:[34290,"bool",!1,!0]
+     */
+    public static final ABProp WA_BIZ_GAP_ENFORCEMENT_RULES_SYNC_TO_META_ENABLED_AC_LINKED_USER = new ABProp(34290, "false", "true");
+
+    /**
+     * The {@code web_e2e_status_likes_sending_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_e2e_status_likes_sending_enabled:[34296,"bool",!1,!0]
+     */
+    public static final ABProp WEB_E2E_STATUS_LIKES_SENDING_ENABLED = new ABProp(34296, "false", "true");
+
+    /**
+     * The {@code web_loom_stuck_trace_timeout_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_loom_stuck_trace_timeout_ms:[34304,"int",0,120000]
+     */
+    public static final ABProp WEB_LOOM_STUCK_TRACE_TIMEOUT_MS = new ABProp(34304, "0", "120000");
+
+    /**
+     * The {@code web_memlab_fixes_2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_memlab_fixes_2:[34305,"bool",!1,!0]
+     */
+    public static final ABProp WEB_MEMLAB_FIXES_2 = new ABProp(34305, "false", "true");
+
+    /**
+     * The {@code im_a2ui_require_bot_attribution} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: im_a2ui_require_bot_attribution:[34324,"bool",!1,!1]
+     */
+    public static final ABProp IM_A2UI_REQUIRE_BOT_ATTRIBUTION = new ABProp(34324, "false", "false");
+
+    /**
+     * The {@code context_menu_content_fix} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: context_menu_content_fix:[34337,"bool",!1,!1]
+     */
+    public static final ABProp CONTEXT_MENU_CONTENT_FIX = new ABProp(34337, "false", "false");
+
+    /**
+     * The {@code smb_bb_pro_business_verification} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_bb_pro_business_verification:[34341,"bool",!1,!0]
+     */
+    public static final ABProp SMB_BB_PRO_BUSINESS_VERIFICATION = new ABProp(34341, "false", "true");
+
+    /**
+     * The {@code username_key_display_ui} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_key_display_ui:[34343,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_KEY_DISPLAY_UI = new ABProp(34343, "false", "false");
+
+    /**
+     * The {@code username_key_min_length} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_key_min_length:[34347,"int",4,4]
+     */
+    public static final ABProp USERNAME_KEY_MIN_LENGTH = new ABProp(34347, "4", "4");
+
+    /**
+     * The {@code username_key_max_length} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_key_max_length:[34348,"int",6,6]
+     */
+    public static final ABProp USERNAME_KEY_MAX_LENGTH = new ABProp(34348, "6", "6");
+
+    /**
+     * The {@code wa_web_chat_themes_stock_wallpaper_sync_encode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_chat_themes_stock_wallpaper_sync_encode:[34349,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CHAT_THEMES_STOCK_WALLPAPER_SYNC_ENCODE = new ABProp(34349, "false", "false");
+
+    /**
+     * The {@code username_key_regex} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_key_regex:[34350,"string","^([0-9]{4}|[A-Z0-9]{6})$","^([0-9]{4}|[A-Z0-9]{6})$"]
+     */
+    public static final ABProp USERNAME_KEY_REGEX = new ABProp(34350, "^([0-9]{4}|[A-Z0-9]{6})$", "^([0-9]{4}|[A-Z0-9]{6})$");
+
+    /**
+     * The {@code web_batched_status_sending_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_batched_status_sending_enabled:[34366,"bool",!1,!1]
+     */
+    public static final ABProp WEB_BATCHED_STATUS_SENDING_ENABLED = new ABProp(34366, "false", "false");
+
+    /**
+     * The {@code pinned_message_banner_notch_animation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pinned_message_banner_notch_animation_enabled:[34369,"bool",!1,!0]
+     */
+    public static final ABProp PINNED_MESSAGE_BANNER_NOTCH_ANIMATION_ENABLED = new ABProp(34369, "false", "true");
+
+    /**
+     * The {@code ai_3p_agent_media_support_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_3p_agent_media_support_mode:[34393,"int",0,0]
+     */
+    public static final ABProp AI_3P_AGENT_MEDIA_SUPPORT_MODE = new ABProp(34393, "0", "0");
+
+    /**
+     * The {@code wmi_jm_to_ts_serviced} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wmi_jm_to_ts_serviced:[34410,"bool",!1,!1]
+     */
+    public static final ABProp WMI_JM_TO_TS_SERVICED = new ABProp(34410, "false", "false");
+
+    /**
+     * The {@code web_self_adv_daily_use_lid} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_self_adv_daily_use_lid:[34414,"bool",!1,!1]
+     */
+    public static final ABProp WEB_SELF_ADV_DAILY_USE_LID = new ABProp(34414, "false", "false");
+
+    /**
+     * The {@code call_info_optimizations_1on1_context_menu} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_info_optimizations_1on1_context_menu:[34450,"bool",!1,!1]
+     */
+    public static final ABProp CALL_INFO_OPTIMIZATIONS_1ON1_CONTEXT_MENU = new ABProp(34450, "false", "false");
+
+    /**
+     * The {@code unknown_user_persistence_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: unknown_user_persistence_logging_enabled:[34465,"bool",!0,!0]
+     */
+    public static final ABProp UNKNOWN_USER_PERSISTENCE_LOGGING_ENABLED = new ABProp(34465, "true", "true");
+
+    /**
+     * The {@code status_viewer_action_psa_link_click_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_viewer_action_psa_link_click_logging_enabled:[34489,"bool",!1,!0]
+     */
+    public static final ABProp STATUS_VIEWER_ACTION_PSA_LINK_CLICK_LOGGING_ENABLED = new ABProp(34489, "false", "true");
+
+    /**
+     * The {@code ai_hatch_manage_subscription_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_manage_subscription_enabled:[34521,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_MANAGE_SUBSCRIPTION_ENABLED = new ABProp(34521, "false", "true");
+
+    /**
+     * The {@code web_batched_status_split_to_parts} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_batched_status_split_to_parts:[34539,"int",0,0]
+     */
+    public static final ABProp WEB_BATCHED_STATUS_SPLIT_TO_PARTS = new ABProp(34539, "0", "0");
+
+    /**
+     * The {@code web_status_batch_size} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_batch_size:[34540,"int",500,500]
+     */
+    public static final ABProp WEB_STATUS_BATCH_SIZE = new ABProp(34540, "500", "500");
+
+    /**
+     * The {@code ai_3p_bot_product_nux_notice_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_3p_bot_product_nux_notice_id:[34541,"string","20260806","20260806"]
+     */
+    public static final ABProp AI_3P_BOT_PRODUCT_NUX_NOTICE_ID = new ABProp(34541, "20260806", "20260806");
+
+    /**
+     * The {@code unknown_user_wam_emit_cooldown_secs} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: unknown_user_wam_emit_cooldown_secs:[34551,"int",30,30]
+     */
+    public static final ABProp UNKNOWN_USER_WAM_EMIT_COOLDOWN_SECS = new ABProp(34551, "30", "30");
+
+    /**
+     * The {@code br_consumer_pix_contact_info_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_consumer_pix_contact_info_web_enabled:[34555,"bool",!1,!1]
+     */
+    public static final ABProp BR_CONSUMER_PIX_CONTACT_INFO_WEB_ENABLED = new ABProp(34555, "false", "false");
+
+    /**
+     * The {@code message_partial_selection_in_bubble} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: message_partial_selection_in_bubble:[34585,"bool",!1,!1]
+     */
+    public static final ABProp MESSAGE_PARTIAL_SELECTION_IN_BUBBLE = new ABProp(34585, "false", "false");
+
+    /**
+     * The {@code ai_web_ask_meta_ai_improvement_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_web_ask_meta_ai_improvement_enabled:[34586,"bool",!1,!0]
+     */
+    public static final ABProp AI_WEB_ASK_META_AI_IMPROVEMENT_ENABLED = new ABProp(34586, "false", "true");
+
+    /**
+     * The {@code biz_ai_agent_ai_editing_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_agent_ai_editing_enabled:[34595,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_AGENT_AI_EDITING_ENABLED = new ABProp(34595, "false", "false");
+
+    /**
+     * The {@code mm_user_controls_unified_stop_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mm_user_controls_unified_stop_enabled:[34622,"bool",!1,!1]
+     */
+    public static final ABProp MM_USER_CONTROLS_UNIFIED_STOP_ENABLED = new ABProp(34622, "false", "false");
+
+    /**
+     * The {@code enable_lanczos_upscaler_for_vod_bitmap} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_lanczos_upscaler_for_vod_bitmap:[34626,"int",0,0]
+     */
+    public static final ABProp ENABLE_LANCZOS_UPSCALER_FOR_VOD_BITMAP = new ABProp(34626, "0", "0");
+
+    /**
+     * The {@code enable_web_voip_webtransport_group_calls} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_webtransport_group_calls:[34645,"bool",!1,!0]
+     */
+    public static final ABProp ENABLE_WEB_VOIP_WEBTRANSPORT_GROUP_CALLS = new ABProp(34645, "false", "true");
+
+    /**
+     * The {@code ctwa_ae_signal_3pd_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_ae_signal_3pd_enabled:[34663,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_AE_SIGNAL_3PD_ENABLED = new ABProp(34663, "false", "false");
+
+    /**
+     * The {@code ctwa_ae_signal_3pd_field_policy} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_ae_signal_3pd_field_policy:[34665,"string","",""]
+     */
+    public static final ABProp CTWA_AE_SIGNAL_3PD_FIELD_POLICY = new ABProp(34665, "", "");
+
+    /**
+     * The {@code ai_commentary_standalone_messages_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_commentary_standalone_messages_enabled:[34670,"bool",!1,!1]
+     */
+    public static final ABProp AI_COMMENTARY_STANDALONE_MESSAGES_ENABLED = new ABProp(34670, "false", "false");
+
+    /**
+     * The {@code web_voip_pre_init_worker_bootstrap} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_pre_init_worker_bootstrap:[34685,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_PRE_INIT_WORKER_BOOTSTRAP = new ABProp(34685, "false", "false");
+
+    /**
+     * The {@code wa_biz_url_cta_click_signals} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_biz_url_cta_click_signals:[34726,"bool",!1,!1]
+     */
+    public static final ABProp WA_BIZ_URL_CTA_CLICK_SIGNALS = new ABProp(34726, "false", "false");
+
+    /**
+     * The {@code calling_enable_dual_stream_receiver} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_enable_dual_stream_receiver:[34740,"bool",!0,!0]
+     */
+    public static final ABProp CALLING_ENABLE_DUAL_STREAM_RECEIVER = new ABProp(34740, "true", "true");
+
+    /**
+     * The {@code wa_web_voip_mic_health_experience} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_voip_mic_health_experience:[34761,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_VOIP_MIC_HEALTH_EXPERIENCE = new ABProp(34761, "false", "false");
+
+    /**
+     * The {@code wa_web_calling_chatlist_activation_banner_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_chatlist_activation_banner_enabled:[34762,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CALLING_CHATLIST_ACTIVATION_BANNER_ENABLED = new ABProp(34762, "false", "false");
+
+    /**
+     * The {@code wa_web_calling_push_notification_on_call_end_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_push_notification_on_call_end_enabled:[34763,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CALLING_PUSH_NOTIFICATION_ON_CALL_END_ENABLED = new ABProp(34763, "false", "false");
+
+    /**
+     * The {@code md_stanzas_lid} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: md_stanzas_lid:[34764,"bool",!1,!1]
+     */
+    public static final ABProp MD_STANZAS_LID = new ABProp(34764, "false", "false");
+
+    /**
+     * The {@code wa_web_voip_mic_input_level} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_voip_mic_input_level:[34765,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_VOIP_MIC_INPUT_LEVEL = new ABProp(34765, "false", "false");
+
+    /**
+     * The {@code channels_admin_profiles_id_only_resolution_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_admin_profiles_id_only_resolution_enabled:[34768,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_ADMIN_PROFILES_ID_ONLY_RESOLUTION_ENABLED = new ABProp(34768, "false", "false");
+
+    /**
+     * The {@code ai_subscription_media_editor_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_subscription_media_editor_enabled:[34784,"bool",!1,!1]
+     */
+    public static final ABProp AI_SUBSCRIPTION_MEDIA_EDITOR_ENABLED = new ABProp(34784, "false", "false");
+
+    /**
+     * The {@code username_key_alphanumeric_charset} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_key_alphanumeric_charset:[34791,"string","0123456789ABCDEFGHJKLMNPQRSTVWXYZ","0123456789ABCDEFGHJKLMNPQRSTVWXYZ"]
+     */
+    public static final ABProp USERNAME_KEY_ALPHANUMERIC_CHARSET = new ABProp(34791, "0123456789ABCDEFGHJKLMNPQRSTVWXYZ", "0123456789ABCDEFGHJKLMNPQRSTVWXYZ");
+
+    /**
+     * The {@code wa_nct_capping_kill_switch_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_nct_capping_kill_switch_enabled:[34795,"bool",!1,!1]
+     */
+    public static final ABProp WA_NCT_CAPPING_KILL_SWITCH_ENABLED = new ABProp(34795, "false", "false");
+
+    /**
+     * The {@code web_calling_self_preview_enlarge} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_calling_self_preview_enlarge:[34817,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CALLING_SELF_PREVIEW_ENLARGE = new ABProp(34817, "false", "false");
+
+    /**
+     * The {@code message_partial_selection_discoverability} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: message_partial_selection_discoverability:[34826,"bool",!1,!1]
+     */
+    public static final ABProp MESSAGE_PARTIAL_SELECTION_DISCOVERABILITY = new ABProp(34826, "false", "false");
+
+    /**
+     * The {@code smb_web_meta_ai_assistant_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_meta_ai_assistant_enabled:[34828,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_META_AI_ASSISTANT_ENABLED = new ABProp(34828, "false", "false");
+
+    /**
+     * The {@code smb_web_meta_ai_image_input_languages} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_meta_ai_image_input_languages:[34829,"string"," ","en"]
+     */
+    public static final ABProp SMB_WEB_META_AI_IMAGE_INPUT_LANGUAGES = new ABProp(34829, " ", "en");
+
+    /**
+     * The {@code smb_web_ai_tos_master_notice_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_ai_tos_master_notice_id:[34831,"string","",""]
+     */
+    public static final ABProp SMB_WEB_AI_TOS_MASTER_NOTICE_ID = new ABProp(34831, "", "");
+
+    /**
+     * The {@code ai_hatch_manage_subscription_url} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_manage_subscription_url:[34840,"string","https://www.whatsapp.com/","https://www.whatsapp.com/"]
+     */
+    public static final ABProp AI_HATCH_MANAGE_SUBSCRIPTION_URL = new ABProp(34840, "https://www.whatsapp.com/", "https://www.whatsapp.com/");
+
+    /**
+     * The {@code wavoip_large_vsr_model_download_versions_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_large_vsr_model_download_versions_v2:[34857,"string","",""]
+     */
+    public static final ABProp WAVOIP_LARGE_VSR_MODEL_DOWNLOAD_VERSIONS_V2 = new ABProp(34857, "", "");
+
+    /**
+     * The {@code whatsapp_orgs_fetch_cooldown_secs} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: whatsapp_orgs_fetch_cooldown_secs:[34868,"int",86400,86400]
+     */
+    public static final ABProp WHATSAPP_ORGS_FETCH_COOLDOWN_SECS = new ABProp(34868, "86400", "86400");
+
+    /**
+     * The {@code payment_integrity_friction_p2m_upr_copy_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payment_integrity_friction_p2m_upr_copy_enabled:[34874,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENT_INTEGRITY_FRICTION_P2M_UPR_COPY_ENABLED = new ABProp(34874, "false", "true");
+
+    /**
+     * The {@code web_validate_media_url_allowlist_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_validate_media_url_allowlist_enabled:[34890,"bool",!0,!0]
+     */
+    public static final ABProp WEB_VALIDATE_MEDIA_URL_ALLOWLIST_ENABLED = new ABProp(34890, "true", "true");
+
+    /**
+     * The {@code wa_media_photo_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_photo_experience_id:[34893,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_PHOTO_EXPERIENCE_ID = new ABProp(34893, "0", "0");
+
+    /**
+     * The {@code wa_media_video_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_video_experience_id:[34894,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_VIDEO_EXPERIENCE_ID = new ABProp(34894, "0", "0");
+
+    /**
+     * The {@code wa_media_sticker_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_sticker_experience_id:[34895,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_STICKER_EXPERIENCE_ID = new ABProp(34895, "0", "0");
+
+    /**
+     * The {@code wa_media_document_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_document_experience_id:[34897,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_DOCUMENT_EXPERIENCE_ID = new ABProp(34897, "0", "0");
+
+    /**
+     * The {@code wa_media_ptt_audio_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_ptt_audio_experience_id:[34898,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_PTT_AUDIO_EXPERIENCE_ID = new ABProp(34898, "0", "0");
+
+    /**
+     * The {@code wa_media_chat_photo_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_chat_photo_experience_id:[34899,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHAT_PHOTO_EXPERIENCE_ID = new ABProp(34899, "0", "0");
+
+    /**
+     * The {@code wa_media_chat_video_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_chat_video_experience_id:[34900,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHAT_VIDEO_EXPERIENCE_ID = new ABProp(34900, "0", "0");
+
+    /**
+     * The {@code wa_media_chat_sticker_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_chat_sticker_experience_id:[34901,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHAT_STICKER_EXPERIENCE_ID = new ABProp(34901, "0", "0");
+
+    /**
+     * The {@code wa_media_chat_document_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_chat_document_experience_id:[34903,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHAT_DOCUMENT_EXPERIENCE_ID = new ABProp(34903, "0", "0");
+
+    /**
+     * The {@code wa_media_chat_ptt_audio_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_chat_ptt_audio_experience_id:[34904,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHAT_PTT_AUDIO_EXPERIENCE_ID = new ABProp(34904, "0", "0");
+
+    /**
+     * The {@code wa_media_status_photo_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_status_photo_experience_id:[34905,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_STATUS_PHOTO_EXPERIENCE_ID = new ABProp(34905, "0", "0");
+
+    /**
+     * The {@code wa_media_status_video_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_status_video_experience_id:[34906,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_STATUS_VIDEO_EXPERIENCE_ID = new ABProp(34906, "0", "0");
+
+    /**
+     * The {@code wa_media_status_sticker_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_status_sticker_experience_id:[34907,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_STATUS_STICKER_EXPERIENCE_ID = new ABProp(34907, "0", "0");
+
+    /**
+     * The {@code wa_media_status_document_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_status_document_experience_id:[34909,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_STATUS_DOCUMENT_EXPERIENCE_ID = new ABProp(34909, "0", "0");
+
+    /**
+     * The {@code wa_media_status_ptt_audio_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_status_ptt_audio_experience_id:[34910,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_STATUS_PTT_AUDIO_EXPERIENCE_ID = new ABProp(34910, "0", "0");
+
+    /**
+     * The {@code wa_media_channel_photo_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_channel_photo_experience_id:[34911,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHANNEL_PHOTO_EXPERIENCE_ID = new ABProp(34911, "0", "0");
+
+    /**
+     * The {@code wa_media_channel_video_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_channel_video_experience_id:[34912,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHANNEL_VIDEO_EXPERIENCE_ID = new ABProp(34912, "0", "0");
+
+    /**
+     * The {@code wa_media_channel_sticker_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_channel_sticker_experience_id:[34913,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHANNEL_STICKER_EXPERIENCE_ID = new ABProp(34913, "0", "0");
+
+    /**
+     * The {@code wa_media_channel_document_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_channel_document_experience_id:[34915,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHANNEL_DOCUMENT_EXPERIENCE_ID = new ABProp(34915, "0", "0");
+
+    /**
+     * The {@code wa_media_channel_ptt_audio_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_channel_ptt_audio_experience_id:[34916,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHANNEL_PTT_AUDIO_EXPERIENCE_ID = new ABProp(34916, "0", "0");
+
+    /**
+     * The {@code web_voip_deferred_boot_init} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_deferred_boot_init:[34923,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_DEFERRED_BOOT_INIT = new ABProp(34923, "false", "false");
+
+    /**
+     * The {@code web_voip_deferred_boot_init_max_delay_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_deferred_boot_init_max_delay_ms:[34924,"int",120000,120000]
+     */
+    public static final ABProp WEB_VOIP_DEFERRED_BOOT_INIT_MAX_DELAY_MS = new ABProp(34924, "120000", "120000");
+
+    /**
+     * The {@code web_voip_incoming_offer_init_freshness_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_incoming_offer_init_freshness_ms:[34925,"int",0,0]
+     */
+    public static final ABProp WEB_VOIP_INCOMING_OFFER_INIT_FRESHNESS_MS = new ABProp(34925, "0", "0");
+
+    /**
+     * The {@code web_memories_subdomain_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_memories_subdomain_enabled:[34935,"bool",!1,!0]
+     */
+    public static final ABProp WEB_MEMORIES_SUBDOMAIN_ENABLED = new ABProp(34935, "false", "true");
+
+    /**
+     * The {@code call_screening_voicemail_beep_tone} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_screening_voicemail_beep_tone:[34940,"int",0,0]
+     */
+    public static final ABProp CALL_SCREENING_VOICEMAIL_BEEP_TONE = new ABProp(34940, "0", "0");
+
+    /**
+     * The {@code wa_media_text_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_text_experience_id:[34943,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_TEXT_EXPERIENCE_ID = new ABProp(34943, "0", "0");
+
+    /**
+     * The {@code wa_media_chat_text_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_chat_text_experience_id:[34944,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHAT_TEXT_EXPERIENCE_ID = new ABProp(34944, "0", "0");
+
+    /**
+     * The {@code wa_media_status_text_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_status_text_experience_id:[34945,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_STATUS_TEXT_EXPERIENCE_ID = new ABProp(34945, "0", "0");
+
+    /**
+     * The {@code wa_media_channel_text_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_channel_text_experience_id:[34946,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHANNEL_TEXT_EXPERIENCE_ID = new ABProp(34946, "0", "0");
+
+    /**
+     * The {@code wa_media_other_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_other_experience_id:[34947,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_OTHER_EXPERIENCE_ID = new ABProp(34947, "0", "0");
+
+    /**
+     * The {@code wa_media_chat_other_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_chat_other_experience_id:[34948,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHAT_OTHER_EXPERIENCE_ID = new ABProp(34948, "0", "0");
+
+    /**
+     * The {@code wa_media_status_other_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_status_other_experience_id:[34949,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_STATUS_OTHER_EXPERIENCE_ID = new ABProp(34949, "0", "0");
+
+    /**
+     * The {@code wa_media_channel_other_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_channel_other_experience_id:[34950,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHANNEL_OTHER_EXPERIENCE_ID = new ABProp(34950, "0", "0");
+
+    /**
+     * The {@code group_from_group_ban_risk_mitigation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_from_group_ban_risk_mitigation_enabled:[34955,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_FROM_GROUP_BAN_RISK_MITIGATION_ENABLED = new ABProp(34955, "false", "false");
+
+    /**
+     * The {@code group_from_group_admin_max_size} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_from_group_admin_max_size:[34956,"int",128,128]
+     */
+    public static final ABProp GROUP_FROM_GROUP_ADMIN_MAX_SIZE = new ABProp(34956, "128", "128");
+
+    /**
+     * The {@code payments_upr_cameroon_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_cameroon_enabled:[34981,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_CAMEROON_ENABLED = new ABProp(34981, "false", "true");
+
+    /**
+     * The {@code payments_upr_jordan_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_jordan_enabled:[34982,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_JORDAN_ENABLED = new ABProp(34982, "false", "true");
+
+    /**
+     * The {@code hybrid_save_as_shared_buffer_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: hybrid_save_as_shared_buffer_enabled:[34993,"bool",!1,!1]
+     */
+    public static final ABProp HYBRID_SAVE_AS_SHARED_BUFFER_ENABLED = new ABProp(34993, "false", "false");
+
+    /**
+     * The {@code payments_upr_algeria_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_algeria_enabled:[35026,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_ALGERIA_ENABLED = new ABProp(35026, "false", "true");
+
+    /**
+     * The {@code ai_chat_threads_v1_deprecation_banner_max_impressions} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_threads_v1_deprecation_banner_max_impressions:[35038,"int",1,1]
+     */
+    public static final ABProp AI_CHAT_THREADS_V1_DEPRECATION_BANNER_MAX_IMPRESSIONS = new ABProp(35038, "1", "1");
+
+    /**
+     * The {@code payments_upr_angola_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_angola_enabled:[35054,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_ANGOLA_ENABLED = new ABProp(35054, "false", "true");
+
+    /**
+     * The {@code payments_upr_bahrain_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_bahrain_enabled:[35055,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_BAHRAIN_ENABLED = new ABProp(35055, "false", "true");
+
+    /**
+     * The {@code payments_upr_benin_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_benin_enabled:[35056,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_BENIN_ENABLED = new ABProp(35056, "false", "true");
+
+    /**
+     * The {@code payments_upr_burkina_faso_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_burkina_faso_enabled:[35057,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_BURKINA_FASO_ENABLED = new ABProp(35057, "false", "true");
+
+    /**
+     * The {@code payments_upr_costa_rica_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_costa_rica_enabled:[35058,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_COSTA_RICA_ENABLED = new ABProp(35058, "false", "true");
+
+    /**
+     * The {@code payments_upr_dr_congo_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_dr_congo_enabled:[35059,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_DR_CONGO_ENABLED = new ABProp(35059, "false", "true");
+
+    /**
+     * The {@code payments_upr_djibouti_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_djibouti_enabled:[35060,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_DJIBOUTI_ENABLED = new ABProp(35060, "false", "true");
+
+    /**
+     * The {@code payments_upr_el_salvador_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_el_salvador_enabled:[35061,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_EL_SALVADOR_ENABLED = new ABProp(35061, "false", "true");
+
+    /**
+     * The {@code payments_upr_kuwait_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_kuwait_enabled:[35062,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_KUWAIT_ENABLED = new ABProp(35062, "false", "true");
+
+    /**
+     * The {@code xb_payments_send_money_v2_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: xb_payments_send_money_v2_enabled:[35073,"bool",!1,!1]
+     */
+    public static final ABProp XB_PAYMENTS_SEND_MONEY_V2_ENABLED = new ABProp(35073, "false", "false");
+
+    /**
+     * The {@code xb_payments_send_again_fetch_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: xb_payments_send_again_fetch_enabled:[35074,"bool",!1,!1]
+     */
+    public static final ABProp XB_PAYMENTS_SEND_AGAIN_FETCH_ENABLED = new ABProp(35074, "false", "false");
+
+    /**
+     * The {@code web_voip_deferred_boot_early_module_prefetch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_deferred_boot_early_module_prefetch:[35091,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_DEFERRED_BOOT_EARLY_MODULE_PREFETCH = new ABProp(35091, "false", "false");
+
+    /**
+     * The {@code wmi_async_await_prep_decrypt} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wmi_async_await_prep_decrypt:[35094,"bool",!1,!1]
+     */
+    public static final ABProp WMI_ASYNC_AWAIT_PREP_DECRYPT = new ABProp(35094, "false", "false");
+
+    /**
+     * The {@code web_org_admin_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_org_admin_ui_enabled:[35107,"bool",!1,!1]
+     */
+    public static final ABProp WEB_ORG_ADMIN_UI_ENABLED = new ABProp(35107, "false", "false");
+
+    /**
+     * The {@code media_cross_reference_upload_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_cross_reference_upload_enabled:[35109,"bool",!1,!1]
+     */
+    public static final ABProp MEDIA_CROSS_REFERENCE_UPLOAD_ENABLED = new ABProp(35109, "false", "false");
+
+    /**
+     * The {@code media_cross_reference_download_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_cross_reference_download_enabled:[35111,"bool",!1,!1]
+     */
+    public static final ABProp MEDIA_CROSS_REFERENCE_DOWNLOAD_ENABLED = new ABProp(35111, "false", "false");
+
+    /**
+     * The {@code is_guest_calling_eligible} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: is_guest_calling_eligible:[35115,"bool",!1,!1]
+     */
+    public static final ABProp IS_GUEST_CALLING_ELIGIBLE = new ABProp(35115, "false", "false");
+
+    /**
+     * The {@code refresh_group_info_on_mismatch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: refresh_group_info_on_mismatch:[35119,"bool",!1,!1]
+     */
+    public static final ABProp REFRESH_GROUP_INFO_ON_MISMATCH = new ABProp(35119, "false", "false");
+
+    /**
+     * The {@code teamlink_consumer_experience_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: teamlink_consumer_experience_enabled:[35138,"bool",!1,!1]
+     */
+    public static final ABProp TEAMLINK_CONSUMER_EXPERIENCE_ENABLED = new ABProp(35138, "false", "false");
+
+    /**
+     * The {@code web_calling_join_button_pulse_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_calling_join_button_pulse_enabled:[35143,"bool",!1,!0]
+     */
+    public static final ABProp WEB_CALLING_JOIN_BUTTON_PULSE_ENABLED = new ABProp(35143, "false", "true");
+
+    /**
+     * The {@code web_calling_incoming_accept_pulse_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_calling_incoming_accept_pulse_enabled:[35144,"bool",!1,!0]
+     */
+    public static final ABProp WEB_CALLING_INCOMING_ACCEPT_PULSE_ENABLED = new ABProp(35144, "false", "true");
+
+    /**
+     * The {@code wa_media_experience_id_receive_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_experience_id_receive_enabled:[35167,"bool",!1,!0]
+     */
+    public static final ABProp WA_MEDIA_EXPERIENCE_ID_RECEIVE_ENABLED = new ABProp(35167, "false", "true");
+
+    /**
+     * The {@code smb_contact_manager_hidden_contacts_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_contact_manager_hidden_contacts_enabled:[35186,"bool",!1,!1]
+     */
+    public static final ABProp SMB_CONTACT_MANAGER_HIDDEN_CONTACTS_ENABLED = new ABProp(35186, "false", "false");
+
+    /**
+     * The {@code win_hybrid_vsr_device_setting_enabled_2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_vsr_device_setting_enabled_2:[35194,"bool",!1,!0]
+     */
+    public static final ABProp WIN_HYBRID_VSR_DEVICE_SETTING_ENABLED_2 = new ABProp(35194, "false", "true");
+
+    /**
+     * The {@code pq_1on1_messaging_killswitch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pq_1on1_messaging_killswitch:[35210,"bool",!1,!1]
+     */
+    public static final ABProp PQ_1ON1_MESSAGING_KILLSWITCH = new ABProp(35210, "false", "false");
+
+    /**
+     * The {@code web_channel_status_likes_sending_enabled_no_exposure} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_channel_status_likes_sending_enabled_no_exposure:[35221,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CHANNEL_STATUS_LIKES_SENDING_ENABLED_NO_EXPOSURE = new ABProp(35221, "false", "false");
+
+    /**
+     * The {@code biz_ai_web_onboarding_notification_dispatch_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_web_onboarding_notification_dispatch_enabled:[35223,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_WEB_ONBOARDING_NOTIFICATION_DISPATCH_ENABLED = new ABProp(35223, "false", "false");
+
+    /**
+     * The {@code disable_message_secret_for_edit_to_bot} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: disable_message_secret_for_edit_to_bot:[35238,"bool",!1,!0]
+     */
+    public static final ABProp DISABLE_MESSAGE_SECRET_FOR_EDIT_TO_BOT = new ABProp(35238, "false", "true");
+
+    /**
+     * The {@code companion_contact_local_auto_heal} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: companion_contact_local_auto_heal:[35240,"bool",!1,!1]
+     */
+    public static final ABProp COMPANION_CONTACT_LOCAL_AUTO_HEAL = new ABProp(35240, "false", "false");
+
+    /**
+     * The {@code wa_webtp_edit_menu_copy_variant} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_webtp_edit_menu_copy_variant:[35270,"int",0,0]
+     */
+    public static final ABProp WA_WEBTP_EDIT_MENU_COPY_VARIANT = new ABProp(35270, "0", "0");
+
+    /**
+     * The {@code ctwa_web_native_ads_continuous_duration_default} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_continuous_duration_default:[35282,"bool",!1,!0]
+     */
+    public static final ABProp CTWA_WEB_NATIVE_ADS_CONTINUOUS_DURATION_DEFAULT = new ABProp(35282, "false", "true");
+
+    /**
+     * The {@code ctwa_web_native_ads_continuous_duration_default_dummy} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_continuous_duration_default_dummy:[35283,"bool",!1,!0]
+     */
+    public static final ABProp CTWA_WEB_NATIVE_ADS_CONTINUOUS_DURATION_DEFAULT_DUMMY = new ABProp(35283, "false", "true");
+
+    /**
+     * The {@code payment_integrity_friction_p2m_upr_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payment_integrity_friction_p2m_upr_enabled:[35286,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENT_INTEGRITY_FRICTION_P2M_UPR_ENABLED = new ABProp(35286, "false", "true");
+
+    /**
+     * The {@code weave_upsell_wa_smb} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: weave_upsell_wa_smb:[35290,"bool",!1,!0]
+     */
+    public static final ABProp WEAVE_UPSELL_WA_SMB = new ABProp(35290, "false", "true");
+
+    /**
+     * The {@code pq_session_upgrade_max_devices_per_period} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pq_session_upgrade_max_devices_per_period:[35305,"int",0,0]
+     */
+    public static final ABProp PQ_SESSION_UPGRADE_MAX_DEVICES_PER_PERIOD = new ABProp(35305, "0", "0");
+
+    /**
+     * The {@code unknown_user_usync_request_cool_down} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: unknown_user_usync_request_cool_down:[35318,"int",-1,-1]
+     */
+    public static final ABProp UNKNOWN_USER_USYNC_REQUEST_COOL_DOWN = new ABProp(35318, "-1", "-1");
+
+    /**
+     * The {@code unknown_user_recovery_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: unknown_user_recovery_enabled:[35321,"bool",!1,!1]
+     */
+    public static final ABProp UNKNOWN_USER_RECOVERY_ENABLED = new ABProp(35321, "false", "false");
+
+    /**
+     * The {@code web_voip_webtransport_timeout_before_sctp_fallback_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_webtransport_timeout_before_sctp_fallback_ms:[35334,"int",500,500]
+     */
+    public static final ABProp WEB_VOIP_WEBTRANSPORT_TIMEOUT_BEFORE_SCTP_FALLBACK_MS = new ABProp(35334, "500", "500");
+
+    /**
+     * The {@code is_preview_rich_format_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: is_preview_rich_format_enabled:[35350,"bool",!0,!0]
+     */
+    public static final ABProp IS_PREVIEW_RICH_FORMAT_ENABLED = new ABProp(35350, "true", "true");
+
+    /**
+     * The {@code wa_hybrid_use_minimal_window} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_hybrid_use_minimal_window:[35352,"bool",!1,!1]
+     */
+    public static final ABProp WA_HYBRID_USE_MINIMAL_WINDOW = new ABProp(35352, "false", "false");
+
+    /**
+     * The {@code wa_web_smb_chat_empty_state_v2_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_smb_chat_empty_state_v2_enabled:[35354,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SMB_CHAT_EMPTY_STATE_V2_ENABLED = new ABProp(35354, "false", "false");
+
+    /**
+     * The {@code desktop_calling_ring_icon_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: desktop_calling_ring_icon_enabled:[35376,"bool",!1,!1]
+     */
+    public static final ABProp DESKTOP_CALLING_RING_ICON_ENABLED = new ABProp(35376, "false", "false");
+
+    /**
+     * The {@code wa_web_win_hybrid_plus_incoming_popout} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_win_hybrid_plus_incoming_popout:[35379,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_WIN_HYBRID_PLUS_INCOMING_POPOUT = new ABProp(35379, "false", "false");
+
+    /**
+     * The {@code enable_webcodec_video_encoder_output_watchdog} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_webcodec_video_encoder_output_watchdog:[35420,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_WEBCODEC_VIDEO_ENCODER_OUTPUT_WATCHDOG = new ABProp(35420, "false", "false");
+
+    /**
+     * The {@code channels_scheduling_updates_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_scheduling_updates_receiver_enabled:[35422,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_SCHEDULING_UPDATES_RECEIVER_ENABLED = new ABProp(35422, "false", "false");
+
+    /**
+     * The {@code mm_user_controls_unified_logging_symmetry_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mm_user_controls_unified_logging_symmetry_enabled:[35432,"bool",!0,!0]
+     */
+    public static final ABProp MM_USER_CONTROLS_UNIFIED_LOGGING_SYMMETRY_ENABLED = new ABProp(35432, "true", "true");
+
+    /**
+     * The {@code ctwa_1pd_conversion_excluded_message_type_ids} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_1pd_conversion_excluded_message_type_ids:[35456,"string","",""]
+     */
+    public static final ABProp CTWA_1PD_CONVERSION_EXCLUDED_MESSAGE_TYPE_IDS = new ABProp(35456, "", "");
+
+    /**
+     * The {@code biz_ai_agent_ai_editing_secretless_send_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_agent_ai_editing_secretless_send_enabled:[35457,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_AGENT_AI_EDITING_SECRETLESS_SEND_ENABLED = new ABProp(35457, "false", "false");
+
+    /**
+     * The {@code biz_ai_agent_ai_editing_experiment} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_agent_ai_editing_experiment:[35468,"string","NONE","NONE"]
+     */
+    public static final ABProp BIZ_AI_AGENT_AI_EDITING_EXPERIMENT = new ABProp(35468, "NONE", "NONE");
+
+    /**
+     * The {@code lanczos_min_upscale_scale_for_vod} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: lanczos_min_upscale_scale_for_vod:[35473,"float",1.2000000476837158,1.2000000476837158]
+     */
+    public static final ABProp LANCZOS_MIN_UPSCALE_SCALE_FOR_VOD = new ABProp(35473, "1.2000000476837158", "1.2000000476837158");
+
+    /**
+     * The {@code enable_lanczos_upscaler_for_photos_bitmap} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_lanczos_upscaler_for_photos_bitmap:[35482,"int",0,0]
+     */
+    public static final ABProp ENABLE_LANCZOS_UPSCALER_FOR_PHOTOS_BITMAP = new ABProp(35482, "0", "0");
+
+    /**
+     * The {@code web_memlab_fixes_3} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_memlab_fixes_3:[35488,"bool",!1,!0]
+     */
+    public static final ABProp WEB_MEMLAB_FIXES_3 = new ABProp(35488, "false", "true");
+
+    /**
+     * The {@code channels_scheduling_updates_window_duration_min_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_scheduling_updates_window_duration_min_seconds:[35491,"int",600,600]
+     */
+    public static final ABProp CHANNELS_SCHEDULING_UPDATES_WINDOW_DURATION_MIN_SECONDS = new ABProp(35491, "600", "600");
+
+    /**
+     * The {@code channels_scheduling_updates_window_duration_max_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_scheduling_updates_window_duration_max_seconds:[35492,"int",2592000,2592000]
+     */
+    public static final ABProp CHANNELS_SCHEDULING_UPDATES_WINDOW_DURATION_MAX_SECONDS = new ABProp(35492, "2592000", "2592000");
+
+    /**
+     * The {@code smb_biz_ai_suggested_reply_prefetch_cooldown_min} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_biz_ai_suggested_reply_prefetch_cooldown_min:[35512,"int",30,0]
+     */
+    public static final ABProp SMB_BIZ_AI_SUGGESTED_REPLY_PREFETCH_COOLDOWN_MIN = new ABProp(35512, "30", "0");
+
+    /**
+     * The {@code smb_biz_ai_suggested_reply_prefetch_count} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_biz_ai_suggested_reply_prefetch_count:[35531,"int",5,5]
+     */
+    public static final ABProp SMB_BIZ_AI_SUGGESTED_REPLY_PREFETCH_COUNT = new ABProp(35531, "5", "5");
+
+    /**
+     * The {@code aura_native_benefit_previews_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_native_benefit_previews_enabled:[35532,"bool",!1,!1]
+     */
+    public static final ABProp AURA_NATIVE_BENEFIT_PREVIEWS_ENABLED = new ABProp(35532, "false", "false");
+
+    /**
+     * The {@code biz_ai_suggested_reply_prefetch_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_suggested_reply_prefetch_enabled:[35538,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_SUGGESTED_REPLY_PREFETCH_ENABLED = new ABProp(35538, "false", "false");
+
+    /**
+     * The {@code group_history_send_adding_to_multiple_groups} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_send_adding_to_multiple_groups:[35553,"bool",!1,!0]
+     */
+    public static final ABProp GROUP_HISTORY_SEND_ADDING_TO_MULTIPLE_GROUPS = new ABProp(35553, "false", "true");
+
+    /**
+     * The {@code group_history_send_adding_from_mention} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_send_adding_from_mention:[35554,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_HISTORY_SEND_ADDING_FROM_MENTION = new ABProp(35554, "false", "false");
+
+    /**
+     * The {@code group_history_send_adding_from_contact_message} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_send_adding_from_contact_message:[35555,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_HISTORY_SEND_ADDING_FROM_CONTACT_MESSAGE = new ABProp(35555, "false", "false");
+
+    /**
+     * The {@code group_history_send_admin_approval} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_send_admin_approval:[35556,"bool",!1,!0]
+     */
+    public static final ABProp GROUP_HISTORY_SEND_ADMIN_APPROVAL = new ABProp(35556, "false", "true");
+
+    /**
+     * The {@code ctwa_ctx_disclosure_update_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_ctx_disclosure_update_enabled:[35558,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_CTX_DISCLOSURE_UPDATE_ENABLED = new ABProp(35558, "false", "false");
+
+    /**
+     * The {@code enable_lanczos_video_chat_fullscreen} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_lanczos_video_chat_fullscreen:[35567,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_LANCZOS_VIDEO_CHAT_FULLSCREEN = new ABProp(35567, "false", "false");
+
+    /**
+     * The {@code enable_lanczos_video_status_fullscreen} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_lanczos_video_status_fullscreen:[35568,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_LANCZOS_VIDEO_STATUS_FULLSCREEN = new ABProp(35568, "false", "false");
+
+    /**
+     * The {@code enable_lanczos_video_inline_chat} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_lanczos_video_inline_chat:[35569,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_LANCZOS_VIDEO_INLINE_CHAT = new ABProp(35569, "false", "false");
+
+    /**
+     * The {@code payments_upr_mauritania_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_mauritania_enabled:[35572,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_MAURITANIA_ENABLED = new ABProp(35572, "false", "true");
+
+    /**
+     * The {@code payments_upr_morocco_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_morocco_enabled:[35573,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_MOROCCO_ENABLED = new ABProp(35573, "false", "true");
+
+    /**
+     * The {@code payments_upr_mozambique_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_mozambique_enabled:[35575,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_MOZAMBIQUE_ENABLED = new ABProp(35575, "false", "true");
+
+    /**
+     * The {@code payments_upr_oman_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_oman_enabled:[35576,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_OMAN_ENABLED = new ABProp(35576, "false", "true");
+
+    /**
+     * The {@code payments_upr_panama_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_panama_enabled:[35577,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_PANAMA_ENABLED = new ABProp(35577, "false", "true");
+
+    /**
+     * The {@code payments_upr_qatar_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_qatar_enabled:[35578,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_QATAR_ENABLED = new ABProp(35578, "false", "true");
+
+    /**
+     * The {@code payments_upr_senegal_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_senegal_enabled:[35579,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_SENEGAL_ENABLED = new ABProp(35579, "false", "true");
+
+    /**
+     * The {@code payments_upr_sierra_leone_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_sierra_leone_enabled:[35580,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_SIERRA_LEONE_ENABLED = new ABProp(35580, "false", "true");
+
+    /**
+     * The {@code payments_upr_togo_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_togo_enabled:[35581,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_TOGO_ENABLED = new ABProp(35581, "false", "true");
+
+    /**
+     * The {@code payments_upr_tunisia_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_tunisia_enabled:[35583,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_TUNISIA_ENABLED = new ABProp(35583, "false", "true");
+
+    /**
+     * The {@code payments_upr_guatemala_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_guatemala_enabled:[35584,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_GUATEMALA_ENABLED = new ABProp(35584, "false", "true");
+
+    /**
+     * The {@code payments_upr_iraq_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_iraq_enabled:[35585,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_IRAQ_ENABLED = new ABProp(35585, "false", "true");
+
+    /**
+     * The {@code biz_ai_enable_download} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_enable_download:[35593,"bool",!1,!0]
+     */
+    public static final ABProp BIZ_AI_ENABLE_DOWNLOAD = new ABProp(35593, "false", "true");
+
+    /**
+     * The {@code ctwa_1pd_message_type_exclusions_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_1pd_message_type_exclusions_enabled:[35609,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_1PD_MESSAGE_TYPE_EXCLUSIONS_ENABLED = new ABProp(35609, "false", "false");
+
+    /**
+     * The {@code wa_vpv_logging_phases_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_vpv_logging_phases_enabled:[35650,"bool",!1,!1]
+     */
+    public static final ABProp WA_VPV_LOGGING_PHASES_ENABLED = new ABProp(35650, "false", "false");
+
+    /**
+     * The {@code biz_ai_suggested_reply_auto_fetch_limit_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_suggested_reply_auto_fetch_limit_enabled:[35651,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_SUGGESTED_REPLY_AUTO_FETCH_LIMIT_ENABLED = new ABProp(35651, "false", "false");
+
+    /**
+     * The {@code smb_biz_ai_suggested_reply_no_action_threshold} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_biz_ai_suggested_reply_no_action_threshold:[35652,"int",5,5]
+     */
+    public static final ABProp SMB_BIZ_AI_SUGGESTED_REPLY_NO_ACTION_THRESHOLD = new ABProp(35652, "5", "5");
+
+    /**
+     * The {@code ai_group_tasks_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_tasks_enabled:[35658,"bool",!1,!1]
+     */
+    public static final ABProp AI_GROUP_TASKS_ENABLED = new ABProp(35658, "false", "false");
+
+    /**
+     * The {@code poll_add_option_participant_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_add_option_participant_enabled:[35677,"bool",!1,!1]
+     */
+    public static final ABProp POLL_ADD_OPTION_PARTICIPANT_ENABLED = new ABProp(35677, "false", "false");
+
+    /**
+     * The {@code br_payments_add_pix_key_deeplink_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_payments_add_pix_key_deeplink_enabled:[35682,"bool",!1,!0]
+     */
+    public static final ABProp BR_PAYMENTS_ADD_PIX_KEY_DEEPLINK_ENABLED = new ABProp(35682, "false", "true");
+
+    /**
+     * The {@code br_payments_add_pix_key_deeplink_allowlist} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_payments_add_pix_key_deeplink_allowlist:[35683,"string","{}","{}"]
+     */
+    public static final ABProp BR_PAYMENTS_ADD_PIX_KEY_DEEPLINK_ALLOWLIST = new ABProp(35683, "{}", "{}");
+
+    /**
+     * The {@code web_getters_lazy_slot_allocation} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_getters_lazy_slot_allocation:[35688,"bool",!1,!0]
+     */
+    public static final ABProp WEB_GETTERS_LAZY_SLOT_ALLOCATION = new ABProp(35688, "false", "true");
+
+    /**
+     * The {@code web_voip_video_presentation_orientation_fix} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_video_presentation_orientation_fix:[35716,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_VIDEO_PRESENTATION_ORIENTATION_FIX = new ABProp(35716, "false", "false");
+
+    /**
+     * The {@code wa_web_wrap_associated_child_message_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_wrap_associated_child_message_enabled:[35738,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_WRAP_ASSOCIATED_CHILD_MESSAGE_ENABLED = new ABProp(35738, "false", "true");
+
+    /**
+     * The {@code pq_session_upgrade_period_days} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pq_session_upgrade_period_days:[35744,"int",0,0]
+     */
+    public static final ABProp PQ_SESSION_UPGRADE_PERIOD_DAYS = new ABProp(35744, "0", "0");
+
+    /**
+     * The {@code ai_reminders_m1_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_reminders_m1_enabled:[35746,"bool",!1,!1]
+     */
+    public static final ABProp AI_REMINDERS_M1_ENABLED = new ABProp(35746, "false", "false");
+
+    /**
+     * The {@code channels_quiz_option_reshuffle_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_quiz_option_reshuffle_enabled:[35752,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_QUIZ_OPTION_RESHUFFLE_ENABLED = new ABProp(35752, "false", "false");
+
+    /**
+     * The {@code ai_fbid_db_migration_version_pre_chatd} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_fbid_db_migration_version_pre_chatd:[35760,"int",0,0]
+     */
+    public static final ABProp AI_FBID_DB_MIGRATION_VERSION_PRE_CHATD = new ABProp(35760, "0", "0");
+
+    /**
+     * The {@code poll_add_option_creator_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_add_option_creator_enabled:[35771,"bool",!1,!1]
+     */
+    public static final ABProp POLL_ADD_OPTION_CREATOR_ENABLED = new ABProp(35771, "false", "false");
+
+    /**
+     * The {@code br_payments_options_to_pay_sheet_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_payments_options_to_pay_sheet_enabled:[35784,"bool",!1,!0]
+     */
+    public static final ABProp BR_PAYMENTS_OPTIONS_TO_PAY_SHEET_ENABLED = new ABProp(35784, "false", "true");
+
+    /**
+     * The {@code wmi_jm_to_ts_queues} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wmi_jm_to_ts_queues:[35797,"bool",!1,!1]
+     */
+    public static final ABProp WMI_JM_TO_TS_QUEUES = new ABProp(35797, "false", "false");
+
+    /**
+     * The {@code wmi_jm_to_ts_rest} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wmi_jm_to_ts_rest:[35798,"bool",!1,!1]
+     */
+    public static final ABProp WMI_JM_TO_TS_REST = new ABProp(35798, "false", "false");
+
+    /**
+     * The {@code channels_ai_at_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_ai_at_enabled:[35799,"bool",!1,!0]
+     */
+    public static final ABProp CHANNELS_AI_AT_ENABLED = new ABProp(35799, "false", "true");
+
+    /**
+     * The {@code aura_focus_lists_setup_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_focus_lists_setup_enabled:[35805,"bool",!1,!1]
+     */
+    public static final ABProp AURA_FOCUS_LISTS_SETUP_ENABLED = new ABProp(35805, "false", "false");
+
+    /**
+     * The {@code im_a2ui_reply_quote_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: im_a2ui_reply_quote_enabled:[35806,"bool",!0,!0]
+     */
+    public static final ABProp IM_A2UI_REPLY_QUOTE_ENABLED = new ABProp(35806, "true", "true");
+
+    /**
+     * The {@code wa_native_ads_web_add_media_rollout} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_native_ads_web_add_media_rollout:[35871,"bool",!1,!1]
+     */
+    public static final ABProp WA_NATIVE_ADS_WEB_ADD_MEDIA_ROLLOUT = new ABProp(35871, "false", "false");
+
+    /**
+     * The {@code wa_native_ads_web_add_media_dummy} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_native_ads_web_add_media_dummy:[35872,"bool",!1,!1]
+     */
+    public static final ABProp WA_NATIVE_ADS_WEB_ADD_MEDIA_DUMMY = new ABProp(35872, "false", "false");
+
+    /**
+     * The {@code wa_web_calling_call_user_journey_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_call_user_journey_logging_enabled:[35896,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CALLING_CALL_USER_JOURNEY_LOGGING_ENABLED = new ABProp(35896, "false", "false");
+
+    /**
+     * The {@code channels_quiz_option_reshuffle_notice_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_quiz_option_reshuffle_notice_enabled:[35906,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_QUIZ_OPTION_RESHUFFLE_NOTICE_ENABLED = new ABProp(35906, "false", "false");
+
+    /**
+     * The {@code retry_receipt_new_session_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: retry_receipt_new_session_enabled:[35926,"bool",!1,!0]
+     */
+    public static final ABProp RETRY_RECEIPT_NEW_SESSION_ENABLED = new ABProp(35926, "false", "true");
+
+    /**
+     * The {@code web_voip_audio_playback_use_media_element_output} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_audio_playback_use_media_element_output:[35949,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_AUDIO_PLAYBACK_USE_MEDIA_ELEMENT_OUTPUT = new ABProp(35949, "false", "false");
+
+    /**
+     * The {@code payments_row_upr_buyer_logging} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_row_upr_buyer_logging:[35965,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_ROW_UPR_BUYER_LOGGING = new ABProp(35965, "false", "true");
+
+    /**
+     * The {@code group_history_after_join_sender_prerequisites} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_after_join_sender_prerequisites:[35987,"bool",!0,!0]
+     */
+    public static final ABProp GROUP_HISTORY_AFTER_JOIN_SENDER_PREREQUISITES = new ABProp(35987, "true", "true");
+
+    /**
+     * The {@code channels_question_admin_starring_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_question_admin_starring_enabled:[36006,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_QUESTION_ADMIN_STARRING_ENABLED = new ABProp(36006, "false", "false");
+
+    /**
+     * The {@code wa_web_browser_notifications_popup_guide} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_browser_notifications_popup_guide:[36012,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_BROWSER_NOTIFICATIONS_POPUP_GUIDE = new ABProp(36012, "false", "false");
+
+    /**
+     * The {@code music_on_chats_geogating_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: music_on_chats_geogating_enabled:[36018,"bool",!1,!0]
+     */
+    public static final ABProp MUSIC_ON_CHATS_GEOGATING_ENABLED = new ABProp(36018, "false", "true");
+
+    /**
+     * The {@code ai_hatch_revoke_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_revoke_enabled:[36027,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_REVOKE_ENABLED = new ABProp(36027, "false", "true");
+
+    /**
+     * The {@code payments_upr_bolivia_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_bolivia_enabled:[36028,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_BOLIVIA_ENABLED = new ABProp(36028, "false", "true");
+
+    /**
+     * The {@code br_payments_enhanced_text_message_cta_logging_fix} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_payments_enhanced_text_message_cta_logging_fix:[36049,"bool",!1,!0]
+     */
+    public static final ABProp BR_PAYMENTS_ENHANCED_TEXT_MESSAGE_CTA_LOGGING_FIX = new ABProp(36049, "false", "true");
+
+    /**
+     * The {@code wavoip_large_uvq_model_download_versions} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_large_uvq_model_download_versions:[36054,"string","",""]
+     */
+    public static final ABProp WAVOIP_LARGE_UVQ_MODEL_DOWNLOAD_VERSIONS = new ABProp(36054, "", "");
+
+    /**
+     * The {@code wamedia_large_vsr_model_download_versions} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wamedia_large_vsr_model_download_versions:[36056,"string","",""]
+     */
+    public static final ABProp WAMEDIA_LARGE_VSR_MODEL_DOWNLOAD_VERSIONS = new ABProp(36056, "", "");
+
+    /**
+     * The {@code media_elst_timing_refinement_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_elst_timing_refinement_enabled:[36067,"bool",!1,!0]
+     */
+    public static final ABProp MEDIA_ELST_TIMING_REFINEMENT_ENABLED = new ABProp(36067, "false", "true");
+
+    /**
+     * The {@code guest_calling_call_log_mitigation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: guest_calling_call_log_mitigation_enabled:[36069,"bool",!1,!1]
+     */
+    public static final ABProp GUEST_CALLING_CALL_LOG_MITIGATION_ENABLED = new ABProp(36069, "false", "false");
+
+    /**
+     * The {@code voip_aleg_v1_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: voip_aleg_v1_enabled:[36083,"bool",!1,!1]
+     */
+    public static final ABProp VOIP_ALEG_V1_ENABLED = new ABProp(36083, "false", "false");
+
+    /**
+     * The {@code acp2_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: acp2_enabled:[36091,"bool",!1,!1]
+     */
+    public static final ABProp ACP2_ENABLED = new ABProp(36091, "false", "false");
+
+    /**
+     * The {@code calling_exp_target_sample_ss} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_exp_target_sample_ss:[36094,"bool",!1,!1]
+     */
+    public static final ABProp CALLING_EXP_TARGET_SAMPLE_SS = new ABProp(36094, "false", "false");
+
+    /**
+     * The {@code web_memlab_fixes_backup} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_memlab_fixes_backup:[36105,"bool",!1,!0]
+     */
+    public static final ABProp WEB_MEMLAB_FIXES_BACKUP = new ABProp(36105, "false", "true");
+
+    /**
+     * The {@code wa_web_notifications_modal_timer} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_notifications_modal_timer:[36113,"int",180,180]
+     */
+    public static final ABProp WA_WEB_NOTIFICATIONS_MODAL_TIMER = new ABProp(36113, "180", "180");
+
+    /**
+     * The {@code companion_contact_local_auto_heal_hours} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: companion_contact_local_auto_heal_hours:[36178,"int",0,0]
+     */
+    public static final ABProp COMPANION_CONTACT_LOCAL_AUTO_HEAL_HOURS = new ABProp(36178, "0", "0");
+
+    /**
+     * The {@code web_voip_pin_worker_glue_to_wasm} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_pin_worker_glue_to_wasm:[36184,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_PIN_WORKER_GLUE_TO_WASM = new ABProp(36184, "false", "false");
+
+    /**
+     * The {@code bizai_smb_mx_m2_upsell} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bizai_smb_mx_m2_upsell:[36187,"bool",!1,!0]
+     */
+    public static final ABProp BIZAI_SMB_MX_M2_UPSELL = new ABProp(36187, "false", "true");
+
+    /**
+     * The {@code acp2_futureproof_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: acp2_futureproof_enabled:[36197,"bool",!1,!1]
+     */
+    public static final ABProp ACP2_FUTUREPROOF_ENABLED = new ABProp(36197, "false", "false");
+
+    /**
+     * The {@code biz_ai_web_appointments_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_web_appointments_enabled:[36222,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_WEB_APPOINTMENTS_ENABLED = new ABProp(36222, "false", "false");
+
+    /**
+     * The {@code group_join_validation_questions_setting_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_join_validation_questions_setting_enabled:[36245,"bool",!1,!0]
+     */
+    public static final ABProp GROUP_JOIN_VALIDATION_QUESTIONS_SETTING_ENABLED = new ABProp(36245, "false", "true");
+
+    /**
+     * The {@code ai_unified_response_video_mutation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_unified_response_video_mutation_enabled:[36250,"bool",!1,!1]
+     */
+    public static final ABProp AI_UNIFIED_RESPONSE_VIDEO_MUTATION_ENABLED = new ABProp(36250, "false", "false");
+
+    /**
+     * The {@code ai_search_null_state_convo_starter_gql_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_search_null_state_convo_starter_gql_enabled:[36251,"bool",!1,!1]
+     */
+    public static final ABProp AI_SEARCH_NULL_STATE_CONVO_STARTER_GQL_ENABLED = new ABProp(36251, "false", "false");
+
+    /**
+     * The {@code ai_hatch_activity_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_activity_enabled:[36263,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_ACTIVITY_ENABLED = new ABProp(36263, "false", "false");
+
+    /**
+     * The {@code web_voip_live_caption_probe_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_live_caption_probe_enabled:[36276,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_LIVE_CAPTION_PROBE_ENABLED = new ABProp(36276, "false", "false");
+
+    /**
+     * The {@code web_ai_sticker_emission_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_ai_sticker_emission_enabled:[36294,"bool",!1,!0]
+     */
+    public static final ABProp WEB_AI_STICKER_EMISSION_ENABLED = new ABProp(36294, "false", "true");
+
+    /**
+     * The {@code ai_chat_action_logging_addition_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_chat_action_logging_addition_enabled:[36304,"bool",!1,!1]
+     */
+    public static final ABProp AI_CHAT_ACTION_LOGGING_ADDITION_ENABLED = new ABProp(36304, "false", "false");
+
+    /**
+     * The {@code group_membership_form_setting_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_membership_form_setting_enabled:[36322,"bool",!1,!0]
+     */
+    public static final ABProp GROUP_MEMBERSHIP_FORM_SETTING_ENABLED = new ABProp(36322, "false", "true");
+
+    /**
+     * The {@code br_consumer_payments_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_consumer_payments_web_enabled:[36339,"bool",!1,!1]
+     */
+    public static final ABProp BR_CONSUMER_PAYMENTS_WEB_ENABLED = new ABProp(36339, "false", "false");
+
+    /**
+     * The {@code payments_upr_chile_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_chile_enabled:[36352,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_CHILE_ENABLED = new ABProp(36352, "false", "true");
+
+    /**
+     * The {@code payments_upr_dominican_republic_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_dominican_republic_enabled:[36353,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_DOMINICAN_REPUBLIC_ENABLED = new ABProp(36353, "false", "true");
+
+    /**
+     * The {@code payments_upr_ecuador_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_ecuador_enabled:[36354,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_ECUADOR_ENABLED = new ABProp(36354, "false", "true");
+
+    /**
+     * The {@code payments_upr_honduras_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_honduras_enabled:[36355,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_HONDURAS_ENABLED = new ABProp(36355, "false", "true");
+
+    /**
+     * The {@code payments_upr_nicaragua_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_nicaragua_enabled:[36356,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_NICARAGUA_ENABLED = new ABProp(36356, "false", "true");
+
+    /**
+     * The {@code payments_upr_paraguay_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_paraguay_enabled:[36357,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_PARAGUAY_ENABLED = new ABProp(36357, "false", "true");
+
+    /**
+     * The {@code payments_upr_uruguay_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_uruguay_enabled:[36358,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_URUGUAY_ENABLED = new ABProp(36358, "false", "true");
+
+    /**
+     * The {@code payments_upr_lebanon_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_lebanon_enabled:[36359,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_LEBANON_ENABLED = new ABProp(36359, "false", "true");
+
+    /**
+     * The {@code payments_upr_libya_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_libya_enabled:[36360,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_LIBYA_ENABLED = new ABProp(36360, "false", "true");
+
+    /**
+     * The {@code payments_upr_mali_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_mali_enabled:[36361,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_MALI_ENABLED = new ABProp(36361, "false", "true");
+
+    /**
+     * The {@code rt_sender_v3_hybrid_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: rt_sender_v3_hybrid_mode:[36372,"bool",!1,!1]
+     */
+    public static final ABProp RT_SENDER_V3_HYBRID_MODE = new ABProp(36372, "false", "false");
+
+    /**
+     * The {@code rt_receiver_missing_reporting_token_detection} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: rt_receiver_missing_reporting_token_detection:[36374,"bool",!1,!0]
+     */
+    public static final ABProp RT_RECEIVER_MISSING_REPORTING_TOKEN_DETECTION = new ABProp(36374, "false", "true");
+
+    /**
+     * The {@code channels_question_view_your_responses_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_question_view_your_responses_enabled:[36379,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_QUESTION_VIEW_YOUR_RESPONSES_ENABLED = new ABProp(36379, "false", "false");
+
+    /**
+     * The {@code channels_question_response_like_admin_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_question_response_like_admin_enabled:[36380,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_QUESTION_RESPONSE_LIKE_ADMIN_ENABLED = new ABProp(36380, "false", "false");
+
+    /**
+     * The {@code channels_question_response_like_follower_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_question_response_like_follower_enabled:[36381,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_QUESTION_RESPONSE_LIKE_FOLLOWER_ENABLED = new ABProp(36381, "false", "false");
+
+    /**
+     * The {@code aura_original_quality_media_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_original_quality_media_enabled:[36424,"bool",!1,!1]
+     */
+    public static final ABProp AURA_ORIGINAL_QUALITY_MEDIA_ENABLED = new ABProp(36424, "false", "false");
+
+    /**
+     * The {@code aura_original_quality_media_benefit_active} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_original_quality_media_benefit_active:[36425,"bool",!1,!1]
+     */
+    public static final ABProp AURA_ORIGINAL_QUALITY_MEDIA_BENEFIT_ACTIVE = new ABProp(36425, "false", "false");
+
+    /**
+     * The {@code enable_rx_video_enhance_chat_fullscreen} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_rx_video_enhance_chat_fullscreen:[36428,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_RX_VIDEO_ENHANCE_CHAT_FULLSCREEN = new ABProp(36428, "false", "false");
+
+    /**
+     * The {@code enable_rx_video_enhance_status} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_rx_video_enhance_status:[36429,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_RX_VIDEO_ENHANCE_STATUS = new ABProp(36429, "false", "false");
+
+    /**
+     * The {@code aura_custom_reactions_kill_switch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_custom_reactions_kill_switch:[36449,"bool",!1,!1]
+     */
+    public static final ABProp AURA_CUSTOM_REACTIONS_KILL_SWITCH = new ABProp(36449, "false", "false");
+
+    /**
+     * The {@code auth_reps_consumer_ai_group_block_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: auth_reps_consumer_ai_group_block_enabled:[36453,"bool",!1,!0]
+     */
+    public static final ABProp AUTH_REPS_CONSUMER_AI_GROUP_BLOCK_ENABLED = new ABProp(36453, "false", "true");
+
+    /**
+     * The {@code ai_hatch_approval_notification_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_approval_notification_enabled:[36472,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_APPROVAL_NOTIFICATION_ENABLED = new ABProp(36472, "false", "true");
+
+    /**
+     * The {@code smb_web_customer_management_import_export} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_customer_management_import_export:[36497,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_CUSTOMER_MANAGEMENT_IMPORT_EXPORT = new ABProp(36497, "false", "false");
+
+    /**
+     * The {@code group_history_send_default_on} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_send_default_on:[36498,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_HISTORY_SEND_DEFAULT_ON = new ABProp(36498, "false", "false");
+
+    /**
+     * The {@code group_history_send_once_default_on} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_send_once_default_on:[36499,"bool",!1,!0]
+     */
+    public static final ABProp GROUP_HISTORY_SEND_ONCE_DEFAULT_ON = new ABProp(36499, "false", "true");
+
+    /**
+     * The {@code group_history_send_admin_set_default_on} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_send_admin_set_default_on:[36500,"bool",!1,!0]
+     */
+    public static final ABProp GROUP_HISTORY_SEND_ADMIN_SET_DEFAULT_ON = new ABProp(36500, "false", "true");
+
+    /**
+     * The {@code group_history_per_group_toggle_md_sync} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_per_group_toggle_md_sync:[36501,"bool",!1,!0]
+     */
+    public static final ABProp GROUP_HISTORY_PER_GROUP_TOGGLE_MD_SYNC = new ABProp(36501, "false", "true");
+
+    /**
+     * The {@code rx_video_enhance_sharpen_strength_x1000} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: rx_video_enhance_sharpen_strength_x1000:[36510,"int",0,0]
+     */
+    public static final ABProp RX_VIDEO_ENHANCE_SHARPEN_STRENGTH_X1000 = new ABProp(36510, "0", "0");
+
+    /**
+     * The {@code rx_video_enhance_max_short_edge_px} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: rx_video_enhance_max_short_edge_px:[36517,"int",0,0]
+     */
+    public static final ABProp RX_VIDEO_ENHANCE_MAX_SHORT_EDGE_PX = new ABProp(36517, "0", "0");
+
+    /**
+     * The {@code wa_force_fail_meta_one_smb_eligibility} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_force_fail_meta_one_smb_eligibility:[36521,"bool",!1,!0]
+     */
+    public static final ABProp WA_FORCE_FAIL_META_ONE_SMB_ELIGIBILITY = new ABProp(36521, "false", "true");
+
+    /**
+     * The {@code bug_reporting_request_call_peer_log} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: bug_reporting_request_call_peer_log:[36539,"bool",!1,!0]
+     */
+    public static final ABProp BUG_REPORTING_REQUEST_CALL_PEER_LOG = new ABProp(36539, "false", "true");
+
+    /**
+     * The {@code enable_web_voip_webtransport_fast_setup} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_webtransport_fast_setup:[36550,"bool",!1,!0]
+     */
+    public static final ABProp ENABLE_WEB_VOIP_WEBTRANSPORT_FAST_SETUP = new ABProp(36550, "false", "true");
+
+    /**
+     * The {@code music_on_chats_artwork_pixel_side_size} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: music_on_chats_artwork_pixel_side_size:[36559,"int",256,256]
+     */
+    public static final ABProp MUSIC_ON_CHATS_ARTWORK_PIXEL_SIDE_SIZE = new ABProp(36559, "256", "256");
+
+    /**
+     * The {@code wa_hybrid_collect_new_memory_metrics} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_hybrid_collect_new_memory_metrics:[36574,"bool",!1,!1]
+     */
+    public static final ABProp WA_HYBRID_COLLECT_NEW_MEMORY_METRICS = new ABProp(36574, "false", "false");
+
+    /**
+     * The {@code smb_web_customer_management_custom_fields} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_customer_management_custom_fields:[36576,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_CUSTOMER_MANAGEMENT_CUSTOM_FIELDS = new ABProp(36576, "false", "false");
+
+    /**
+     * The {@code scheduled_messages_smart_defaults} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: scheduled_messages_smart_defaults:[36583,"bool",!1,!0]
+     */
+    public static final ABProp SCHEDULED_MESSAGES_SMART_DEFAULTS = new ABProp(36583, "false", "true");
+
+    /**
+     * The {@code sound_stickers_consumption_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sound_stickers_consumption_enabled:[36628,"bool",!1,!1]
+     */
+    public static final ABProp SOUND_STICKERS_CONSUMPTION_ENABLED = new ABProp(36628, "false", "false");
+
+    /**
+     * The {@code sound_stickers_creation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sound_stickers_creation_enabled:[36629,"bool",!1,!1]
+     */
+    public static final ABProp SOUND_STICKERS_CREATION_ENABLED = new ABProp(36629, "false", "false");
+
+    /**
+     * The {@code sound_stickers_audio_playing_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sound_stickers_audio_playing_enabled:[36630,"bool",!1,!1]
+     */
+    public static final ABProp SOUND_STICKERS_AUDIO_PLAYING_ENABLED = new ABProp(36630, "false", "false");
+
+    /**
+     * The {@code inbox_dim_muted_chats} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: inbox_dim_muted_chats:[36646,"bool",!1,!1]
+     */
+    public static final ABProp INBOX_DIM_MUTED_CHATS = new ABProp(36646, "false", "false");
+
+    /**
+     * The {@code wa_webtp_print_pdf_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_webtp_print_pdf_enabled:[36716,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEBTP_PRINT_PDF_ENABLED = new ABProp(36716, "false", "true");
+
+    /**
+     * The {@code ai_meta_ai_thread_rendering_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_meta_ai_thread_rendering_enabled:[36759,"bool",!1,!1]
+     */
+    public static final ABProp AI_META_AI_THREAD_RENDERING_ENABLED = new ABProp(36759, "false", "false");
+
+    /**
+     * The {@code acp2_group_chats_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: acp2_group_chats_enabled:[36763,"bool",!1,!1]
+     */
+    public static final ABProp ACP2_GROUP_CHATS_ENABLED = new ABProp(36763, "false", "false");
+
+    /**
+     * The {@code payments_receipt_and_state_copy_pix_key_p2p} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_receipt_and_state_copy_pix_key_p2p:[36791,"bool",!1,!1]
+     */
+    public static final ABProp PAYMENTS_RECEIPT_AND_STATE_COPY_PIX_KEY_P2P = new ABProp(36791, "false", "false");
+
+    /**
+     * The {@code payments_receipt_and_state_copy_pix_key_p2m} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_receipt_and_state_copy_pix_key_p2m:[36796,"bool",!1,!1]
+     */
+    public static final ABProp PAYMENTS_RECEIPT_AND_STATE_COPY_PIX_KEY_P2M = new ABProp(36796, "false", "false");
+
+    /**
+     * The {@code web_status_likes_poster_counter_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_likes_poster_counter_enabled:[36801,"bool",!1,!0]
+     */
+    public static final ABProp WEB_STATUS_LIKES_POSTER_COUNTER_ENABLED = new ABProp(36801, "false", "true");
+
+    /**
+     * The {@code web_voip_relay_setup_yield_ipv4_first} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_relay_setup_yield_ipv4_first:[36803,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_RELAY_SETUP_YIELD_IPV4_FIRST = new ABProp(36803, "false", "false");
+
+    /**
+     * The {@code web_voip_low_core_ipv6_relay_delay_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_low_core_ipv6_relay_delay_ms:[36804,"int",0,0]
+     */
+    public static final ABProp WEB_VOIP_LOW_CORE_IPV6_RELAY_DELAY_MS = new ABProp(36804, "0", "0");
+
+    /**
+     * The {@code web_voip_call_end_teardown_yield} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_call_end_teardown_yield:[36805,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_CALL_END_TEARDOWN_YIELD = new ABProp(36805, "false", "false");
+
+    /**
+     * The {@code ai_meta_ai_thread_inbox_filter_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_meta_ai_thread_inbox_filter_enabled:[36806,"bool",!1,!1]
+     */
+    public static final ABProp AI_META_AI_THREAD_INBOX_FILTER_ENABLED = new ABProp(36806, "false", "false");
+
+    /**
+     * The {@code payments_receipt_and_state_copy_pix_code_p2m} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_receipt_and_state_copy_pix_code_p2m:[36811,"bool",!1,!1]
+     */
+    public static final ABProp PAYMENTS_RECEIPT_AND_STATE_COPY_PIX_CODE_P2M = new ABProp(36811, "false", "false");
+
+    /**
+     * The {@code p2p_pills_contact_share_sender_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: p2p_pills_contact_share_sender_enabled:[36837,"bool",!1,!1]
+     */
+    public static final ABProp P2P_PILLS_CONTACT_SHARE_SENDER_ENABLED = new ABProp(36837, "false", "false");
+
+    /**
+     * The {@code p2p_pills_contact_share_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: p2p_pills_contact_share_receiver_enabled:[36838,"bool",!1,!1]
+     */
+    public static final ABProp P2P_PILLS_CONTACT_SHARE_RECEIVER_ENABLED = new ABProp(36838, "false", "false");
+
+    /**
+     * The {@code enable_1on1_call_transfer_entry_point} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_1on1_call_transfer_entry_point:[36841,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_1ON1_CALL_TRANSFER_ENTRY_POINT = new ABProp(36841, "false", "false");
+
+    /**
+     * The {@code enable_call_transfer_auto_switch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_call_transfer_auto_switch:[36842,"bool",!0,!0]
+     */
+    public static final ABProp ENABLE_CALL_TRANSFER_AUTO_SWITCH = new ABProp(36842, "true", "true");
+
+    /**
+     * The {@code enable_call_transfer_log_consolidation} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_call_transfer_log_consolidation:[36843,"bool",!0,!0]
+     */
+    public static final ABProp ENABLE_CALL_TRANSFER_LOG_CONSOLIDATION = new ABProp(36843, "true", "true");
+
+    /**
+     * The {@code lists_smb_web_m2_enabled2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: lists_smb_web_m2_enabled2:[36854,"bool",!1,!0]
+     */
+    public static final ABProp LISTS_SMB_WEB_M2_ENABLED2 = new ABProp(36854, "false", "true");
+
+    /**
+     * The {@code biz_ai_upr_indonesia_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_upr_indonesia_enabled:[36868,"bool",!1,!0]
+     */
+    public static final ABProp BIZ_AI_UPR_INDONESIA_ENABLED = new ABProp(36868, "false", "true");
+
+    /**
+     * The {@code biz_ai_upr_id_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_upr_id_enabled:[36878,"bool",!1,!0]
+     */
+    public static final ABProp BIZ_AI_UPR_ID_ENABLED = new ABProp(36878, "false", "true");
+
+    /**
+     * The {@code ctwa_web_native_ads_catalog_media_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_catalog_media_enabled:[36910,"bool",!1,!0]
+     */
+    public static final ABProp CTWA_WEB_NATIVE_ADS_CATALOG_MEDIA_ENABLED = new ABProp(36910, "false", "true");
+
+    /**
+     * The {@code web_call_push_notification_require_interaction} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_call_push_notification_require_interaction:[36911,"bool",!1,!0]
+     */
+    public static final ABProp WEB_CALL_PUSH_NOTIFICATION_REQUIRE_INTERACTION = new ABProp(36911, "false", "true");
+
+    /**
+     * The {@code web_voip_call_push_notification_clear_timeout_sec} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_call_push_notification_clear_timeout_sec:[36913,"int",60,60]
+     */
+    public static final ABProp WEB_VOIP_CALL_PUSH_NOTIFICATION_CLEAR_TIMEOUT_SEC = new ABProp(36913, "60", "60");
+
+    /**
+     * The {@code ctwa_web_native_ads_catalog_media_enabled_dummy} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_catalog_media_enabled_dummy:[36916,"bool",!1,!0]
+     */
+    public static final ABProp CTWA_WEB_NATIVE_ADS_CATALOG_MEDIA_ENABLED_DUMMY = new ABProp(36916, "false", "true");
+
+    /**
+     * The {@code group_membership_form_max_questions} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_membership_form_max_questions:[36921,"int",3,3]
+     */
+    public static final ABProp GROUP_MEMBERSHIP_FORM_MAX_QUESTIONS = new ABProp(36921, "3", "3");
+
+    /**
+     * The {@code group_membership_form_join_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_membership_form_join_enabled:[36941,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_MEMBERSHIP_FORM_JOIN_ENABLED = new ABProp(36941, "false", "false");
+
+    /**
+     * The {@code channels_quiz_option_reshuffle_enabled_no_exposure} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_quiz_option_reshuffle_enabled_no_exposure:[36956,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_QUIZ_OPTION_RESHUFFLE_ENABLED_NO_EXPOSURE = new ABProp(36956, "false", "false");
+
+    /**
+     * The {@code wa_web_send_hd_photo} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_send_hd_photo:[36998,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_SEND_HD_PHOTO = new ABProp(36998, "false", "true");
+
+    /**
+     * The {@code wa_web_show_hd_video} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_show_hd_video:[36999,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_SHOW_HD_VIDEO = new ABProp(36999, "false", "true");
+
+    /**
+     * The {@code wa_web_send_hd_video} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_send_hd_video:[37000,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_SEND_HD_VIDEO = new ABProp(37000, "false", "true");
+
+    /**
+     * The {@code wa_web_show_hevc_video} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_show_hevc_video:[37001,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_SHOW_HEVC_VIDEO = new ABProp(37001, "false", "true");
+
+    /**
+     * The {@code wa_web_send_hevc_video} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_send_hevc_video:[37002,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_SEND_HEVC_VIDEO = new ABProp(37002, "false", "true");
+
+    /**
+     * The {@code wa_web_show_motion_photo} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_show_motion_photo:[37003,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_SHOW_MOTION_PHOTO = new ABProp(37003, "false", "true");
+
+    /**
+     * The {@code wa_web_send_motion_photo} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_send_motion_photo:[37004,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_SEND_MOTION_PHOTO = new ABProp(37004, "false", "true");
+
+    /**
+     * The {@code ai_hatch_space_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_space_enabled:[37054,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_SPACE_ENABLED = new ABProp(37054, "false", "false");
+
+    /**
+     * The {@code ai_rich_response_content_types_logging_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_content_types_logging_mode:[37056,"int",0,1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_CONTENT_TYPES_LOGGING_MODE = new ABProp(37056, "0", "1");
+
+    /**
+     * The {@code web_voip_dtls_cert_cache_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_dtls_cert_cache_mode:[37058,"int",0,0]
+     */
+    public static final ABProp WEB_VOIP_DTLS_CERT_CACHE_MODE = new ABProp(37058, "0", "0");
+
+    /**
+     * The {@code wa_thumbnail_gen_in_worker_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_thumbnail_gen_in_worker_enabled:[37062,"bool",!1,!1]
+     */
+    public static final ABProp WA_THUMBNAIL_GEN_IN_WORKER_ENABLED = new ABProp(37062, "false", "false");
+
+    /**
+     * The {@code br_payments_add_pix_key_message_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_payments_add_pix_key_message_enabled:[37076,"bool",!1,!0]
+     */
+    public static final ABProp BR_PAYMENTS_ADD_PIX_KEY_MESSAGE_ENABLED = new ABProp(37076, "false", "true");
+
+    /**
+     * The {@code wa_web_voip_speaker_menu_split} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_voip_speaker_menu_split:[37084,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_VOIP_SPEAKER_MENU_SPLIT = new ABProp(37084, "false", "false");
+
+    /**
+     * The {@code wa_web_voip_device_menu_animation_stagger_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_voip_device_menu_animation_stagger_ms:[37085,"int",96,96]
+     */
+    public static final ABProp WA_WEB_VOIP_DEVICE_MENU_ANIMATION_STAGGER_MS = new ABProp(37085, "96", "96");
+
+    /**
+     * The {@code wa_web_calling_settings_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_settings_mode:[37116,"int",0,0]
+     */
+    public static final ABProp WA_WEB_CALLING_SETTINGS_MODE = new ABProp(37116, "0", "0");
+
+    /**
+     * The {@code wa_web_voip_mic_health_compact_affordance} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_voip_mic_health_compact_affordance:[37121,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_VOIP_MIC_HEALTH_COMPACT_AFFORDANCE = new ABProp(37121, "false", "false");
+
+    /**
+     * The {@code channels_directory_flat_categories_list_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_directory_flat_categories_list_enabled:[37126,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_DIRECTORY_FLAT_CATEGORIES_LIST_ENABLED = new ABProp(37126, "false", "false");
+
+    /**
+     * The {@code win_hybrid_eager_device_watching} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_eager_device_watching:[37128,"bool",!1,!0]
+     */
+    public static final ABProp WIN_HYBRID_EAGER_DEVICE_WATCHING = new ABProp(37128, "false", "true");
+
+    /**
+     * The {@code aura_stickers_suggestions_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_stickers_suggestions_enabled:[37137,"bool",!1,!1]
+     */
+    public static final ABProp AURA_STICKERS_SUGGESTIONS_ENABLED = new ABProp(37137, "false", "false");
+
+    /**
+     * The {@code wa_web_voip_audio_device_list_dedupe} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_voip_audio_device_list_dedupe:[37140,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_VOIP_AUDIO_DEVICE_LIST_DEDUPE = new ABProp(37140, "false", "false");
+
+    /**
+     * The {@code group_membership_form_question_max_length} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_membership_form_question_max_length:[37163,"int",200,200]
+     */
+    public static final ABProp GROUP_MEMBERSHIP_FORM_QUESTION_MAX_LENGTH = new ABProp(37163, "200", "200");
+
+    /**
+     * The {@code contact_manager_mvp_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: contact_manager_mvp_enabled:[37166,"bool",!1,!1]
+     */
+    public static final ABProp CONTACT_MANAGER_MVP_ENABLED = new ABProp(37166, "false", "false");
+
+    /**
+     * The {@code web_voip_adaptive_sctp_prewarm_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_adaptive_sctp_prewarm_v2:[37167,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_ADAPTIVE_SCTP_PREWARM_V2 = new ABProp(37167, "false", "false");
+
+    /**
+     * The {@code wa_navchain_context_resolution_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_navchain_context_resolution_enabled:[37182,"bool",!1,!1]
+     */
+    public static final ABProp WA_NAVCHAIN_CONTEXT_RESOLUTION_ENABLED = new ABProp(37182, "false", "false");
+
+    /**
+     * The {@code pre_call_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pre_call_logging_enabled:[37184,"bool",!1,!1]
+     */
+    public static final ABProp PRE_CALL_LOGGING_ENABLED = new ABProp(37184, "false", "false");
+
+    /**
+     * The {@code ctwa_3pd_aggregated_label_logging_allowed} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_3pd_aggregated_label_logging_allowed:[37185,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_3PD_AGGREGATED_LABEL_LOGGING_ALLOWED = new ABProp(37185, "false", "false");
+
+    /**
+     * The {@code ctwa_3pd_per_customer_data_sharing_always_shown} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_3pd_per_customer_data_sharing_always_shown:[37186,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_3PD_PER_CUSTOMER_DATA_SHARING_ALWAYS_SHOWN = new ABProp(37186, "false", "false");
+
+    /**
+     * The {@code ctwa_3pd_data_sharing_after_first_biz_reply} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_3pd_data_sharing_after_first_biz_reply:[37187,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_3PD_DATA_SHARING_AFTER_FIRST_BIZ_REPLY = new ABProp(37187, "false", "false");
+
+    /**
+     * The {@code status_archive_refetch_old_music_artwork_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_archive_refetch_old_music_artwork_enabled:[37213,"bool",!1,!1]
+     */
+    public static final ABProp STATUS_ARCHIVE_REFETCH_OLD_MUSIC_ARTWORK_ENABLED = new ABProp(37213, "false", "false");
+
+    /**
+     * The {@code ai_hatch_signup_trusted_hosts} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_signup_trusted_hosts:[37222,"string","agent.meta.ai","agent.meta.ai"]
+     */
+    public static final ABProp AI_HATCH_SIGNUP_TRUSTED_HOSTS = new ABProp(37222, "agent.meta.ai", "agent.meta.ai");
+
+    /**
+     * The {@code ai_hatch_ideas_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_ideas_enabled:[37223,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_IDEAS_ENABLED = new ABProp(37223, "false", "false");
+
+    /**
+     * The {@code ai_hatch_mweb_signup_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_mweb_signup_enabled:[37224,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_MWEB_SIGNUP_ENABLED = new ABProp(37224, "false", "true");
+
+    /**
+     * The {@code ai_hatch_connectors_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_connectors_enabled:[37227,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_CONNECTORS_ENABLED = new ABProp(37227, "false", "false");
+
+    /**
+     * The {@code document_format_verification_mime_exclusions} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: document_format_verification_mime_exclusions:[37235,"string","",""]
+     */
+    public static final ABProp DOCUMENT_FORMAT_VERIFICATION_MIME_EXCLUSIONS = new ABProp(37235, "", "");
+
+    /**
+     * The {@code document_format_verification_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: document_format_verification_enabled:[37236,"bool",!1,!0]
+     */
+    public static final ABProp DOCUMENT_FORMAT_VERIFICATION_ENABLED = new ABProp(37236, "false", "true");
+
+    /**
+     * The {@code ai_hatch_subscription_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_subscription_ui_enabled:[37238,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_SUBSCRIPTION_UI_ENABLED = new ABProp(37238, "false", "true");
+
+    /**
+     * The {@code ai_hatch_media_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_media_enabled:[37240,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_MEDIA_ENABLED = new ABProp(37240, "false", "true");
+
+    /**
+     * The {@code ks_pdf_strict_validation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ks_pdf_strict_validation_enabled:[37251,"bool",!1,!0]
+     */
+    public static final ABProp KS_PDF_STRICT_VALIDATION_ENABLED = new ABProp(37251, "false", "true");
+
+    /**
+     * The {@code biz_ai_upr_countries} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_upr_countries:[37272,"string","","ID"]
+     */
+    public static final ABProp BIZ_AI_UPR_COUNTRIES = new ABProp(37272, "", "ID");
+
+    /**
+     * The {@code web_voip_av_sync_strict_fifo_drain} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_av_sync_strict_fifo_drain:[37275,"bool",!1,!0]
+     */
+    public static final ABProp WEB_VOIP_AV_SYNC_STRICT_FIFO_DRAIN = new ABProp(37275, "false", "true");
+
+    /**
+     * The {@code web_voip_video_drop_out_of_order_frames} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_video_drop_out_of_order_frames:[37276,"bool",!1,!0]
+     */
+    public static final ABProp WEB_VOIP_VIDEO_DROP_OUT_OF_ORDER_FRAMES = new ABProp(37276, "false", "true");
+
+    /**
+     * The {@code server_sent_invites_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: server_sent_invites_web_enabled:[37278,"int",0,0]
+     */
+    public static final ABProp SERVER_SENT_INVITES_WEB_ENABLED = new ABProp(37278, "0", "0");
+
+    /**
+     * The {@code wa_web_calling_calls_tab_notifications_off_banner_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_calls_tab_notifications_off_banner_enabled:[37282,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_CALLING_CALLS_TAB_NOTIFICATIONS_OFF_BANNER_ENABLED = new ABProp(37282, "false", "true");
+
+    /**
+     * The {@code web_email_invites_server_send_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_email_invites_server_send_enabled:[37284,"bool",!1,!1]
+     */
+    public static final ABProp WEB_EMAIL_INVITES_SERVER_SEND_ENABLED = new ABProp(37284, "false", "false");
+
+    /**
+     * The {@code web_message_list_skip_noop_scroll_anchor} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_message_list_skip_noop_scroll_anchor:[37294,"bool",!1,!0]
+     */
+    public static final ABProp WEB_MESSAGE_LIST_SKIP_NOOP_SCROLL_ANCHOR = new ABProp(37294, "false", "true");
+
+    /**
+     * The {@code wa_native_ads_web_advertise_badge_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_native_ads_web_advertise_badge_enabled:[37295,"bool",!1,!1]
+     */
+    public static final ABProp WA_NATIVE_ADS_WEB_ADVERTISE_BADGE_ENABLED = new ABProp(37295, "false", "false");
+
+    /**
+     * The {@code wa_native_ads_web_advertise_badge_dummy_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_native_ads_web_advertise_badge_dummy_enabled:[37296,"bool",!1,!1]
+     */
+    public static final ABProp WA_NATIVE_ADS_WEB_ADVERTISE_BADGE_DUMMY_ENABLED = new ABProp(37296, "false", "false");
+
+    /**
+     * The {@code channels_invite_link_preview_reliability_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_invite_link_preview_reliability_enabled:[37302,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_INVITE_LINK_PREVIEW_RELIABILITY_ENABLED = new ABProp(37302, "false", "false");
+
+    /**
+     * The {@code call_screening_caller_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_screening_caller_version:[37323,"int",0,0]
+     */
+    public static final ABProp CALL_SCREENING_CALLER_VERSION = new ABProp(37323, "0", "0");
+
+    /**
+     * The {@code call_screening_callee_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_screening_callee_version:[37337,"int",0,0]
+     */
+    public static final ABProp CALL_SCREENING_CALLEE_VERSION = new ABProp(37337, "0", "0");
+
+    /**
+     * The {@code pinned_messages_remove_30_day_pins} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pinned_messages_remove_30_day_pins:[37344,"bool",!1,!0]
+     */
+    public static final ABProp PINNED_MESSAGES_REMOVE_30_DAY_PINS = new ABProp(37344, "false", "true");
+
+    /**
+     * The {@code wa_web_enable_test_notification} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_enable_test_notification:[37356,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_ENABLE_TEST_NOTIFICATION = new ABProp(37356, "false", "false");
+
+    /**
+     * The {@code aura_stickers_suggestions_overlay_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_stickers_suggestions_overlay_enabled:[37370,"bool",!1,!1]
+     */
+    public static final ABProp AURA_STICKERS_SUGGESTIONS_OVERLAY_ENABLED = new ABProp(37370, "false", "false");
+
+    /**
+     * The {@code wa_media_ptt_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_ptt_experience_id:[37376,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_PTT_EXPERIENCE_ID = new ABProp(37376, "0", "0");
+
+    /**
+     * The {@code wa_media_audio_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_audio_experience_id:[37379,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_AUDIO_EXPERIENCE_ID = new ABProp(37379, "0", "0");
+
+    /**
+     * The {@code channel_status_admin_insights_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channel_status_admin_insights_enabled:[37381,"bool",!1,!1]
+     */
+    public static final ABProp CHANNEL_STATUS_ADMIN_INSIGHTS_ENABLED = new ABProp(37381, "false", "false");
+
+    /**
+     * The {@code wa_media_url_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_url_experience_id:[37383,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_URL_EXPERIENCE_ID = new ABProp(37383, "0", "0");
+
+    /**
+     * The {@code wa_media_reaction_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_reaction_experience_id:[37384,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_REACTION_EXPERIENCE_ID = new ABProp(37384, "0", "0");
+
+    /**
+     * The {@code wa_media_chat_ptt_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_chat_ptt_experience_id:[37385,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHAT_PTT_EXPERIENCE_ID = new ABProp(37385, "0", "0");
+
+    /**
+     * The {@code wa_media_chat_audio_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_chat_audio_experience_id:[37386,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHAT_AUDIO_EXPERIENCE_ID = new ABProp(37386, "0", "0");
+
+    /**
+     * The {@code wa_media_chat_url_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_chat_url_experience_id:[37387,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHAT_URL_EXPERIENCE_ID = new ABProp(37387, "0", "0");
+
+    /**
+     * The {@code wa_media_chat_reaction_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_chat_reaction_experience_id:[37388,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHAT_REACTION_EXPERIENCE_ID = new ABProp(37388, "0", "0");
+
+    /**
+     * The {@code wa_media_status_reaction_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_status_reaction_experience_id:[37389,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_STATUS_REACTION_EXPERIENCE_ID = new ABProp(37389, "0", "0");
+
+    /**
+     * The {@code wa_media_status_url_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_status_url_experience_id:[37390,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_STATUS_URL_EXPERIENCE_ID = new ABProp(37390, "0", "0");
+
+    /**
+     * The {@code wa_media_status_audio_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_status_audio_experience_id:[37391,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_STATUS_AUDIO_EXPERIENCE_ID = new ABProp(37391, "0", "0");
+
+    /**
+     * The {@code wa_media_status_ptt_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_status_ptt_experience_id:[37392,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_STATUS_PTT_EXPERIENCE_ID = new ABProp(37392, "0", "0");
+
+    /**
+     * The {@code wa_media_channel_url_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_channel_url_experience_id:[37393,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHANNEL_URL_EXPERIENCE_ID = new ABProp(37393, "0", "0");
+
+    /**
+     * The {@code wa_media_channel_audio_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_channel_audio_experience_id:[37394,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHANNEL_AUDIO_EXPERIENCE_ID = new ABProp(37394, "0", "0");
+
+    /**
+     * The {@code wa_media_channel_ptt_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_channel_ptt_experience_id:[37395,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHANNEL_PTT_EXPERIENCE_ID = new ABProp(37395, "0", "0");
+
+    /**
+     * The {@code wa_media_channel_reaction_experience_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_media_channel_reaction_experience_id:[37396,"int",0,0]
+     */
+    public static final ABProp WA_MEDIA_CHANNEL_REACTION_EXPERIENCE_ID = new ABProp(37396, "0", "0");
+
+    /**
+     * The {@code aura_stickers_suggestions_weight} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_stickers_suggestions_weight:[37398,"float",2,2]
+     */
+    public static final ABProp AURA_STICKERS_SUGGESTIONS_WEIGHT = new ABProp(37398, "2", "2");
+
+    /**
+     * The {@code web_voip_browser_mute_toast_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_browser_mute_toast_enabled:[37450,"bool",!0,!0]
+     */
+    public static final ABProp WEB_VOIP_BROWSER_MUTE_TOAST_ENABLED = new ABProp(37450, "true", "true");
+
+    /**
+     * The {@code fmx_manage_messages_simplified_logging_symmetry_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: fmx_manage_messages_simplified_logging_symmetry_enabled:[37451,"bool",!0,!0]
+     */
+    public static final ABProp FMX_MANAGE_MESSAGES_SIMPLIFIED_LOGGING_SYMMETRY_ENABLED = new ABProp(37451, "true", "true");
+
+    /**
+     * The {@code enable_syncd_write_coex_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_syncd_write_coex_v2:[37465,"bool",!1,!0]
+     */
+    public static final ABProp ENABLE_SYNCD_WRITE_COEX_V2 = new ABProp(37465, "false", "true");
+
+    /**
+     * The {@code ai_hatch_upsell_in_agents_screen_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_upsell_in_agents_screen_enabled:[37476,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_UPSELL_IN_AGENTS_SCREEN_ENABLED = new ABProp(37476, "false", "true");
+
+    /**
+     * The {@code wa_web_meta_one_dev} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_meta_one_dev:[37481,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_META_ONE_DEV = new ABProp(37481, "false", "false");
+
+    /**
+     * The {@code web_voip_pthread_hardening_level} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_pthread_hardening_level:[37490,"int",0,0]
+     */
+    public static final ABProp WEB_VOIP_PTHREAD_HARDENING_LEVEL = new ABProp(37490, "0", "0");
+
+    /**
+     * The {@code ks_ogg_opus_strict_validation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ks_ogg_opus_strict_validation_enabled:[37509,"bool",!1,!0]
+     */
+    public static final ABProp KS_OGG_OPUS_STRICT_VALIDATION_ENABLED = new ABProp(37509, "false", "true");
+
+    /**
+     * The {@code ai_hatch_identity_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_identity_enabled:[37588,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_IDENTITY_ENABLED = new ABProp(37588, "false", "true");
+
+    /**
+     * The {@code aura_focus_lists_kill_switch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_focus_lists_kill_switch:[37611,"bool",!1,!1]
+     */
+    public static final ABProp AURA_FOCUS_LISTS_KILL_SWITCH = new ABProp(37611, "false", "false");
+
+    /**
+     * The {@code wa_subs_cancel_anytime_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_subs_cancel_anytime_enabled:[37615,"bool",!1,!1]
+     */
+    public static final ABProp WA_SUBS_CANCEL_ANYTIME_ENABLED = new ABProp(37615, "false", "false");
+
+    /**
+     * The {@code wa_subs_try_for_zero_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_subs_try_for_zero_enabled:[37616,"bool",!1,!1]
+     */
+    public static final ABProp WA_SUBS_TRY_FOR_ZERO_ENABLED = new ABProp(37616, "false", "false");
+
+    /**
+     * The {@code wa_subs_benefit_loss_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_subs_benefit_loss_enabled:[37617,"bool",!1,!1]
+     */
+    public static final ABProp WA_SUBS_BENEFIT_LOSS_ENABLED = new ABProp(37617, "false", "false");
+
+    /**
+     * The {@code sticker_non_square_rendering_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sticker_non_square_rendering_enabled:[37618,"bool",!1,!0]
+     */
+    public static final ABProp STICKER_NON_SQUARE_RENDERING_ENABLED = new ABProp(37618, "false", "true");
+
+    /**
+     * The {@code server_sent_invites_for_groups_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: server_sent_invites_for_groups_web_enabled:[37630,"int",0,0]
+     */
+    public static final ABProp SERVER_SENT_INVITES_FOR_GROUPS_WEB_ENABLED = new ABProp(37630, "0", "0");
+
+    /**
+     * The {@code payments_receipt_and_state_copy_pix_code_p2p} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_receipt_and_state_copy_pix_code_p2p:[37638,"bool",!1,!1]
+     */
+    public static final ABProp PAYMENTS_RECEIPT_AND_STATE_COPY_PIX_CODE_P2P = new ABProp(37638, "false", "false");
+
+    /**
+     * The {@code ai_hatch_3p_bot_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_3p_bot_enabled:[37639,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_3P_BOT_ENABLED = new ABProp(37639, "false", "false");
+
+    /**
+     * The {@code document_format_verification_enforcement_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: document_format_verification_enforcement_enabled:[37650,"bool",!1,!0]
+     */
+    public static final ABProp DOCUMENT_FORMAT_VERIFICATION_ENFORCEMENT_ENABLED = new ABProp(37650, "false", "true");
+
+    /**
+     * The {@code ai_hatch_upsell_in_agents_screen_variant} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_upsell_in_agents_screen_variant:[37665,"int",0,0]
+     */
+    public static final ABProp AI_HATCH_UPSELL_IN_AGENTS_SCREEN_VARIANT = new ABProp(37665, "0", "0");
+
+    /**
+     * The {@code payments_receipt_and_state_details_kill_switch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_receipt_and_state_details_kill_switch:[37686,"bool",!1,!1]
+     */
+    public static final ABProp PAYMENTS_RECEIPT_AND_STATE_DETAILS_KILL_SWITCH = new ABProp(37686, "false", "false");
+
+    /**
+     * The {@code wa_web_search_highlight_offset_normalization_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_search_highlight_offset_normalization_enabled:[37690,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SEARCH_HIGHLIGHT_OFFSET_NORMALIZATION_ENABLED = new ABProp(37690, "false", "false");
+
+    /**
+     * The {@code poll_creator_edit_option_removal_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_creator_edit_option_removal_enabled:[37731,"bool",!1,!1]
+     */
+    public static final ABProp POLL_CREATOR_EDIT_OPTION_REMOVAL_ENABLED = new ABProp(37731, "false", "false");
+
+    /**
+     * The {@code poll_creator_remove_added_option_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_creator_remove_added_option_enabled:[37732,"bool",!1,!1]
+     */
+    public static final ABProp POLL_CREATOR_REMOVE_ADDED_OPTION_ENABLED = new ABProp(37732, "false", "false");
+
+    /**
+     * The {@code poll_participant_remove_added_option_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_participant_remove_added_option_enabled:[37734,"bool",!1,!1]
+     */
+    public static final ABProp POLL_PARTICIPANT_REMOVE_ADDED_OPTION_ENABLED = new ABProp(37734, "false", "false");
+
+    /**
+     * The {@code thread_interactions_falco_native_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: thread_interactions_falco_native_logging_enabled:[37737,"bool",!1,!0]
+     */
+    public static final ABProp THREAD_INTERACTIONS_FALCO_NATIVE_LOGGING_ENABLED = new ABProp(37737, "false", "true");
+
+    /**
+     * The {@code smb_business_broadcast_pro_min_audience_recipients} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_business_broadcast_pro_min_audience_recipients:[37761,"int",100,5]
+     */
+    public static final ABProp SMB_BUSINESS_BROADCAST_PRO_MIN_AUDIENCE_RECIPIENTS = new ABProp(37761, "100", "5");
+
+    /**
+     * The {@code ai_pdfn_nux_ai_group_muse_initiator_notice_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_pdfn_nux_ai_group_muse_initiator_notice_id:[37762,"string"," "," "]
+     */
+    public static final ABProp AI_PDFN_NUX_AI_GROUP_MUSE_INITIATOR_NOTICE_ID = new ABProp(37762, " ", " ");
+
+    /**
+     * The {@code ai_pdfn_nux_ai_group_muse_non_initiator_notice_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_pdfn_nux_ai_group_muse_non_initiator_notice_id:[37763,"string"," "," "]
+     */
+    public static final ABProp AI_PDFN_NUX_AI_GROUP_MUSE_NON_INITIATOR_NOTICE_ID = new ABProp(37763, " ", " ");
+
+    /**
+     * The {@code ai_standard_bot_profile_group_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_standard_bot_profile_group_enabled:[37766,"bool",!1,!1]
+     */
+    public static final ABProp AI_STANDARD_BOT_PROFILE_GROUP_ENABLED = new ABProp(37766, "false", "false");
+
+    /**
+     * The {@code ai_hatch_3p_bot_group_add_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_3p_bot_group_add_enabled:[37767,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_3P_BOT_GROUP_ADD_ENABLED = new ABProp(37767, "false", "false");
+
+    /**
+     * The {@code overscroll_logo_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: overscroll_logo_enabled:[37770,"bool",!1,!1]
+     */
+    public static final ABProp OVERSCROLL_LOGO_ENABLED = new ABProp(37770, "false", "false");
+
+    /**
+     * The {@code chat_interactive_preview_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: chat_interactive_preview_enabled:[37775,"bool",!1,!1]
+     */
+    public static final ABProp CHAT_INTERACTIVE_PREVIEW_ENABLED = new ABProp(37775, "false", "false");
+
+    /**
+     * The {@code ai_hatch_gzip_encoding_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_gzip_encoding_enabled:[37777,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_GZIP_ENCODING_ENABLED = new ABProp(37777, "false", "true");
+
+    /**
+     * The {@code ai_bot_group_soak_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_bot_group_soak_enabled:[37778,"bool",!1,!1]
+     */
+    public static final ABProp AI_BOT_GROUP_SOAK_ENABLED = new ABProp(37778, "false", "false");
+
+    /**
+     * The {@code web_voip_playback_restart_after_mic_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_playback_restart_after_mic_mode:[37782,"int",0,0]
+     */
+    public static final ABProp WEB_VOIP_PLAYBACK_RESTART_AFTER_MIC_MODE = new ABProp(37782, "0", "0");
+
+    /**
+     * The {@code smb_web_create_ad_chatlist_qp_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_create_ad_chatlist_qp_enabled:[37785,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_CREATE_AD_CHATLIST_QP_ENABLED = new ABProp(37785, "false", "false");
+
+    /**
+     * The {@code smb_web_create_ad_chatlist_qp_dummy_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_create_ad_chatlist_qp_dummy_enabled:[37787,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_CREATE_AD_CHATLIST_QP_DUMMY_ENABLED = new ABProp(37787, "false", "false");
+
+    /**
+     * The {@code smb_web_create_ad_chatlist_qp_filter_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_create_ad_chatlist_qp_filter_enabled:[37788,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_CREATE_AD_CHATLIST_QP_FILTER_ENABLED = new ABProp(37788, "false", "false");
+
+    /**
+     * The {@code smb_web_create_ad_chatlist_qp_filter_dummy_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_create_ad_chatlist_qp_filter_dummy_enabled:[37789,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_CREATE_AD_CHATLIST_QP_FILTER_DUMMY_ENABLED = new ABProp(37789, "false", "false");
+
+    /**
+     * The {@code ai_hatch_3p_bot_group_add_companion_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_3p_bot_group_add_companion_enabled:[37791,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_3P_BOT_GROUP_ADD_COMPANION_ENABLED = new ABProp(37791, "false", "false");
+
+    /**
+     * The {@code ai_hatch_3p_bot_group_add_tee_removal_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_3p_bot_group_add_tee_removal_enabled:[37793,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_3P_BOT_GROUP_ADD_TEE_REMOVAL_ENABLED = new ABProp(37793, "false", "false");
+
+    /**
+     * The {@code payments_receipt_and_state_web_state_hide_kill_switch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_receipt_and_state_web_state_hide_kill_switch:[37818,"bool",!1,!1]
+     */
+    public static final ABProp PAYMENTS_RECEIPT_AND_STATE_WEB_STATE_HIDE_KILL_SWITCH = new ABProp(37818, "false", "false");
+
+    /**
+     * The {@code win_hybrid_background_message_sync} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_background_message_sync:[37827,"bool",!1,!0]
+     */
+    public static final ABProp WIN_HYBRID_BACKGROUND_MESSAGE_SYNC = new ABProp(37827, "false", "true");
+
+    /**
+     * The {@code waweb_deprecate_initial_sync_ordering} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: waweb_deprecate_initial_sync_ordering:[37833,"bool",!1,!1]
+     */
+    public static final ABProp WAWEB_DEPRECATE_INITIAL_SYNC_ORDERING = new ABProp(37833, "false", "false");
+
+    /**
+     * The {@code wa_web_jm_to_ts_queues} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_jm_to_ts_queues:[37844,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_JM_TO_TS_QUEUES = new ABProp(37844, "false", "false");
+
+    /**
+     * The {@code wa_web_jm_to_ts_rest} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_jm_to_ts_rest:[37846,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_JM_TO_TS_REST = new ABProp(37846, "false", "false");
+
+    /**
+     * The {@code wa_web_jm_to_ts_serviced} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_jm_to_ts_serviced:[37847,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_JM_TO_TS_SERVICED = new ABProp(37847, "false", "false");
+
+    /**
+     * The {@code ai_hatch_secure_credentials_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_secure_credentials_enabled:[37852,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_SECURE_CREDENTIALS_ENABLED = new ABProp(37852, "false", "false");
+
+    /**
+     * The {@code ai_hatch_browser_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_browser_enabled:[37854,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_BROWSER_ENABLED = new ABProp(37854, "false", "false");
+
+    /**
+     * The {@code ai_group_directed_send_agent_legs_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_directed_send_agent_legs_enabled:[37855,"bool",!1,!1]
+     */
+    public static final ABProp AI_GROUP_DIRECTED_SEND_AGENT_LEGS_ENABLED = new ABProp(37855, "false", "false");
+
+    /**
+     * The {@code ai_hatch_data_controls_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_data_controls_enabled:[37856,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_DATA_CONTROLS_ENABLED = new ABProp(37856, "false", "false");
+
+    /**
+     * The {@code ai_hatch_scheduled_tasks_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_scheduled_tasks_enabled:[37857,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_SCHEDULED_TASKS_ENABLED = new ABProp(37857, "false", "false");
+
+    /**
+     * The {@code biz_ai_agent_demo_mode_v2_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_agent_demo_mode_v2_enabled:[37865,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_AGENT_DEMO_MODE_V2_ENABLED = new ABProp(37865, "false", "false");
+
+    /**
+     * The {@code ctwa_smb_h2_2026_ofs_migration_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_smb_h2_2026_ofs_migration_enabled:[37876,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_SMB_H2_2026_OFS_MIGRATION_ENABLED = new ABProp(37876, "false", "false");
+
+    /**
+     * The {@code ai_multimodal_all_languages_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_multimodal_all_languages_enabled:[37881,"bool",!1,!1]
+     */
+    public static final ABProp AI_MULTIMODAL_ALL_LANGUAGES_ENABLED = new ABProp(37881, "false", "false");
+
+    /**
+     * The {@code ai_subscriptions_u18_age_gate_required} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_subscriptions_u18_age_gate_required:[37882,"bool",!1,!0]
+     */
+    public static final ABProp AI_SUBSCRIPTIONS_U18_AGE_GATE_REQUIRED = new ABProp(37882, "false", "true");
+
+    /**
+     * The {@code ai_html_viewer_forward_action_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_html_viewer_forward_action_enabled:[37885,"bool",!1,!1]
+     */
+    public static final ABProp AI_HTML_VIEWER_FORWARD_ACTION_ENABLED = new ABProp(37885, "false", "false");
+
+    /**
+     * The {@code ks_allow_av1_video_codec} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ks_allow_av1_video_codec:[37900,"bool",!1,!0]
+     */
+    public static final ABProp KS_ALLOW_AV1_VIDEO_CODEC = new ABProp(37900, "false", "true");
+
+    /**
+     * The {@code poll_relaxed_option_count_receiving_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_relaxed_option_count_receiving_enabled:[37909,"bool",!1,!1]
+     */
+    public static final ABProp POLL_RELAXED_OPTION_COUNT_RECEIVING_ENABLED = new ABProp(37909, "false", "false");
+
+    /**
+     * The {@code poll_add_option_revoke_receiving_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_add_option_revoke_receiving_version:[37910,"int",0,0]
+     */
+    public static final ABProp POLL_ADD_OPTION_REVOKE_RECEIVING_VERSION = new ABProp(37910, "0", "0");
+
+    /**
+     * The {@code wa_web_subscriptions_entry_point_settings_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_subscriptions_entry_point_settings_enabled:[37911,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SUBSCRIPTIONS_ENTRY_POINT_SETTINGS_ENABLED = new ABProp(37911, "false", "false");
+
+    /**
+     * The {@code wa_web_meta_one_biz_tools_entry_point_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_meta_one_biz_tools_entry_point_enabled:[37912,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_META_ONE_BIZ_TOOLS_ENTRY_POINT_ENABLED = new ABProp(37912, "false", "false");
+
+    /**
+     * The {@code call_screening_setting_data_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_screening_setting_data_version:[37934,"int",0,0]
+     */
+    public static final ABProp CALL_SCREENING_SETTING_DATA_VERSION = new ABProp(37934, "0", "0");
+
+    /**
+     * The {@code audio_format_verification_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: audio_format_verification_enabled:[37944,"bool",!1,!0]
+     */
+    public static final ABProp AUDIO_FORMAT_VERIFICATION_ENABLED = new ABProp(37944, "false", "true");
+
+    /**
+     * The {@code message_yourself_edit_window_is_forever_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: message_yourself_edit_window_is_forever_enabled:[37948,"bool",!1,!0]
+     */
+    public static final ABProp MESSAGE_YOURSELF_EDIT_WINDOW_IS_FOREVER_ENABLED = new ABProp(37948, "false", "true");
+
+    /**
+     * The {@code wavoip_large_ml_disk_check_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_large_ml_disk_check_enabled:[37964,"bool",!1,!1]
+     */
+    public static final ABProp WAVOIP_LARGE_ML_DISK_CHECK_ENABLED = new ABProp(37964, "false", "false");
+
+    /**
+     * The {@code wavoip_large_ml_min_free_disk_headroom_mb} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wavoip_large_ml_min_free_disk_headroom_mb:[37965,"int",100,100]
+     */
+    public static final ABProp WAVOIP_LARGE_ML_MIN_FREE_DISK_HEADROOM_MB = new ABProp(37965, "100", "100");
+
+    /**
+     * The {@code ai_hatch_vm_auth_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_vm_auth_enabled:[37983,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_VM_AUTH_ENABLED = new ABProp(37983, "false", "false");
+
+    /**
+     * The {@code wa_web_meta_one_biz_ai_entry_point_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_meta_one_biz_ai_entry_point_enabled:[37987,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_META_ONE_BIZ_AI_ENTRY_POINT_ENABLED = new ABProp(37987, "false", "false");
+
+    /**
+     * The {@code web_voip_ringing_lobby_preview_gate_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_ringing_lobby_preview_gate_enabled:[38009,"bool",!1,!0]
+     */
+    public static final ABProp WEB_VOIP_RINGING_LOBBY_PREVIEW_GATE_ENABLED = new ABProp(38009, "false", "true");
+
+    /**
+     * The {@code contact_manager_sub_gating_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: contact_manager_sub_gating_enabled:[38023,"bool",!1,!1]
+     */
+    public static final ABProp CONTACT_MANAGER_SUB_GATING_ENABLED = new ABProp(38023, "false", "false");
+
+    /**
+     * The {@code web_getters_clear_caches_on_memory_pressure} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_getters_clear_caches_on_memory_pressure:[38034,"bool",!1,!0]
+     */
+    public static final ABProp WEB_GETTERS_CLEAR_CACHES_ON_MEMORY_PRESSURE = new ABProp(38034, "false", "true");
+
+    /**
+     * The {@code web_getters_clear_caches_on_memory_over_mb} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_getters_clear_caches_on_memory_over_mb:[38036,"int",0,500]
+     */
+    public static final ABProp WEB_GETTERS_CLEAR_CACHES_ON_MEMORY_OVER_MB = new ABProp(38036, "0", "500");
+
+    /**
+     * The {@code enable_vsr_status_fullscreen} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_vsr_status_fullscreen:[38037,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_VSR_STATUS_FULLSCREEN = new ABProp(38037, "false", "false");
+
+    /**
+     * The {@code enable_vsr_chat_fullscreen} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_vsr_chat_fullscreen:[38038,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_VSR_CHAT_FULLSCREEN = new ABProp(38038, "false", "false");
+
+    /**
+     * The {@code vod_vsr_max_short_edge} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_vsr_max_short_edge:[38039,"int",576,576]
+     */
+    public static final ABProp VOD_VSR_MAX_SHORT_EDGE = new ABProp(38039, "576", "576");
+
+    /**
+     * The {@code thread_interactions_received_excludes_edits_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: thread_interactions_received_excludes_edits_web_enabled:[38058,"bool",!1,!0]
+     */
+    public static final ABProp THREAD_INTERACTIONS_RECEIVED_EXCLUDES_EDITS_WEB_ENABLED = new ABProp(38058, "false", "true");
+
+    /**
+     * The {@code wa_subs_wa_plus_paywall_optimization_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_subs_wa_plus_paywall_optimization_enabled:[38066,"bool",!1,!1]
+     */
+    public static final ABProp WA_SUBS_WA_PLUS_PAYWALL_OPTIMIZATION_ENABLED = new ABProp(38066, "false", "false");
+
+    /**
+     * The {@code wa_subs_mo_consumer_paywall_optimization_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_subs_mo_consumer_paywall_optimization_enabled:[38067,"bool",!1,!1]
+     */
+    public static final ABProp WA_SUBS_MO_CONSUMER_PAYWALL_OPTIMIZATION_ENABLED = new ABProp(38067, "false", "false");
+
+    /**
+     * The {@code pibx_vip_max_fave_list_len} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pibx_vip_max_fave_list_len:[38109,"int",20,20]
+     */
+    public static final ABProp PIBX_VIP_MAX_FAVE_LIST_LEN = new ABProp(38109, "20", "20");
+
+    /**
+     * The {@code wa_consumer_subscription_u18_gating_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_consumer_subscription_u18_gating_enabled:[38120,"bool",!1,!0]
+     */
+    public static final ABProp WA_CONSUMER_SUBSCRIPTION_U18_GATING_ENABLED = new ABProp(38120, "false", "true");
+
+    /**
+     * The {@code ai_meta_ai_thread_server_delete_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_meta_ai_thread_server_delete_enabled:[38125,"bool",!1,!1]
+     */
+    public static final ABProp AI_META_AI_THREAD_SERVER_DELETE_ENABLED = new ABProp(38125, "false", "false");
+
+    /**
+     * The {@code wamo_status_sensitive_vertical_disclaimer_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wamo_status_sensitive_vertical_disclaimer_enabled:[38128,"bool",!1,!0]
+     */
+    public static final ABProp WAMO_STATUS_SENSITIVE_VERTICAL_DISCLAIMER_ENABLED = new ABProp(38128, "false", "true");
+
+    /**
+     * The {@code capi_messaging_pairs_client_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: capi_messaging_pairs_client_enabled:[38129,"bool",!1,!0]
+     */
+    public static final ABProp CAPI_MESSAGING_PAIRS_CLIENT_ENABLED = new ABProp(38129, "false", "true");
+
+    /**
+     * The {@code group_membership_form_review_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_membership_form_review_enabled:[38134,"bool",!1,!0]
+     */
+    public static final ABProp GROUP_MEMBERSHIP_FORM_REVIEW_ENABLED = new ABProp(38134, "false", "true");
+
+    /**
+     * The {@code br_payments_payment_method_weights} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_payments_payment_method_weights:[38135,"string"," {\"version\":\"default\"}"," {\"version\":\"v1\",\"signals\":{\"pix_native_connected\":300,\"appswitch_returning\":200,\"last_used\":100}}"]
+     */
+    public static final ABProp BR_PAYMENTS_PAYMENT_METHOD_WEIGHTS = new ABProp(38135, " {\"version\":\"default\"}", " {\"version\":\"v1\",\"signals\":{\"pix_native_connected\":300,\"appswitch_returning\":200,\"last_used\":100}}");
+
+    /**
+     * The {@code ai_hatch_first_party_connectors_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_first_party_connectors_enabled:[38142,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_FIRST_PARTY_CONNECTORS_ENABLED = new ABProp(38142, "false", "true");
+
+    /**
+     * The {@code thread_interactions_channel_reads_aligned_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: thread_interactions_channel_reads_aligned_web_enabled:[38165,"bool",!1,!0]
+     */
+    public static final ABProp THREAD_INTERACTIONS_CHANNEL_READS_ALIGNED_WEB_ENABLED = new ABProp(38165, "false", "true");
+
+    /**
+     * The {@code pibx_max_fave_chats_in_imp_list} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: pibx_max_fave_chats_in_imp_list:[38169,"int",0,0]
+     */
+    public static final ABProp PIBX_MAX_FAVE_CHATS_IN_IMP_LIST = new ABProp(38169, "0", "0");
+
+    /**
+     * The {@code ks_mp4_strict_validation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ks_mp4_strict_validation_enabled:[38174,"bool",!1,!0]
+     */
+    public static final ABProp KS_MP4_STRICT_VALIDATION_ENABLED = new ABProp(38174, "false", "true");
+
+    /**
+     * The {@code wa_web_forward_add_message_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_forward_add_message_enabled:[38175,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_FORWARD_ADD_MESSAGE_ENABLED = new ABProp(38175, "false", "true");
+
+    /**
+     * The {@code expanded_formatting_multiline_quotes} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: expanded_formatting_multiline_quotes:[38177,"bool",!1,!1]
+     */
+    public static final ABProp EXPANDED_FORMATTING_MULTILINE_QUOTES = new ABProp(38177, "false", "false");
+
+    /**
+     * The {@code wa_web_meta_one_subscription_notifications_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_meta_one_subscription_notifications_enabled:[38221,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_META_ONE_SUBSCRIPTION_NOTIFICATIONS_ENABLED = new ABProp(38221, "false", "false");
+
+    /**
+     * The {@code wmi_wa_web_message_delivery_qpl_instrumentation} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wmi_wa_web_message_delivery_qpl_instrumentation:[38244,"bool",!1,!1]
+     */
+    public static final ABProp WMI_WA_WEB_MESSAGE_DELIVERY_QPL_INSTRUMENTATION = new ABProp(38244, "false", "false");
+
+    /**
+     * The {@code wmi_wa_web_one_queue_adoption} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wmi_wa_web_one_queue_adoption:[38245,"bool",!1,!1]
+     */
+    public static final ABProp WMI_WA_WEB_ONE_QUEUE_ADOPTION = new ABProp(38245, "false", "false");
+
+    /**
+     * The {@code wmi_wa_web_persisted_queue} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wmi_wa_web_persisted_queue:[38247,"bool",!1,!1]
+     */
+    public static final ABProp WMI_WA_WEB_PERSISTED_QUEUE = new ABProp(38247, "false", "false");
+
+    /**
+     * The {@code wa_web_calling_call_user_journey_logging_m2_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_call_user_journey_logging_m2_enabled:[38252,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CALLING_CALL_USER_JOURNEY_LOGGING_M2_ENABLED = new ABProp(38252, "false", "false");
+
+    /**
+     * The {@code vod_sharpen_filter_max_short_edge} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_sharpen_filter_max_short_edge:[38263,"int",576,576]
+     */
+    public static final ABProp VOD_SHARPEN_FILTER_MAX_SHORT_EDGE = new ABProp(38263, "576", "576");
+
+    /**
+     * The {@code vod_sharpen_filter_strength} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_sharpen_filter_strength:[38265,"float",0.20000000298023224,0.20000000298023224]
+     */
+    public static final ABProp VOD_SHARPEN_FILTER_STRENGTH = new ABProp(38265, "0.20000000298023224", "0.20000000298023224");
+
+    /**
+     * The {@code wa_sticker_store_insights_country_threshold} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_sticker_store_insights_country_threshold:[38266,"int",100,100]
+     */
+    public static final ABProp WA_STICKER_STORE_INSIGHTS_COUNTRY_THRESHOLD = new ABProp(38266, "100", "100");
+
+    /**
+     * The {@code enable_vod_sharpen_chat_fullscreen} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_vod_sharpen_chat_fullscreen:[38267,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_VOD_SHARPEN_CHAT_FULLSCREEN = new ABProp(38267, "false", "false");
+
+    /**
+     * The {@code enable_vod_sharpen_status} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_vod_sharpen_status:[38268,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_VOD_SHARPEN_STATUS = new ABProp(38268, "false", "false");
+
+    /**
+     * The {@code vod_sharpen_filter_min_short_edge} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_sharpen_filter_min_short_edge:[38269,"int",576,576]
+     */
+    public static final ABProp VOD_SHARPEN_FILTER_MIN_SHORT_EDGE = new ABProp(38269, "576", "576");
+
+    /**
+     * The {@code thread_interactions_channel_own_posts_sent_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: thread_interactions_channel_own_posts_sent_web_enabled:[38275,"bool",!1,!0]
+     */
+    public static final ABProp THREAD_INTERACTIONS_CHANNEL_OWN_POSTS_SENT_WEB_ENABLED = new ABProp(38275, "false", "true");
+
+    /**
+     * The {@code enable_advanced_sticker_testing} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_advanced_sticker_testing:[38292,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_ADVANCED_STICKER_TESTING = new ABProp(38292, "false", "false");
+
+    /**
+     * The {@code web_audience_import_segment_text} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_audience_import_segment_text:[38294,"bool",!1,!1]
+     */
+    public static final ABProp WEB_AUDIENCE_IMPORT_SEGMENT_TEXT = new ABProp(38294, "false", "false");
+
+    /**
+     * The {@code ai_meta_ai_thread_default_profile_pic_type} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_meta_ai_thread_default_profile_pic_type:[38321,"int",0,0]
+     */
+    public static final ABProp AI_META_AI_THREAD_DEFAULT_PROFILE_PIC_TYPE = new ABProp(38321, "0", "0");
+
+    /**
+     * The {@code capi_messaging_pairs_vpv_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: capi_messaging_pairs_vpv_enabled:[38364,"bool",!1,!0]
+     */
+    public static final ABProp CAPI_MESSAGING_PAIRS_VPV_ENABLED = new ABProp(38364, "false", "true");
+
+    /**
+     * The {@code enable_vod_itm_chat_fullscreen} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_vod_itm_chat_fullscreen:[38380,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_VOD_ITM_CHAT_FULLSCREEN = new ABProp(38380, "false", "false");
+
+    /**
+     * The {@code vod_itm_min_short_edge} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_itm_min_short_edge:[38381,"int",0,0]
+     */
+    public static final ABProp VOD_ITM_MIN_SHORT_EDGE = new ABProp(38381, "0", "0");
+
+    /**
+     * The {@code vod_itm_max_short_edge} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_itm_max_short_edge:[38382,"int",576,576]
+     */
+    public static final ABProp VOD_ITM_MAX_SHORT_EDGE = new ABProp(38382, "576", "576");
+
+    /**
+     * The {@code enable_vod_itm_status} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_vod_itm_status:[38383,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_VOD_ITM_STATUS = new ABProp(38383, "false", "false");
+
+    /**
+     * The {@code vod_itm_approach} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_itm_approach:[38384,"int",1,1]
+     */
+    public static final ABProp VOD_ITM_APPROACH = new ABProp(38384, "1", "1");
+
+    /**
+     * The {@code ai_meta_ai_muse_default_assistant_variant} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_meta_ai_muse_default_assistant_variant:[38386,"int",0,0]
+     */
+    public static final ABProp AI_META_AI_MUSE_DEFAULT_ASSISTANT_VARIANT = new ABProp(38386, "0", "0");
+
+    /**
+     * The {@code web_voip_device_access_recovery_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_device_access_recovery_enabled:[38393,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_DEVICE_ACCESS_RECOVERY_ENABLED = new ABProp(38393, "false", "false");
+
+    /**
+     * The {@code ai_hatch_whatsapp_connector_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_whatsapp_connector_enabled:[38409,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_WHATSAPP_CONNECTOR_ENABLED = new ABProp(38409, "false", "false");
+
+    /**
+     * The {@code waweb_comms_in_backend_worker} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: waweb_comms_in_backend_worker:[38414,"bool",!1,!1]
+     */
+    public static final ABProp WAWEB_COMMS_IN_BACKEND_WORKER = new ABProp(38414, "false", "false");
+
+    /**
+     * The {@code ai_hatch_space_public_in_app_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_space_public_in_app_enabled:[38441,"bool",!0,!0]
+     */
+    public static final ABProp AI_HATCH_SPACE_PUBLIC_IN_APP_ENABLED = new ABProp(38441, "true", "true");
+
+    /**
+     * The {@code wa_web_calling_calls_tab_new_call_fab_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_calls_tab_new_call_fab_enabled:[38458,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_CALLING_CALLS_TAB_NEW_CALL_FAB_ENABLED = new ABProp(38458, "false", "true");
+
+    /**
+     * The {@code wa_web_media_thumbnail_key_match_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_media_thumbnail_key_match_enabled:[38463,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_MEDIA_THUMBNAIL_KEY_MATCH_ENABLED = new ABProp(38463, "false", "true");
+
+    /**
+     * The {@code wa_web_media_fast_forward_same_key_type_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_media_fast_forward_same_key_type_enabled:[38464,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_MEDIA_FAST_FORWARD_SAME_KEY_TYPE_ENABLED = new ABProp(38464, "false", "true");
+
+    /**
+     * The {@code wa_hatch_mweb_onboarding_url} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_hatch_mweb_onboarding_url:[38467,"string","https://muse.ai/?source=whatsapp_linking","https://muse.ai/?source=whatsapp_linking"]
+     */
+    public static final ABProp WA_HATCH_MWEB_ONBOARDING_URL = new ABProp(38467, "https://muse.ai/?source=whatsapp_linking", "https://muse.ai/?source=whatsapp_linking");
+
+    /**
+     * The {@code ai_hatch_noise_teardown_interval_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_noise_teardown_interval_ms:[38514,"int",0,0]
+     */
+    public static final ABProp AI_HATCH_NOISE_TEARDOWN_INTERVAL_MS = new ABProp(38514, "0", "0");
+
+    /**
+     * The {@code calling_rust_migration_scope1_bitmap} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_rust_migration_scope1_bitmap:[38516,"int",0,0]
+     */
+    public static final ABProp CALLING_RUST_MIGRATION_SCOPE1_BITMAP = new ABProp(38516, "0", "0");
+
+    /**
+     * The {@code ai_hatch_connectors_supported_types} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_connectors_supported_types:[38542,"string","oauth, consent_only","oauth, consent_only"]
+     */
+    public static final ABProp AI_HATCH_CONNECTORS_SUPPORTED_TYPES = new ABProp(38542, "oauth, consent_only", "oauth, consent_only");
+
+    /**
+     * The {@code wa_webtp_skip_sharer_confirmation_variant} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_webtp_skip_sharer_confirmation_variant:[38578,"int",0,0]
+     */
+    public static final ABProp WA_WEBTP_SKIP_SHARER_CONFIRMATION_VARIANT = new ABProp(38578, "0", "0");
+
+    /**
+     * The {@code wa_web_calling_new_call_drawer_actions_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_new_call_drawer_actions_enabled:[38611,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_CALLING_NEW_CALL_DRAWER_ACTIONS_ENABLED = new ABProp(38611, "false", "true");
+
+    /**
+     * The {@code wa_web_calling_calls_tab_overflow_menu_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_calls_tab_overflow_menu_enabled:[38616,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_CALLING_CALLS_TAB_OVERFLOW_MENU_ENABLED = new ABProp(38616, "false", "true");
+
+    /**
+     * The {@code ai_hatch_fab_animation_variant} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_fab_animation_variant:[38617,"int",0,1]
+     */
+    public static final ABProp AI_HATCH_FAB_ANIMATION_VARIANT = new ABProp(38617, "0", "1");
+
+    /**
+     * The {@code ai_hatch_fab_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_fab_enabled:[38618,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_FAB_ENABLED = new ABProp(38618, "false", "false");
+
+    /**
+     * The {@code ai_rich_response_source_reporting_long_press_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_source_reporting_long_press_enabled:[38644,"bool",!1,!1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_SOURCE_REPORTING_LONG_PRESS_ENABLED = new ABProp(38644, "false", "false");
+
+    /**
+     * The {@code groups_mex_fetch_membership_approval_requests_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: groups_mex_fetch_membership_approval_requests_enabled:[38646,"bool",!1,!1]
+     */
+    public static final ABProp GROUPS_MEX_FETCH_MEMBERSHIP_APPROVAL_REQUESTS_ENABLED = new ABProp(38646, "false", "false");
+
+    /**
+     * The {@code ai_hatch_chat_avatar_animated_collapse_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_chat_avatar_animated_collapse_enabled:[38651,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_CHAT_AVATAR_ANIMATED_COLLAPSE_ENABLED = new ABProp(38651, "false", "false");
+
+    /**
+     * The {@code ai_hatch_theme_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_theme_enabled:[38652,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_THEME_ENABLED = new ABProp(38652, "false", "false");
+
+    /**
+     * The {@code ai_meta_ai_thread_profile_pic_badge_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_meta_ai_thread_profile_pic_badge_enabled:[38658,"bool",!1,!1]
+     */
+    public static final ABProp AI_META_AI_THREAD_PROFILE_PIC_BADGE_ENABLED = new ABProp(38658, "false", "false");
+
+    /**
+     * The {@code wa_web_calling_notification_icons_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_notification_icons_enabled:[38669,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_CALLING_NOTIFICATION_ICONS_ENABLED = new ABProp(38669, "false", "true");
+
+    /**
+     * The {@code wa_web_media_download_rmr_on_hash_mismatch_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_media_download_rmr_on_hash_mismatch_enabled:[38672,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_MEDIA_DOWNLOAD_RMR_ON_HASH_MISMATCH_ENABLED = new ABProp(38672, "false", "true");
+
+    /**
+     * The {@code wa_web_calling_incoming_call_tab_indicator_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_incoming_call_tab_indicator_enabled:[38675,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_CALLING_INCOMING_CALL_TAB_INDICATOR_ENABLED = new ABProp(38675, "false", "true");
+
+    /**
+     * The {@code ai_hatch_options_card_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_options_card_enabled:[38676,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_OPTIONS_CARD_ENABLED = new ABProp(38676, "false", "true");
+
+    /**
+     * The {@code channels_migration_banner_hca_link_is_visible} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_migration_banner_hca_link_is_visible:[38695,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_MIGRATION_BANNER_HCA_LINK_IS_VISIBLE = new ABProp(38695, "false", "false");
+
+    /**
+     * The {@code status_full_my_status_header_is_posting_entrypoint_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_full_my_status_header_is_posting_entrypoint_enabled:[38719,"bool",!1,!1]
+     */
+    public static final ABProp STATUS_FULL_MY_STATUS_HEADER_IS_POSTING_ENTRYPOINT_ENABLED = new ABProp(38719, "false", "false");
+
+    /**
+     * The {@code klipy_memes_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: klipy_memes_enabled:[38720,"bool",!1,!1]
+     */
+    public static final ABProp KLIPY_MEMES_ENABLED = new ABProp(38720, "false", "false");
+
+    /**
+     * The {@code ai_hatch_response_ux_parity_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_response_ux_parity_enabled:[38773,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_RESPONSE_UX_PARITY_ENABLED = new ABProp(38773, "false", "false");
+
+    /**
+     * The {@code web_channel_video_dash_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_channel_video_dash_enabled:[38790,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CHANNEL_VIDEO_DASH_ENABLED = new ABProp(38790, "false", "false");
+
+    /**
+     * The {@code ai_hatch_custom_connectors_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_custom_connectors_enabled:[38808,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_CUSTOM_CONNECTORS_ENABLED = new ABProp(38808, "false", "false");
+
+    /**
+     * The {@code wa_subs_wa_plus_hero_benefits_on_paywall_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_subs_wa_plus_hero_benefits_on_paywall_enabled:[38861,"bool",!1,!1]
+     */
+    public static final ABProp WA_SUBS_WA_PLUS_HERO_BENEFITS_ON_PAYWALL_ENABLED = new ABProp(38861, "false", "false");
+
+    /**
+     * The {@code win_hybrid_tray_wake_keep_resumed_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_tray_wake_keep_resumed_seconds:[38862,"int",0,600]
+     */
+    public static final ABProp WIN_HYBRID_TRAY_WAKE_KEEP_RESUMED_SECONDS = new ABProp(38862, "0", "600");
+
+    /**
+     * The {@code win_hybrid_extension_skip_reinstall} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_extension_skip_reinstall:[38870,"bool",!1,!0]
+     */
+    public static final ABProp WIN_HYBRID_EXTENSION_SKIP_REINSTALL = new ABProp(38870, "false", "true");
+
+    /**
+     * The {@code expanded_formatting_menu_items_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: expanded_formatting_menu_items_enabled:[38882,"bool",!1,!1]
+     */
+    public static final ABProp EXPANDED_FORMATTING_MENU_ITEMS_ENABLED = new ABProp(38882, "false", "false");
+
+    /**
+     * The {@code aura_native_benefit_previews_effects_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_native_benefit_previews_effects_enabled:[38905,"bool",!1,!1]
+     */
+    public static final ABProp AURA_NATIVE_BENEFIT_PREVIEWS_EFFECTS_ENABLED = new ABProp(38905, "false", "false");
+
+    /**
+     * The {@code ks_mp4_fragmented_streaming_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ks_mp4_fragmented_streaming_enabled:[38920,"bool",!1,!1]
+     */
+    public static final ABProp KS_MP4_FRAGMENTED_STREAMING_ENABLED = new ABProp(38920, "false", "false");
+
+    /**
+     * The {@code music_on_chats_style_message_bubble_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: music_on_chats_style_message_bubble_receiver_enabled:[38966,"bool",!1,!1]
+     */
+    public static final ABProp MUSIC_ON_CHATS_STYLE_MESSAGE_BUBBLE_RECEIVER_ENABLED = new ABProp(38966, "false", "false");
+
+    /**
+     * The {@code music_on_chats_style_message_bubble_producer_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: music_on_chats_style_message_bubble_producer_enabled:[38967,"bool",!1,!1]
+     */
+    public static final ABProp MUSIC_ON_CHATS_STYLE_MESSAGE_BUBBLE_PRODUCER_ENABLED = new ABProp(38967, "false", "false");
+
+    /**
+     * The {@code music_on_chats_style_lyrics_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: music_on_chats_style_lyrics_receiver_enabled:[38968,"bool",!1,!1]
+     */
+    public static final ABProp MUSIC_ON_CHATS_STYLE_LYRICS_RECEIVER_ENABLED = new ABProp(38968, "false", "false");
+
+    /**
+     * The {@code music_on_chats_style_lyrics_producer_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: music_on_chats_style_lyrics_producer_enabled:[38969,"bool",!1,!1]
+     */
+    public static final ABProp MUSIC_ON_CHATS_STYLE_LYRICS_PRODUCER_ENABLED = new ABProp(38969, "false", "false");
+
+    /**
+     * The {@code smb_business_broadcast_pro_enabled_no_exp} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_business_broadcast_pro_enabled_no_exp:[38999,"bool",!1,!1]
+     */
+    public static final ABProp SMB_BUSINESS_BROADCAST_PRO_ENABLED_NO_EXP = new ABProp(38999, "false", "false");
+
+    /**
+     * The {@code community_permissions_redesign_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: community_permissions_redesign_enabled:[39007,"bool",!1,!1]
+     */
+    public static final ABProp COMMUNITY_PERMISSIONS_REDESIGN_ENABLED = new ABProp(39007, "false", "false");
+
+    /**
+     * The {@code web_calling_missed_call_banner} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_calling_missed_call_banner:[39016,"bool",!0,!0]
+     */
+    public static final ABProp WEB_CALLING_MISSED_CALL_BANNER = new ABProp(39016, "true", "true");
+
+    /**
+     * The {@code ai_rich_response_jarvis_forward_sending_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_jarvis_forward_sending_enabled:[39027,"bool",!1,!1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_JARVIS_FORWARD_SENDING_ENABLED = new ABProp(39027, "false", "false");
+
+    /**
+     * The {@code ai_rich_response_jarvis_forward_receiving_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_jarvis_forward_receiving_enabled:[39033,"bool",!1,!1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_JARVIS_FORWARD_RECEIVING_ENABLED = new ABProp(39033, "false", "false");
+
+    /**
+     * The {@code aura_premium_sticker_freemium_allowance} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_premium_sticker_freemium_allowance:[39046,"int",0,0]
+     */
+    public static final ABProp AURA_PREMIUM_STICKER_FREEMIUM_ALLOWANCE = new ABProp(39046, "0", "0");
+
+    /**
+     * The {@code deleted_message_system_style_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: deleted_message_system_style_enabled:[39057,"bool",!1,!1]
+     */
+    public static final ABProp DELETED_MESSAGE_SYSTEM_STYLE_ENABLED = new ABProp(39057, "false", "false");
+
+    /**
+     * The {@code overscroll_logo_theme} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: overscroll_logo_theme:[39075,"int",0,0]
+     */
+    public static final ABProp OVERSCROLL_LOGO_THEME = new ABProp(39075, "0", "0");
+
+    /**
+     * The {@code wa_web_meta_one_mock_billing} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_meta_one_mock_billing:[39076,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_META_ONE_MOCK_BILLING = new ABProp(39076, "false", "false");
+
+    /**
+     * The {@code aura_group_reactions_editor_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_group_reactions_editor_enabled:[39086,"bool",!1,!1]
+     */
+    public static final ABProp AURA_GROUP_REACTIONS_EDITOR_ENABLED = new ABProp(39086, "false", "false");
+
+    /**
+     * The {@code ai_hatch_vm_capability_sync_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_vm_capability_sync_enabled:[39093,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_VM_CAPABILITY_SYNC_ENABLED = new ABProp(39093, "false", "false");
+
+    /**
+     * The {@code web_voip_camera_fingerprint_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_camera_fingerprint_logging_enabled:[39096,"bool",!1,!0]
+     */
+    public static final ABProp WEB_VOIP_CAMERA_FINGERPRINT_LOGGING_ENABLED = new ABProp(39096, "false", "true");
+
+    /**
+     * The {@code web_status_vpv_successful_view_consistency_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_vpv_successful_view_consistency_enabled:[39098,"bool",!1,!1]
+     */
+    public static final ABProp WEB_STATUS_VPV_SUCCESSFUL_VIEW_CONSISTENCY_ENABLED = new ABProp(39098, "false", "false");
+
+    /**
+     * The {@code web_status_vpv_rebuffering_load_time_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_vpv_rebuffering_load_time_enabled:[39099,"bool",!1,!1]
+     */
+    public static final ABProp WEB_STATUS_VPV_REBUFFERING_LOAD_TIME_ENABLED = new ABProp(39099, "false", "false");
+
+    /**
+     * The {@code web_status_vpv_per_view_load_time_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_vpv_per_view_load_time_enabled:[39100,"bool",!1,!1]
+     */
+    public static final ABProp WEB_STATUS_VPV_PER_VIEW_LOAD_TIME_ENABLED = new ABProp(39100, "false", "false");
+
+    /**
+     * The {@code web_status_vpv_result_at_exit_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_vpv_result_at_exit_enabled:[39101,"bool",!1,!1]
+     */
+    public static final ABProp WEB_STATUS_VPV_RESULT_AT_EXIT_ENABLED = new ABProp(39101, "false", "false");
+
+    /**
+     * The {@code ai_hatch_in_app_subscriptions_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_in_app_subscriptions_enabled:[39115,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_IN_APP_SUBSCRIPTIONS_ENABLED = new ABProp(39115, "false", "true");
+
+    /**
+     * The {@code ai_hatch_avatar_working_video_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_avatar_working_video_enabled:[39137,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_AVATAR_WORKING_VIDEO_ENABLED = new ABProp(39137, "false", "false");
+
+    /**
+     * The {@code wa_subs_sub_management_page_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_subs_sub_management_page_enabled:[39144,"bool",!1,!1]
+     */
+    public static final ABProp WA_SUBS_SUB_MANAGEMENT_PAGE_ENABLED = new ABProp(39144, "false", "false");
+
+    /**
+     * The {@code ai_meta_ai_muse_chat_readonly_message_drop_variant} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_meta_ai_muse_chat_readonly_message_drop_variant:[39145,"int",0,0]
+     */
+    public static final ABProp AI_META_AI_MUSE_CHAT_READONLY_MESSAGE_DROP_VARIANT = new ABProp(39145, "0", "0");
+
+    /**
+     * The {@code wa_teamlink_invitation_privacy_gate_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_teamlink_invitation_privacy_gate_enabled:[39154,"bool",!1,!1]
+     */
+    public static final ABProp WA_TEAMLINK_INVITATION_PRIVACY_GATE_ENABLED = new ABProp(39154, "false", "false");
+
+    /**
+     * The {@code ai_hatch_in_app_activation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_in_app_activation_enabled:[39167,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_IN_APP_ACTIVATION_ENABLED = new ABProp(39167, "false", "false");
+
+    /**
+     * The {@code falco_md_id_fix_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: falco_md_id_fix_web_enabled:[39179,"bool",!1,!0]
+     */
+    public static final ABProp FALCO_MD_ID_FIX_WEB_ENABLED = new ABProp(39179, "false", "true");
+
+    /**
+     * The {@code win_hybrid_bridge_ui_thread_completion_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_bridge_ui_thread_completion_enabled:[39187,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_BRIDGE_UI_THREAD_COMPLETION_ENABLED = new ABProp(39187, "false", "false");
+
+    /**
+     * The {@code music_on_chats_internal_acs_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: music_on_chats_internal_acs_enabled:[39208,"bool",!1,!1]
+     */
+    public static final ABProp MUSIC_ON_CHATS_INTERNAL_ACS_ENABLED = new ABProp(39208, "false", "false");
+
+    /**
+     * The {@code status_companion_read_sync_fix_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_companion_read_sync_fix_enabled:[39224,"bool",!1,!1]
+     */
+    public static final ABProp STATUS_COMPANION_READ_SYNC_FIX_ENABLED = new ABProp(39224, "false", "false");
+
+    /**
+     * The {@code enhanced_mention_suggestions_allow_non_group_members_with_group_members} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enhanced_mention_suggestions_allow_non_group_members_with_group_members:[39242,"bool",!1,!1]
+     */
+    public static final ABProp ENHANCED_MENTION_SUGGESTIONS_ALLOW_NON_GROUP_MEMBERS_WITH_GROUP_MEMBERS = new ABProp(39242, "false", "false");
+
+    /**
+     * The {@code payments_upr_confirmation_countries} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_confirmation_countries:[39301,"string","","ID"]
+     */
+    public static final ABProp PAYMENTS_UPR_CONFIRMATION_COUNTRIES = new ABProp(39301, "", "ID");
+
+    /**
+     * The {@code web_memlab_fixes_4} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_memlab_fixes_4:[39307,"bool",!1,!0]
+     */
+    public static final ABProp WEB_MEMLAB_FIXES_4 = new ABProp(39307, "false", "true");
+
+    /**
+     * The {@code ai_rich_response_jarvis_forward_verification_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_jarvis_forward_verification_enabled:[39326,"bool",!1,!1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_JARVIS_FORWARD_VERIFICATION_ENABLED = new ABProp(39326, "false", "false");
+
+    /**
+     * The {@code ai_hatch_permission_enable} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_permission_enable:[39327,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_PERMISSION_ENABLE = new ABProp(39327, "false", "false");
+
+    /**
+     * The {@code biz_ai_upr_mx_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_upr_mx_enabled:[39332,"bool",!1,!0]
+     */
+    public static final ABProp BIZ_AI_UPR_MX_ENABLED = new ABProp(39332, "false", "true");
+
+    /**
+     * The {@code group_admin_hub} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_admin_hub:[39337,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_ADMIN_HUB = new ABProp(39337, "false", "false");
+
+    /**
+     * The {@code gif_size_match_sticker_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: gif_size_match_sticker_mode:[39352,"int",0,0]
+     */
+    public static final ABProp GIF_SIZE_MATCH_STICKER_MODE = new ABProp(39352, "0", "0");
+
+    /**
+     * The {@code sticker_non_square_max_aspect_ratio} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sticker_non_square_max_aspect_ratio:[39382,"float",1,1.5]
+     */
+    public static final ABProp STICKER_NON_SQUARE_MAX_ASPECT_RATIO = new ABProp(39382, "1", "1.5");
+
+    /**
+     * The {@code community_share_invite_setting_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: community_share_invite_setting_enabled:[39411,"bool",!1,!1]
+     */
+    public static final ABProp COMMUNITY_SHARE_INVITE_SETTING_ENABLED = new ABProp(39411, "false", "false");
+
+    /**
+     * The {@code web_calling_offline_call_notifications} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_calling_offline_call_notifications:[39433,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CALLING_OFFLINE_CALL_NOTIFICATIONS = new ABProp(39433, "false", "false");
+
+    /**
+     * The {@code web_media_fast_forward_match_key_type_entry_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_media_fast_forward_match_key_type_entry_enabled:[39440,"bool",!1,!0]
+     */
+    public static final ABProp WEB_MEDIA_FAST_FORWARD_MATCH_KEY_TYPE_ENTRY_ENABLED = new ABProp(39440, "false", "true");
+
+    /**
+     * The {@code mm_signal_sharing_post_dc_message_type_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mm_signal_sharing_post_dc_message_type_enabled:[39441,"bool",!1,!1]
+     */
+    public static final ABProp MM_SIGNAL_SHARING_POST_DC_MESSAGE_TYPE_ENABLED = new ABProp(39441, "false", "false");
+
+    /**
+     * The {@code wa_smb_orders_deprecation_banners} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_smb_orders_deprecation_banners:[39445,"bool",!1,!1]
+     */
+    public static final ABProp WA_SMB_ORDERS_DEPRECATION_BANNERS = new ABProp(39445, "false", "false");
+
+    /**
+     * The {@code br_payments_pix_save_logging_source_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_payments_pix_save_logging_source_enabled:[39455,"bool",!1,!0]
+     */
+    public static final ABProp BR_PAYMENTS_PIX_SAVE_LOGGING_SOURCE_ENABLED = new ABProp(39455, "false", "true");
+
+    /**
+     * The {@code aura_upsell_generic_headline_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_upsell_generic_headline_enabled:[39461,"bool",!1,!1]
+     */
+    public static final ABProp AURA_UPSELL_GENERIC_HEADLINE_ENABLED = new ABProp(39461, "false", "false");
+
+    /**
+     * The {@code ai_hatch_theme_colors_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_theme_colors_enabled:[39462,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_THEME_COLORS_ENABLED = new ABProp(39462, "false", "false");
+
+    /**
+     * The {@code aura_native_onboarding_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_native_onboarding_enabled:[39481,"bool",!1,!1]
+     */
+    public static final ABProp AURA_NATIVE_ONBOARDING_ENABLED = new ABProp(39481, "false", "false");
+
+    /**
+     * The {@code web_voip_browser_permission_button_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_browser_permission_button_enabled:[39494,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_BROWSER_PERMISSION_BUTTON_ENABLED = new ABProp(39494, "false", "false");
+
+    /**
+     * The {@code win_hybrid_expiry_server_time_killswitch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_expiry_server_time_killswitch:[39501,"bool",!0,!0]
+     */
+    public static final ABProp WIN_HYBRID_EXPIRY_SERVER_TIME_KILLSWITCH = new ABProp(39501, "true", "true");
+
+    /**
+     * The {@code win_hybrid_expiry_wrong_clock_block_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_expiry_wrong_clock_block_enabled:[39502,"bool",!1,!0]
+     */
+    public static final ABProp WIN_HYBRID_EXPIRY_WRONG_CLOCK_BLOCK_ENABLED = new ABProp(39502, "false", "true");
+
+    /**
+     * The {@code web_add_member_smart_suggestions_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_add_member_smart_suggestions_enabled:[39512,"bool",!1,!1]
+     */
+    public static final ABProp WEB_ADD_MEMBER_SMART_SUGGESTIONS_ENABLED = new ABProp(39512, "false", "false");
+
+    /**
+     * The {@code web_resync_unreadable_participant_rows} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_resync_unreadable_participant_rows:[39514,"bool",!1,!1]
+     */
+    public static final ABProp WEB_RESYNC_UNREADABLE_PARTICIPANT_ROWS = new ABProp(39514, "false", "false");
+
+    /**
+     * The {@code wa_web_drag_and_drop_capabilities} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_drag_and_drop_capabilities:[39517,"int",0,3]
+     */
+    public static final ABProp WA_WEB_DRAG_AND_DROP_CAPABILITIES = new ABProp(39517, "0", "3");
+
+    /**
+     * The {@code sticker_non_square_sending_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sticker_non_square_sending_enabled:[39526,"bool",!1,!1]
+     */
+    public static final ABProp STICKER_NON_SQUARE_SENDING_ENABLED = new ABProp(39526, "false", "false");
+
+    /**
+     * The {@code aura_profile_badge_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_profile_badge_enabled:[39543,"bool",!1,!1]
+     */
+    public static final ABProp AURA_PROFILE_BADGE_ENABLED = new ABProp(39543, "false", "false");
+
+    /**
+     * The {@code ctwa_custom_label_server_mapping_allowed} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_custom_label_server_mapping_allowed:[39561,"bool",!0,!0]
+     */
+    public static final ABProp CTWA_CUSTOM_LABEL_SERVER_MAPPING_ALLOWED = new ABProp(39561, "true", "true");
+
+    /**
+     * The {@code aura_live_read_receipts_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_live_read_receipts_enabled:[39620,"bool",!1,!1]
+     */
+    public static final ABProp AURA_LIVE_READ_RECEIPTS_ENABLED = new ABProp(39620, "false", "false");
+
+    /**
+     * The {@code mex_group_join} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mex_group_join:[39621,"bool",!1,!1]
+     */
+    public static final ABProp MEX_GROUP_JOIN = new ABProp(39621, "false", "false");
+
+    /**
+     * The {@code active_integrity_holdout_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: active_integrity_holdout_enabled:[39648,"bool",!1,!1]
+     */
+    public static final ABProp ACTIVE_INTEGRITY_HOLDOUT_ENABLED = new ABProp(39648, "false", "false");
+
+    /**
+     * The {@code web_community_setting_add_members_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_community_setting_add_members_enabled:[39649,"bool",!1,!1]
+     */
+    public static final ABProp WEB_COMMUNITY_SETTING_ADD_MEMBERS_ENABLED = new ABProp(39649, "false", "false");
+
+    /**
+     * The {@code web_retry_receipt_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_retry_receipt_logging_enabled:[39657,"bool",!0,!0]
+     */
+    public static final ABProp WEB_RETRY_RECEIPT_LOGGING_ENABLED = new ABProp(39657, "true", "true");
+
+    /**
+     * The {@code spoilers_status_sender_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: spoilers_status_sender_enabled:[39659,"bool",!1,!0]
+     */
+    public static final ABProp SPOILERS_STATUS_SENDER_ENABLED = new ABProp(39659, "false", "true");
+
+    /**
+     * The {@code spoilers_status_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: spoilers_status_receiver_enabled:[39660,"bool",!1,!1]
+     */
+    public static final ABProp SPOILERS_STATUS_RECEIVER_ENABLED = new ABProp(39660, "false", "false");
+
+    /**
+     * The {@code community_invite_new_share_sheet_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: community_invite_new_share_sheet_enabled:[39673,"bool",!1,!1]
+     */
+    public static final ABProp COMMUNITY_INVITE_NEW_SHARE_SHEET_ENABLED = new ABProp(39673, "false", "false");
+
+    /**
+     * The {@code web_voip_ml_disable_threadpool} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_ml_disable_threadpool:[39699,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_ML_DISABLE_THREADPOOL = new ABProp(39699, "false", "false");
+
+    /**
+     * The {@code web_voip_deferred_boot_hidden_prewarm} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_deferred_boot_hidden_prewarm:[39722,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_DEFERRED_BOOT_HIDDEN_PREWARM = new ABProp(39722, "false", "false");
+
+    /**
+     * The {@code ks_jpeg_scan_strict_validation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ks_jpeg_scan_strict_validation_enabled:[39756,"bool",!1,!0]
+     */
+    public static final ABProp KS_JPEG_SCAN_STRICT_VALIDATION_ENABLED = new ABProp(39756, "false", "true");
+
+    /**
+     * The {@code aura_original_quality_video_tuning} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_original_quality_video_tuning:[39775,"string","{\"size_limit_mb\":180,\"max_edge\":3840,\"max_frame_rate\":240,\"size_limit_fraction\":0.95}","{\"size_limit_mb\":180,\"max_edge\":3840,\"max_frame_rate\":240,\"size_limit_fraction\":0.95}"]
+     */
+    public static final ABProp AURA_ORIGINAL_QUALITY_VIDEO_TUNING = new ABProp(39775, "{\"size_limit_mb\":180,\"max_edge\":3840,\"max_frame_rate\":240,\"size_limit_fraction\":0.95}", "{\"size_limit_mb\":180,\"max_edge\":3840,\"max_frame_rate\":240,\"size_limit_fraction\":0.95}");
+
+    /**
+     * The {@code aura_original_quality_media_menu_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_original_quality_media_menu_enabled:[39787,"bool",!1,!1]
+     */
+    public static final ABProp AURA_ORIGINAL_QUALITY_MEDIA_MENU_ENABLED = new ABProp(39787, "false", "false");
+
+    /**
+     * The {@code wamedia_vsr_model_in_test_versions} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wamedia_vsr_model_in_test_versions:[39802,"string","",""]
+     */
+    public static final ABProp WAMEDIA_VSR_MODEL_IN_TEST_VERSIONS = new ABProp(39802, "", "");
+
+    /**
+     * The {@code chat_vsr_model} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: chat_vsr_model:[39803,"int",0,0]
+     */
+    public static final ABProp CHAT_VSR_MODEL = new ABProp(39803, "0", "0");
+
+    /**
+     * The {@code status_vsr_model} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_vsr_model:[39804,"int",0,0]
+     */
+    public static final ABProp STATUS_VSR_MODEL = new ABProp(39804, "0", "0");
+
+    /**
+     * The {@code third_party_media_provider_request_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: third_party_media_provider_request_logging_enabled:[39819,"bool",!1,!0]
+     */
+    public static final ABProp THIRD_PARTY_MEDIA_PROVIDER_REQUEST_LOGGING_ENABLED = new ABProp(39819, "false", "true");
+
+    /**
+     * The {@code web_improve_subtle_new_group_icon_in_forward} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_improve_subtle_new_group_icon_in_forward:[39834,"bool",!1,!1]
+     */
+    public static final ABProp WEB_IMPROVE_SUBTLE_NEW_GROUP_ICON_IN_FORWARD = new ABProp(39834, "false", "false");
+
+    /**
+     * The {@code wa_web_floating_chat_chrome} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_floating_chat_chrome:[39853,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_FLOATING_CHAT_CHROME = new ABProp(39853, "false", "false");
+
+    /**
+     * The {@code web_voip_tcp_connection_fallback} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_tcp_connection_fallback:[39858,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_TCP_CONNECTION_FALLBACK = new ABProp(39858, "false", "false");
+
+    /**
+     * The {@code wa_web_floating_chrome} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_floating_chrome:[39862,"int",0,0]
+     */
+    public static final ABProp WA_WEB_FLOATING_CHROME = new ABProp(39862, "0", "0");
+
+    /**
+     * The {@code aura_original_quality_media_consumption_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_original_quality_media_consumption_enabled:[39868,"bool",!1,!1]
+     */
+    public static final ABProp AURA_ORIGINAL_QUALITY_MEDIA_CONSUMPTION_ENABLED = new ABProp(39868, "false", "false");
+
+    /**
+     * The {@code work_send_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: work_send_enabled:[39872,"bool",!1,!1]
+     */
+    public static final ABProp WORK_SEND_ENABLED = new ABProp(39872, "false", "false");
+
+    /**
+     * The {@code web_voip_tcp_connection_fallback_before_accept} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_tcp_connection_fallback_before_accept:[39899,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_TCP_CONNECTION_FALLBACK_BEFORE_ACCEPT = new ABProp(39899, "false", "false");
+
+    /**
+     * The {@code web_invite_options_in_add_membes_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_invite_options_in_add_membes_enabled:[39905,"bool",!1,!1]
+     */
+    public static final ABProp WEB_INVITE_OPTIONS_IN_ADD_MEMBES_ENABLED = new ABProp(39905, "false", "false");
+
+    /**
+     * The {@code wa_hatch_companion_onboarding_url} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_hatch_companion_onboarding_url:[39912,"string","https://muse.ai/join","https://muse.ai/join"]
+     */
+    public static final ABProp WA_HATCH_COMPANION_ONBOARDING_URL = new ABProp(39912, "https://muse.ai/join", "https://muse.ai/join");
+
+    /**
+     * The {@code enable_1on1_call_transfer_switchable} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_1on1_call_transfer_switchable:[39975,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_1ON1_CALL_TRANSFER_SWITCHABLE = new ABProp(39975, "false", "false");
+
+    /**
+     * The {@code wa_web_calling_notifications_mute_duration_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_notifications_mute_duration_enabled:[39980,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_CALLING_NOTIFICATIONS_MUTE_DURATION_ENABLED = new ABProp(39980, "false", "true");
+
+    /**
+     * The {@code web_voip_icce_bubble_voice_and_video_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_icce_bubble_voice_and_video_enabled:[39981,"bool",!1,!0]
+     */
+    public static final ABProp WEB_VOIP_ICCE_BUBBLE_VOICE_AND_VIDEO_ENABLED = new ABProp(39981, "false", "true");
+
+    /**
+     * The {@code vod_vsr_canvas_height} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_vsr_canvas_height:[39990,"int",576,576]
+     */
+    public static final ABProp VOD_VSR_CANVAS_HEIGHT = new ABProp(39990, "576", "576");
+
+    /**
+     * The {@code vod_vsr_canvas_width} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_vsr_canvas_width:[39991,"int",1024,1024]
+     */
+    public static final ABProp VOD_VSR_CANVAS_WIDTH = new ABProp(39991, "1024", "1024");
+
+    /**
+     * The {@code vod_vsr_precision} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_vsr_precision:[39992,"int",32,32]
+     */
+    public static final ABProp VOD_VSR_PRECISION = new ABProp(39992, "32", "32");
+
+    /**
+     * The {@code vod_sharpen_filter_spec} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_sharpen_filter_spec:[39993,"int",1,1]
+     */
+    public static final ABProp VOD_SHARPEN_FILTER_SPEC = new ABProp(39993, "1", "1");
+
+    /**
+     * The {@code web_sender_key_rotation_fix_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_sender_key_rotation_fix_enabled:[40006,"bool",!1,!1]
+     */
+    public static final ABProp WEB_SENDER_KEY_ROTATION_FIX_ENABLED = new ABProp(40006, "false", "false");
+
+    /**
+     * The {@code web_status_sender_key_rotation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_sender_key_rotation_enabled:[40007,"bool",!1,!1]
+     */
+    public static final ABProp WEB_STATUS_SENDER_KEY_ROTATION_ENABLED = new ABProp(40007, "false", "false");
+
+    /**
+     * The {@code web_contacts_and_groups_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_contacts_and_groups_enabled:[40041,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CONTACTS_AND_GROUPS_ENABLED = new ABProp(40041, "false", "false");
+
+    /**
+     * The {@code history_sync_recent_conversations_on_demand_companion} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: history_sync_recent_conversations_on_demand_companion:[40044,"bool",!1,!1]
+     */
+    public static final ABProp HISTORY_SYNC_RECENT_CONVERSATIONS_ON_DEMAND_COMPANION = new ABProp(40044, "false", "false");
+
+    /**
+     * The {@code web_inbox_mentions_replies_filter} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_inbox_mentions_replies_filter:[40054,"bool",!1,!1]
+     */
+    public static final ABProp WEB_INBOX_MENTIONS_REPLIES_FILTER = new ABProp(40054, "false", "false");
+
+    /**
+     * The {@code web_new_group_smart_suggestions_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_new_group_smart_suggestions_enabled:[40064,"bool",!1,!1]
+     */
+    public static final ABProp WEB_NEW_GROUP_SMART_SUGGESTIONS_ENABLED = new ABProp(40064, "false", "false");
+
+    /**
+     * The {@code wa_web_smb_aura_benefits_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_smb_aura_benefits_enabled:[40079,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SMB_AURA_BENEFITS_ENABLED = new ABProp(40079, "false", "false");
+
+    /**
+     * The {@code wa_web_smb_pin_sync_keep_pins_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_smb_pin_sync_keep_pins_enabled:[40080,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SMB_PIN_SYNC_KEEP_PINS_ENABLED = new ABProp(40080, "false", "false");
+
+    /**
+     * The {@code group_history_cta_stored_window_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_history_cta_stored_window_enabled:[40108,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_HISTORY_CTA_STORED_WINDOW_ENABLED = new ABProp(40108, "false", "false");
+
+    /**
+     * The {@code ai_hatch_cvm_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_cvm_enabled:[40134,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_CVM_ENABLED = new ABProp(40134, "false", "false");
+
+    /**
+     * The {@code ai_hatch_in_app_additional_tokens_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_in_app_additional_tokens_enabled:[40145,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_IN_APP_ADDITIONAL_TOKENS_ENABLED = new ABProp(40145, "false", "true");
+
+    /**
+     * The {@code chat_psa_normal_blocklist_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: chat_psa_normal_blocklist_enabled:[40159,"bool",!1,!1]
+     */
+    public static final ABProp CHAT_PSA_NORMAL_BLOCKLIST_ENABLED = new ABProp(40159, "false", "false");
+
+    /**
+     * The {@code biz_ai_agent_chat_media_upload_count_limit} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_agent_chat_media_upload_count_limit:[40162,"int",5,5]
+     */
+    public static final ABProp BIZ_AI_AGENT_CHAT_MEDIA_UPLOAD_COUNT_LIMIT = new ABProp(40162, "5", "5");
+
+    /**
+     * The {@code sound_stickers_channels_send_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sound_stickers_channels_send_enabled:[40190,"bool",!1,!1]
+     */
+    public static final ABProp SOUND_STICKERS_CHANNELS_SEND_ENABLED = new ABProp(40190, "false", "false");
+
+    /**
+     * The {@code aura_premium_sticker_freemium_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_premium_sticker_freemium_enabled:[40194,"bool",!1,!1]
+     */
+    public static final ABProp AURA_PREMIUM_STICKER_FREEMIUM_ENABLED = new ABProp(40194, "false", "false");
+
+    /**
+     * The {@code integrity_drop_receipt_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: integrity_drop_receipt_enabled:[40223,"bool",!1,!0]
+     */
+    public static final ABProp INTEGRITY_DROP_RECEIPT_ENABLED = new ABProp(40223, "false", "true");
+
+    /**
+     * The {@code mex_group_get_group_info_by_add_request} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: mex_group_get_group_info_by_add_request:[40230,"bool",!1,!1]
+     */
+    public static final ABProp MEX_GROUP_GET_GROUP_INFO_BY_ADD_REQUEST = new ABProp(40230, "false", "false");
+
+    /**
+     * The {@code ai_meta_ai_thread_sync_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_meta_ai_thread_sync_enabled:[40234,"bool",!1,!1]
+     */
+    public static final ABProp AI_META_AI_THREAD_SYNC_ENABLED = new ABProp(40234, "false", "false");
+
+    /**
+     * The {@code upr_payments_deep_link} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: upr_payments_deep_link:[40245,"bool",!1,!1]
+     */
+    public static final ABProp UPR_PAYMENTS_DEEP_LINK = new ABProp(40245, "false", "false");
+
+    /**
+     * The {@code in_p2m_payments_deep_link} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: in_p2m_payments_deep_link:[40250,"bool",!1,!1]
+     */
+    public static final ABProp IN_P2M_PAYMENTS_DEEP_LINK = new ABProp(40250, "false", "false");
+
+    /**
+     * The {@code br_p2m_payments_deep_link} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_p2m_payments_deep_link:[40251,"bool",!1,!1]
+     */
+    public static final ABProp BR_P2M_PAYMENTS_DEEP_LINK = new ABProp(40251, "false", "false");
+
+    /**
+     * The {@code smb_business_broadcast_pro_enabled_with_exposure} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_business_broadcast_pro_enabled_with_exposure:[40264,"bool",!1,!0]
+     */
+    public static final ABProp SMB_BUSINESS_BROADCAST_PRO_ENABLED_WITH_EXPOSURE = new ABProp(40264, "false", "true");
+
+    /**
+     * The {@code falco_canonical_field_values_to_ignore} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: falco_canonical_field_values_to_ignore:[40268,"string","",""]
+     */
+    public static final ABProp FALCO_CANONICAL_FIELD_VALUES_TO_IGNORE = new ABProp(40268, "", "");
+
+    /**
+     * The {@code wa_web_calling_frequently_contacted_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_frequently_contacted_enabled:[40279,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_CALLING_FREQUENTLY_CONTACTED_ENABLED = new ABProp(40279, "false", "true");
+
+    /**
+     * The {@code web_usync_privacy_hints} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_usync_privacy_hints:[40287,"bool",!1,!0]
+     */
+    public static final ABProp WEB_USYNC_PRIVACY_HINTS = new ABProp(40287, "false", "true");
+
+    /**
+     * The {@code aura_premium_sticker_regular_sheet_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_premium_sticker_regular_sheet_enabled:[40291,"bool",!1,!1]
+     */
+    public static final ABProp AURA_PREMIUM_STICKER_REGULAR_SHEET_ENABLED = new ABProp(40291, "false", "false");
+
+    /**
+     * The {@code ai_hatch_approval_history_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_approval_history_enabled:[40293,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_APPROVAL_HISTORY_ENABLED = new ABProp(40293, "false", "true");
+
+    /**
+     * The {@code wa_web_screen_share_receiver_zoom_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_screen_share_receiver_zoom_enabled:[40297,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_SCREEN_SHARE_RECEIVER_ZOOM_ENABLED = new ABProp(40297, "false", "true");
+
+    /**
+     * The {@code biz_ai_agent_chat_a2ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_agent_chat_a2ui_enabled:[40303,"bool",!1,!0]
+     */
+    public static final ABProp BIZ_AI_AGENT_CHAT_A2UI_ENABLED = new ABProp(40303, "false", "true");
+
+    /**
+     * The {@code wa_web_start_chat_context_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_start_chat_context_ui_enabled:[40331,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_START_CHAT_CONTEXT_UI_ENABLED = new ABProp(40331, "false", "true");
+
+    /**
+     * The {@code wa_web_start_chat_context_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_start_chat_context_enabled:[40332,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_START_CHAT_CONTEXT_ENABLED = new ABProp(40332, "false", "true");
+
+    /**
+     * The {@code md_omitted_conversation_metadata_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: md_omitted_conversation_metadata_enabled:[40347,"bool",!1,!1]
+     */
+    public static final ABProp MD_OMITTED_CONVERSATION_METADATA_ENABLED = new ABProp(40347, "false", "false");
+
+    /**
+     * The {@code big_screen_drag_and_drop_chat_improvements_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: big_screen_drag_and_drop_chat_improvements_enabled:[40348,"bool",!1,!1]
+     */
+    public static final ABProp BIG_SCREEN_DRAG_AND_DROP_CHAT_IMPROVEMENTS_ENABLED = new ABProp(40348, "false", "false");
+
+    /**
+     * The {@code music_on_chats_lyrics_word_by_word_offsets_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: music_on_chats_lyrics_word_by_word_offsets_enabled:[40360,"bool",!1,!1]
+     */
+    public static final ABProp MUSIC_ON_CHATS_LYRICS_WORD_BY_WORD_OFFSETS_ENABLED = new ABProp(40360, "false", "false");
+
+    /**
+     * The {@code community_permissions_join_request_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: community_permissions_join_request_enabled:[40365,"bool",!1,!1]
+     */
+    public static final ABProp COMMUNITY_PERMISSIONS_JOIN_REQUEST_ENABLED = new ABProp(40365, "false", "false");
+
+    /**
+     * The {@code orders_deprecation_exposure} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: orders_deprecation_exposure:[40368,"bool",!1,!1]
+     */
+    public static final ABProp ORDERS_DEPRECATION_EXPOSURE = new ABProp(40368, "false", "false");
+
+    /**
+     * The {@code ai_hatch_in_app_activation_flow_type} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_in_app_activation_flow_type:[40383,"int",0,0]
+     */
+    public static final ABProp AI_HATCH_IN_APP_ACTIVATION_FLOW_TYPE = new ABProp(40383, "0", "0");
+
+    /**
+     * The {@code win_hybrid_push_task_all_banners_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_push_task_all_banners_enabled:[40423,"bool",!1,!0]
+     */
+    public static final ABProp WIN_HYBRID_PUSH_TASK_ALL_BANNERS_ENABLED = new ABProp(40423, "false", "true");
+
+    /**
+     * The {@code br_api_offers_text_detection_cta_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_api_offers_text_detection_cta_enabled:[40429,"bool",!1,!1]
+     */
+    public static final ABProp BR_API_OFFERS_TEXT_DETECTION_CTA_ENABLED = new ABProp(40429, "false", "false");
+
+    /**
+     * The {@code ai_hatch_peer_pairing_card_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_peer_pairing_card_enabled:[40436,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_PEER_PAIRING_CARD_ENABLED = new ABProp(40436, "false", "false");
+
+    /**
+     * The {@code a2ui_fallback_show_timestamp} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: a2ui_fallback_show_timestamp:[40437,"bool",!1,!0]
+     */
+    public static final ABProp A2UI_FALLBACK_SHOW_TIMESTAMP = new ABProp(40437, "false", "true");
+
+    /**
+     * The {@code web_contacts_and_groups_online_now_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_contacts_and_groups_online_now_enabled:[40460,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CONTACTS_AND_GROUPS_ONLINE_NOW_ENABLED = new ABProp(40460, "false", "false");
+
+    /**
+     * The {@code web_promote_group_actions_to_admins} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_promote_group_actions_to_admins:[40469,"bool",!1,!1]
+     */
+    public static final ABProp WEB_PROMOTE_GROUP_ACTIONS_TO_ADMINS = new ABProp(40469, "false", "false");
+
+    /**
+     * The {@code web_uplevel_pending_join_requests} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_uplevel_pending_join_requests:[40472,"bool",!1,!1]
+     */
+    public static final ABProp WEB_UPLEVEL_PENDING_JOIN_REQUESTS = new ABProp(40472, "false", "false");
+
+    /**
+     * The {@code win_hybrid_background_run_records_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_background_run_records_enabled:[40473,"bool",!0,!0]
+     */
+    public static final ABProp WIN_HYBRID_BACKGROUND_RUN_RECORDS_ENABLED = new ABProp(40473, "true", "true");
+
+    /**
+     * The {@code payment_links_psp_logo_allowlist} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payment_links_psp_logo_allowlist:[40482,"string","{}","{\"mercadopago\":[\"og_image\",\"resource\"],\"stone\":[\"og_image\",\"resource\"]}"]
+     */
+    public static final ABProp PAYMENT_LINKS_PSP_LOGO_ALLOWLIST = new ABProp(40482, "{}", "{\"mercadopago\":[\"og_image\",\"resource\"],\"stone\":[\"og_image\",\"resource\"]}");
+
+    /**
+     * The {@code web_anr_native_app_state_async_reads_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_anr_native_app_state_async_reads_enabled:[40486,"bool",!1,!1]
+     */
+    public static final ABProp WEB_ANR_NATIVE_APP_STATE_ASYNC_READS_ENABLED = new ABProp(40486, "false", "false");
+
+    /**
+     * The {@code web_anr_batch_profile_picture_updates_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_anr_batch_profile_picture_updates_enabled:[40487,"bool",!1,!1]
+     */
+    public static final ABProp WEB_ANR_BATCH_PROFILE_PICTURE_UPDATES_ENABLED = new ABProp(40487, "false", "false");
+
+    /**
+     * The {@code web_anr_cache_media_file_exists_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_anr_cache_media_file_exists_enabled:[40488,"bool",!1,!1]
+     */
+    public static final ABProp WEB_ANR_CACHE_MEDIA_FILE_EXISTS_ENABLED = new ABProp(40488, "false", "false");
+
+    /**
+     * The {@code web_anr_voip_bridge_json_events_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_anr_voip_bridge_json_events_enabled:[40489,"bool",!1,!1]
+     */
+    public static final ABProp WEB_ANR_VOIP_BRIDGE_JSON_EVENTS_ENABLED = new ABProp(40489, "false", "false");
+
+    /**
+     * The {@code web_anr_batch_voip_pn_jid_bridge_operations} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_anr_batch_voip_pn_jid_bridge_operations:[40490,"bool",!1,!1]
+     */
+    public static final ABProp WEB_ANR_BATCH_VOIP_PN_JID_BRIDGE_OPERATIONS = new ABProp(40490, "false", "false");
+
+    /**
+     * The {@code web_anr_batch_close_notification_bridge_operations} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_anr_batch_close_notification_bridge_operations:[40491,"bool",!1,!1]
+     */
+    public static final ABProp WEB_ANR_BATCH_CLOSE_NOTIFICATION_BRIDGE_OPERATIONS = new ABProp(40491, "false", "false");
+
+    /**
+     * The {@code web_anr_hybrid_bridge_json_events_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_anr_hybrid_bridge_json_events_enabled:[40492,"bool",!1,!1]
+     */
+    public static final ABProp WEB_ANR_HYBRID_BRIDGE_JSON_EVENTS_ENABLED = new ABProp(40492, "false", "false");
+
+    /**
+     * The {@code web_voip_set_self_country_code_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_set_self_country_code_enabled:[40493,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_SET_SELF_COUNTRY_CODE_ENABLED = new ABProp(40493, "false", "false");
+
+    /**
+     * The {@code web_aura_ringtones_windows_cache_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_aura_ringtones_windows_cache_enabled:[40494,"bool",!1,!1]
+     */
+    public static final ABProp WEB_AURA_RINGTONES_WINDOWS_CACHE_ENABLED = new ABProp(40494, "false", "false");
+
+    /**
+     * The {@code win_hybrid_bridge_work_off_ui_thread_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_bridge_work_off_ui_thread_enabled:[40495,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_BRIDGE_WORK_OFF_UI_THREAD_ENABLED = new ABProp(40495, "false", "false");
+
+    /**
+     * The {@code web_anr_app_launch_skew_rtt_guard_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_anr_app_launch_skew_rtt_guard_enabled:[40496,"bool",!1,!1]
+     */
+    public static final ABProp WEB_ANR_APP_LAUNCH_SKEW_RTT_GUARD_ENABLED = new ABProp(40496, "false", "false");
+
+    /**
+     * The {@code win_hybrid_renderer_failure_max_reloads} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_renderer_failure_max_reloads:[40531,"int",0,3]
+     */
+    public static final ABProp WIN_HYBRID_RENDERER_FAILURE_MAX_RELOADS = new ABProp(40531, "0", "3");
+
+    /**
+     * The {@code username_peer_learning_gate_killswitch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_peer_learning_gate_killswitch:[40532,"bool",!0,!0]
+     */
+    public static final ABProp USERNAME_PEER_LEARNING_GATE_KILLSWITCH = new ABProp(40532, "true", "true");
+
+    /**
+     * The {@code ai_hatch_subscription_iac_kill_switch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_subscription_iac_kill_switch:[40534,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_SUBSCRIPTION_IAC_KILL_SWITCH = new ABProp(40534, "false", "false");
+
+    /**
+     * The {@code voip_enable_1to1_accepted_elsewhere_call_log_update} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: voip_enable_1to1_accepted_elsewhere_call_log_update:[40535,"bool",!1,!1]
+     */
+    public static final ABProp VOIP_ENABLE_1TO1_ACCEPTED_ELSEWHERE_CALL_LOG_UPDATE = new ABProp(40535, "false", "false");
+
+    /**
+     * The {@code wa_msg_tctoken_receive_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_msg_tctoken_receive_enabled:[40575,"bool",!1,!1]
+     */
+    public static final ABProp WA_MSG_TCTOKEN_RECEIVE_ENABLED = new ABProp(40575, "false", "false");
+
+    /**
+     * The {@code wa_web_quick_reaction_in_context_menu} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_quick_reaction_in_context_menu:[40581,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_QUICK_REACTION_IN_CONTEXT_MENU = new ABProp(40581, "false", "false");
+
+    /**
+     * The {@code calling_abprop_bucket_codes} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_abprop_bucket_codes:[40587,"string","",""]
+     */
+    public static final ABProp CALLING_ABPROP_BUCKET_CODES = new ABProp(40587, "", "");
+
+    /**
+     * The {@code aura_original_quality_image_quality} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_original_quality_image_quality:[40592,"int",95,95]
+     */
+    public static final ABProp AURA_ORIGINAL_QUALITY_IMAGE_QUALITY = new ABProp(40592, "95", "95");
+
+    /**
+     * The {@code www_native_ads_xplatform_drafts_dummy_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: www_native_ads_xplatform_drafts_dummy_enabled:[40602,"bool",!1,!1]
+     */
+    public static final ABProp WWW_NATIVE_ADS_XPLATFORM_DRAFTS_DUMMY_ENABLED = new ABProp(40602, "false", "false");
+
+    /**
+     * The {@code www_native_ads_xplatform_drafts_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: www_native_ads_xplatform_drafts_enabled:[40603,"bool",!1,!1]
+     */
+    public static final ABProp WWW_NATIVE_ADS_XPLATFORM_DRAFTS_ENABLED = new ABProp(40603, "false", "false");
+
+    /**
+     * The {@code web_group_info_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_group_info_v2:[40613,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GROUP_INFO_V2 = new ABProp(40613, "false", "false");
+
+    /**
+     * The {@code wa_web_draft_ad_business_home_card_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_draft_ad_business_home_card_enabled:[40619,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_DRAFT_AD_BUSINESS_HOME_CARD_ENABLED = new ABProp(40619, "false", "false");
+
+    /**
+     * The {@code wa_web_draft_ad_business_home_card_dummy} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_draft_ad_business_home_card_dummy:[40620,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_DRAFT_AD_BUSINESS_HOME_CARD_DUMMY = new ABProp(40620, "false", "false");
+
+    /**
+     * The {@code web_voip_audio_pipeline_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_audio_pipeline_v2:[40623,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_AUDIO_PIPELINE_V2 = new ABProp(40623, "false", "false");
+
+    /**
+     * The {@code wa_web_meta_one_biz_ai_additional_entry_points_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_meta_one_biz_ai_additional_entry_points_enabled:[40644,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_META_ONE_BIZ_AI_ADDITIONAL_ENTRY_POINTS_ENABLED = new ABProp(40644, "false", "false");
+
+    /**
+     * The {@code web_status_skip_failed_primary_skdm_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_skip_failed_primary_skdm_enabled:[40647,"bool",!1,!1]
+     */
+    public static final ABProp WEB_STATUS_SKIP_FAILED_PRIMARY_SKDM_ENABLED = new ABProp(40647, "false", "false");
+
+    /**
+     * The {@code win_hybrid_startup_telemetry_level} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_startup_telemetry_level:[40650,"int",0,2]
+     */
+    public static final ABProp WIN_HYBRID_STARTUP_TELEMETRY_LEVEL = new ABProp(40650, "0", "2");
+
+    /**
+     * The {@code win_hybrid_multi_account_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_multi_account_enabled:[40655,"bool",!1,!0]
+     */
+    public static final ABProp WIN_HYBRID_MULTI_ACCOUNT_ENABLED = new ABProp(40655, "false", "true");
+
+    /**
+     * The {@code web_employee_slash_commands_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_employee_slash_commands_enabled:[40656,"bool",!1,!1]
+     */
+    public static final ABProp WEB_EMPLOYEE_SLASH_COMMANDS_ENABLED = new ABProp(40656, "false", "false");
+
+    /**
+     * The {@code ai_hatch_3p_bot_channel_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_3p_bot_channel_enabled:[40686,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_3P_BOT_CHANNEL_ENABLED = new ABProp(40686, "false", "false");
+
+    /**
+     * The {@code web_status_load_timer_pause_on_bg_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_load_timer_pause_on_bg_enabled:[40689,"bool",!1,!1]
+     */
+    public static final ABProp WEB_STATUS_LOAD_TIMER_PAUSE_ON_BG_ENABLED = new ABProp(40689, "false", "false");
+
+    /**
+     * The {@code smb_business_broadcast_pro_smart_audiences_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_business_broadcast_pro_smart_audiences_enabled:[40699,"bool",!1,!0]
+     */
+    public static final ABProp SMB_BUSINESS_BROADCAST_PRO_SMART_AUDIENCES_ENABLED = new ABProp(40699, "false", "true");
+
+    /**
+     * The {@code call_setup_definition_fix} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_setup_definition_fix:[40735,"bool",!1,!1]
+     */
+    public static final ABProp CALL_SETUP_DEFINITION_FIX = new ABProp(40735, "false", "false");
+
+    /**
+     * The {@code acs_graphql_issuance_projects} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: acs_graphql_issuance_projects:[40762,"string","",""]
+     */
+    public static final ABProp ACS_GRAPHQL_ISSUANCE_PROJECTS = new ABProp(40762, "", "");
+
+    /**
+     * The {@code web_edit_group_permissions_inline_in_modal} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_edit_group_permissions_inline_in_modal:[40769,"bool",!1,!1]
+     */
+    public static final ABProp WEB_EDIT_GROUP_PERMISSIONS_INLINE_IN_MODAL = new ABProp(40769, "false", "false");
+
+    /**
+     * The {@code status_notify_broadcast_addressing_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_notify_broadcast_addressing_enabled:[40773,"bool",!1,!1]
+     */
+    public static final ABProp STATUS_NOTIFY_BROADCAST_ADDRESSING_ENABLED = new ABProp(40773, "false", "false");
+
+    /**
+     * The {@code av1_video_dual_upload_chat_bitrate_multiplier} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: av1_video_dual_upload_chat_bitrate_multiplier:[40787,"int",100,100]
+     */
+    public static final ABProp AV1_VIDEO_DUAL_UPLOAD_CHAT_BITRATE_MULTIPLIER = new ABProp(40787, "100", "100");
+
+    /**
+     * The {@code ks_zip_archive_check_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ks_zip_archive_check_enabled:[40795,"bool",!1,!0]
+     */
+    public static final ABProp KS_ZIP_ARCHIVE_CHECK_ENABLED = new ABProp(40795, "false", "true");
+
+    /**
+     * The {@code enhanced_mention_suggestions_restrict_add_tap_target} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enhanced_mention_suggestions_restrict_add_tap_target:[40820,"bool",!1,!1]
+     */
+    public static final ABProp ENHANCED_MENTION_SUGGESTIONS_RESTRICT_ADD_TAP_TARGET = new ABProp(40820, "false", "false");
+
+    /**
+     * The {@code enable_vsr_stats} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_vsr_stats:[40846,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_VSR_STATS = new ABProp(40846, "false", "false");
+
+    /**
+     * The {@code payments_upr_confirm_reminder_delay_minutes} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_confirm_reminder_delay_minutes:[40882,"int",240,1]
+     */
+    public static final ABProp PAYMENTS_UPR_CONFIRM_REMINDER_DELAY_MINUTES = new ABProp(40882, "240", "1");
+
+    /**
+     * The {@code smb_business_broadcast_pro_scheduled_sends_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_business_broadcast_pro_scheduled_sends_enabled:[40893,"bool",!1,!1]
+     */
+    public static final ABProp SMB_BUSINESS_BROADCAST_PRO_SCHEDULED_SENDS_ENABLED = new ABProp(40893, "false", "false");
+
+    /**
+     * The {@code smb_web_customer_manager_nux_debug_tools_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_customer_manager_nux_debug_tools_enabled:[40896,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_CUSTOMER_MANAGER_NUX_DEBUG_TOOLS_ENABLED = new ABProp(40896, "false", "false");
+
+    /**
+     * The {@code web_mex_contact_discovery_bulk_import_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_mex_contact_discovery_bulk_import_enabled:[40908,"bool",!1,!1]
+     */
+    public static final ABProp WEB_MEX_CONTACT_DISCOVERY_BULK_IMPORT_ENABLED = new ABProp(40908, "false", "false");
+
+    /**
+     * The {@code web_mex_contact_discovery_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_mex_contact_discovery_enabled:[40909,"bool",!1,!1]
+     */
+    public static final ABProp WEB_MEX_CONTACT_DISCOVERY_ENABLED = new ABProp(40909, "false", "false");
+
+    /**
+     * The {@code web_mex_contacts_delta_sync_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_mex_contacts_delta_sync_enabled:[40910,"bool",!1,!1]
+     */
+    public static final ABProp WEB_MEX_CONTACTS_DELTA_SYNC_ENABLED = new ABProp(40910, "false", "false");
+
+    /**
+     * The {@code br_consumer_promotions_in_purchase_hub_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_consumer_promotions_in_purchase_hub_enabled:[40911,"bool",!1,!1]
+     */
+    public static final ABProp BR_CONSUMER_PROMOTIONS_IN_PURCHASE_HUB_ENABLED = new ABProp(40911, "false", "false");
+
+    /**
+     * The {@code web_status_drag_and_drop_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_drag_and_drop_enabled:[40953,"bool",!1,!1]
+     */
+    public static final ABProp WEB_STATUS_DRAG_AND_DROP_ENABLED = new ABProp(40953, "false", "false");
+
+    /**
+     * The {@code channels_quick_share_to_status_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_quick_share_to_status_ui_enabled:[40962,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_QUICK_SHARE_TO_STATUS_UI_ENABLED = new ABProp(40962, "false", "false");
+
+    /**
+     * The {@code aura_original_quality_media_kill_switch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_original_quality_media_kill_switch:[40965,"bool",!1,!1]
+     */
+    public static final ABProp AURA_ORIGINAL_QUALITY_MEDIA_KILL_SWITCH = new ABProp(40965, "false", "false");
+
+    /**
+     * The {@code wa_web_smb_meta_one_mobile_signup_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_smb_meta_one_mobile_signup_enabled:[40976,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SMB_META_ONE_MOBILE_SIGNUP_ENABLED = new ABProp(40976, "false", "false");
+
+    /**
+     * The {@code web_voip_skip_post_handoff_fieldstats_cleanup} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_skip_post_handoff_fieldstats_cleanup:[40987,"bool",!1,!0]
+     */
+    public static final ABProp WEB_VOIP_SKIP_POST_HANDOFF_FIELDSTATS_CLEANUP = new ABProp(40987, "false", "true");
+
+    /**
+     * The {@code web_syncd_individual_mutation_index_lookup} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_syncd_individual_mutation_index_lookup:[40988,"bool",!1,!0]
+     */
+    public static final ABProp WEB_SYNCD_INDIVIDUAL_MUTATION_INDEX_LOOKUP = new ABProp(40988, "false", "true");
+
+    /**
+     * The {@code channels_stars_count_sender_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_stars_count_sender_enabled:[41026,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_STARS_COUNT_SENDER_ENABLED = new ABProp(41026, "false", "false");
+
+    /**
+     * The {@code ai_hatch_cvm_pin_collection_on_companions_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_cvm_pin_collection_on_companions_enabled:[41048,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_CVM_PIN_COLLECTION_ON_COMPANIONS_ENABLED = new ABProp(41048, "false", "false");
+
+    /**
+     * The {@code wa_web_not_receiving_notifications_banner_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_not_receiving_notifications_banner_enabled:[41056,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_NOT_RECEIVING_NOTIFICATIONS_BANNER_ENABLED = new ABProp(41056, "false", "true");
+
+    /**
+     * The {@code biz_message_tap_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_message_tap_logging_enabled:[41059,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_MESSAGE_TAP_LOGGING_ENABLED = new ABProp(41059, "false", "false");
+
+    /**
+     * The {@code br_payments_multiple_pix_codes_in_message_detection_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_payments_multiple_pix_codes_in_message_detection_enabled:[41066,"bool",!1,!1]
+     */
+    public static final ABProp BR_PAYMENTS_MULTIPLE_PIX_CODES_IN_MESSAGE_DETECTION_ENABLED = new ABProp(41066, "false", "false");
+
+    /**
+     * The {@code web_landing_page_group_button} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_landing_page_group_button:[41067,"bool",!1,!1]
+     */
+    public static final ABProp WEB_LANDING_PAGE_GROUP_BUTTON = new ABProp(41067, "false", "false");
+
+    /**
+     * The {@code channel_chats_list_dim_muted_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channel_chats_list_dim_muted_enabled:[41077,"bool",!1,!1]
+     */
+    public static final ABProp CHANNEL_CHATS_LIST_DIM_MUTED_ENABLED = new ABProp(41077, "false", "false");
+
+    /**
+     * The {@code wa_web_hd_download_nux_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_hd_download_nux_enabled:[41080,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_HD_DOWNLOAD_NUX_ENABLED = new ABProp(41080, "false", "true");
+
+    /**
+     * The {@code web_album_group_cancel_retry_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_album_group_cancel_retry_enabled:[41087,"bool",!1,!0]
+     */
+    public static final ABProp WEB_ALBUM_GROUP_CANCEL_RETRY_ENABLED = new ABProp(41087, "false", "true");
+
+    /**
+     * The {@code sticker_suggestion_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sticker_suggestion_enabled:[41093,"bool",!1,!1]
+     */
+    public static final ABProp STICKER_SUGGESTION_ENABLED = new ABProp(41093, "false", "false");
+
+    /**
+     * The {@code web_employee_commands_zero_click_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_employee_commands_zero_click_enabled:[41095,"bool",!1,!1]
+     */
+    public static final ABProp WEB_EMPLOYEE_COMMANDS_ZERO_CLICK_ENABLED = new ABProp(41095, "false", "false");
+
+    /**
+     * The {@code web_giphy_sticker_search_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_giphy_sticker_search_enabled:[41098,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GIPHY_STICKER_SEARCH_ENABLED = new ABProp(41098, "false", "false");
+
+    /**
+     * The {@code biz_message_tap_logging_unstructured_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_message_tap_logging_unstructured_enabled:[41114,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_MESSAGE_TAP_LOGGING_UNSTRUCTURED_ENABLED = new ABProp(41114, "false", "false");
+
+    /**
+     * The {@code web_status_bad_ux_logging_parity_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_status_bad_ux_logging_parity_enabled:[41116,"bool",!1,!1]
+     */
+    public static final ABProp WEB_STATUS_BAD_UX_LOGGING_PARITY_ENABLED = new ABProp(41116, "false", "false");
+
+    /**
+     * The {@code aura_profile_name_badge_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_profile_name_badge_enabled:[41126,"bool",!1,!1]
+     */
+    public static final ABProp AURA_PROFILE_NAME_BADGE_ENABLED = new ABProp(41126, "false", "false");
+
+    /**
+     * The {@code aura_profile_name_badge_force_for_all} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_profile_name_badge_force_for_all:[41127,"bool",!1,!1]
+     */
+    public static final ABProp AURA_PROFILE_NAME_BADGE_FORCE_FOR_ALL = new ABProp(41127, "false", "false");
+
+    /**
+     * The {@code wa_web_show_av1_video} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_show_av1_video:[41129,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SHOW_AV1_VIDEO = new ABProp(41129, "false", "false");
+
+    /**
+     * The {@code payments_upr_confirmation_receive_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_confirmation_receive_enabled:[41132,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_CONFIRMATION_RECEIVE_ENABLED = new ABProp(41132, "false", "true");
+
+    /**
+     * The {@code whats_happening_emoji_only_creation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: whats_happening_emoji_only_creation_enabled:[41139,"bool",!1,!1]
+     */
+    public static final ABProp WHATS_HAPPENING_EMOJI_ONLY_CREATION_ENABLED = new ABProp(41139, "false", "false");
+
+    /**
+     * The {@code username_pn_sharing_ui_settings_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_pn_sharing_ui_settings_enabled:[41173,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_PN_SHARING_UI_SETTINGS_ENABLED = new ABProp(41173, "false", "false");
+
+    /**
+     * The {@code ai_hatch_hitl_approval_in_notification_enable} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_hitl_approval_in_notification_enable:[41174,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_HITL_APPROVAL_IN_NOTIFICATION_ENABLE = new ABProp(41174, "false", "true");
+
+    /**
+     * The {@code web_voip_main_thread_lock_fixes} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_main_thread_lock_fixes:[41190,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_MAIN_THREAD_LOCK_FIXES = new ABProp(41190, "false", "false");
+
+    /**
+     * The {@code web_voip_missing_device_audio_fallback_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_missing_device_audio_fallback_mode:[41191,"int",0,0]
+     */
+    public static final ABProp WEB_VOIP_MISSING_DEVICE_AUDIO_FALLBACK_MODE = new ABProp(41191, "0", "0");
+
+    /**
+     * The {@code smb_business_broadcast_pro_duplicate_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_business_broadcast_pro_duplicate_enabled:[41199,"bool",!1,!1]
+     */
+    public static final ABProp SMB_BUSINESS_BROADCAST_PRO_DUPLICATE_ENABLED = new ABProp(41199, "false", "false");
+
+    /**
+     * The {@code biz_vpv_coverage_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_vpv_coverage_logging_enabled:[41210,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_VPV_COVERAGE_LOGGING_ENABLED = new ABProp(41210, "false", "false");
+
+    /**
+     * The {@code aura_profile_name_badge_benefit_active} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_profile_name_badge_benefit_active:[41216,"bool",!1,!1]
+     */
+    public static final ABProp AURA_PROFILE_NAME_BADGE_BENEFIT_ACTIVE = new ABProp(41216, "false", "false");
+
+    /**
+     * The {@code web_encryption_page_visit_logging} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_encryption_page_visit_logging:[41248,"bool",!0,!0]
+     */
+    public static final ABProp WEB_ENCRYPTION_PAGE_VISIT_LOGGING = new ABProp(41248, "true", "true");
+
+    /**
+     * The {@code web_chat_list_bold_title_and_sender} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_chat_list_bold_title_and_sender:[41285,"bool",!1,!0]
+     */
+    public static final ABProp WEB_CHAT_LIST_BOLD_TITLE_AND_SENDER = new ABProp(41285, "false", "true");
+
+    /**
+     * The {@code web_voip_deferred_boot_recent_caller_eager_days} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_deferred_boot_recent_caller_eager_days:[41300,"int",0,0]
+     */
+    public static final ABProp WEB_VOIP_DEFERRED_BOOT_RECENT_CALLER_EAGER_DAYS = new ABProp(41300, "0", "0");
+
+    /**
+     * The {@code username_pn_sharing_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_pn_sharing_enabled:[41304,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_PN_SHARING_ENABLED = new ABProp(41304, "false", "false");
+
+    /**
+     * The {@code web_album_star_as_one_message_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_album_star_as_one_message_enabled:[41329,"bool",!1,!0]
+     */
+    public static final ABProp WEB_ALBUM_STAR_AS_ONE_MESSAGE_ENABLED = new ABProp(41329, "false", "true");
+
+    /**
+     * The {@code web_voip_init_reliability_level} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_init_reliability_level:[41354,"int",0,0]
+     */
+    public static final ABProp WEB_VOIP_INIT_RELIABILITY_LEVEL = new ABProp(41354, "0", "0");
+
+    /**
+     * The {@code wag_voice_messages_sandbox_killswitch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wag_voice_messages_sandbox_killswitch:[41356,"bool",!1,!1]
+     */
+    public static final ABProp WAG_VOICE_MESSAGES_SANDBOX_KILLSWITCH = new ABProp(41356, "false", "false");
+
+    /**
+     * The {@code ks_audio_claimed_type_validation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ks_audio_claimed_type_validation_enabled:[41378,"bool",!1,!0]
+     */
+    public static final ABProp KS_AUDIO_CLAIMED_TYPE_VALIDATION_ENABLED = new ABProp(41378, "false", "true");
+
+    /**
+     * The {@code web_vc_css_bg_scan_children_first} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_vc_css_bg_scan_children_first:[41387,"bool",!1,!0]
+     */
+    public static final ABProp WEB_VC_CSS_BG_SCAN_CHILDREN_FIRST = new ABProp(41387, "false", "true");
+
+    /**
+     * The {@code payments_upr_bubble_layout_v2_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_upr_bubble_layout_v2_enabled:[41391,"bool",!1,!0]
+     */
+    public static final ABProp PAYMENTS_UPR_BUBBLE_LAYOUT_V2_ENABLED = new ABProp(41391, "false", "true");
+
+    /**
+     * The {@code web_invite_options_in_add_members_variant} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_invite_options_in_add_members_variant:[41400,"int",0,0]
+     */
+    public static final ABProp WEB_INVITE_OPTIONS_IN_ADD_MEMBERS_VARIANT = new ABProp(41400, "0", "0");
+
+    /**
+     * The {@code web_employee_thanks_recipient_lookup_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_employee_thanks_recipient_lookup_enabled:[41405,"bool",!1,!1]
+     */
+    public static final ABProp WEB_EMPLOYEE_THANKS_RECIPIENT_LOOKUP_ENABLED = new ABProp(41405, "false", "false");
+
+    /**
+     * The {@code win_hybrid_native_bridge_tracing_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_native_bridge_tracing_enabled:[41411,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_NATIVE_BRIDGE_TRACING_ENABLED = new ABProp(41411, "false", "false");
+
+    /**
+     * The {@code win_hybrid_native_bridge_telemetry_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_native_bridge_telemetry_enabled:[41412,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_NATIVE_BRIDGE_TELEMETRY_ENABLED = new ABProp(41412, "false", "false");
+
+    /**
+     * The {@code sound_stickers_audio_loop_count} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sound_stickers_audio_loop_count:[41423,"int",3,3]
+     */
+    public static final ABProp SOUND_STICKERS_AUDIO_LOOP_COUNT = new ABProp(41423, "3", "3");
+
+    /**
+     * The {@code instants_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: instants_receiver_enabled:[41426,"bool",!1,!1]
+     */
+    public static final ABProp INSTANTS_RECEIVER_ENABLED = new ABProp(41426, "false", "false");
+
+    /**
+     * The {@code username_pn_sharing_companion_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_pn_sharing_companion_enabled:[41430,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_PN_SHARING_COMPANION_ENABLED = new ABProp(41430, "false", "false");
+
+    /**
+     * The {@code smb_qp_bb_chat_list_banner_no_dismiss_cap} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_qp_bb_chat_list_banner_no_dismiss_cap:[41447,"bool",!1,!1]
+     */
+    public static final ABProp SMB_QP_BB_CHAT_LIST_BANNER_NO_DISMISS_CAP = new ABProp(41447, "false", "false");
+
+    /**
+     * The {@code web_bbo_enable_appointment_message} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_bbo_enable_appointment_message:[41467,"bool",!1,!0]
+     */
+    public static final ABProp WEB_BBO_ENABLE_APPOINTMENT_MESSAGE = new ABProp(41467, "false", "true");
+
+    /**
+     * The {@code waweb_status_close_friends_poster_side_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: waweb_status_close_friends_poster_side_enabled:[41493,"bool",!1,!0]
+     */
+    public static final ABProp WAWEB_STATUS_CLOSE_FRIENDS_POSTER_SIDE_ENABLED = new ABProp(41493, "false", "true");
+
+    /**
+     * The {@code web_sw_notification_click_raise_open_tab} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_sw_notification_click_raise_open_tab:[41509,"bool",!1,!1]
+     */
+    public static final ABProp WEB_SW_NOTIFICATION_CLICK_RAISE_OPEN_TAB = new ABProp(41509, "false", "false");
+
+    /**
+     * The {@code web_sw_notification_click_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_sw_notification_click_logging_enabled:[41510,"bool",!1,!1]
+     */
+    public static final ABProp WEB_SW_NOTIFICATION_CLICK_LOGGING_ENABLED = new ABProp(41510, "false", "false");
+
+    /**
+     * The {@code enable_thubms_up_for_auth_utility} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_thubms_up_for_auth_utility:[41517,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_THUBMS_UP_FOR_AUTH_UTILITY = new ABProp(41517, "false", "false");
+
+    /**
+     * The {@code ai_hatch_in_app_cvm_activation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_in_app_cvm_activation_enabled:[41522,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_IN_APP_CVM_ACTIVATION_ENABLED = new ABProp(41522, "false", "false");
+
+    /**
+     * The {@code web_new_group_ux_improvement_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_new_group_ux_improvement_enabled:[41560,"bool",!1,!1]
+     */
+    public static final ABProp WEB_NEW_GROUP_UX_IMPROVEMENT_ENABLED = new ABProp(41560, "false", "false");
+
+    /**
+     * The {@code win_hybrid_post_update_preload} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_post_update_preload:[41562,"bool",!1,!0]
+     */
+    public static final ABProp WIN_HYBRID_POST_UPDATE_PRELOAD = new ABProp(41562, "false", "true");
+
+    /**
+     * The {@code br_smb_payments_insights_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_smb_payments_insights_enabled:[41599,"bool",!1,!1]
+     */
+    public static final ABProp BR_SMB_PAYMENTS_INSIGHTS_ENABLED = new ABProp(41599, "false", "false");
+
+    /**
+     * The {@code wa_web_status_viewer_refresh_level} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_viewer_refresh_level:[41601,"int",0,0]
+     */
+    public static final ABProp WA_WEB_STATUS_VIEWER_REFRESH_LEVEL = new ABProp(41601, "0", "0");
+
+    /**
+     * The {@code wa_web_calling_post_call_notifications_upsell_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_calling_post_call_notifications_upsell_enabled:[41605,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_CALLING_POST_CALL_NOTIFICATIONS_UPSELL_ENABLED = new ABProp(41605, "false", "true");
+
+    /**
+     * The {@code wa_native_ads_web_advertise_subcontent_dummy_variant} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_native_ads_web_advertise_subcontent_dummy_variant:[41608,"int",0,0]
+     */
+    public static final ABProp WA_NATIVE_ADS_WEB_ADVERTISE_SUBCONTENT_DUMMY_VARIANT = new ABProp(41608, "0", "0");
+
+    /**
+     * The {@code wa_native_ads_web_advertise_subcontent_variant} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_native_ads_web_advertise_subcontent_variant:[41609,"int",0,0]
+     */
+    public static final ABProp WA_NATIVE_ADS_WEB_ADVERTISE_SUBCONTENT_VARIANT = new ABProp(41609, "0", "0");
+
+    /**
+     * The {@code wa_web_status_composer_quick_replies_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_composer_quick_replies_enabled:[41620,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_STATUS_COMPOSER_QUICK_REPLIES_ENABLED = new ABProp(41620, "false", "false");
+
+    /**
+     * The {@code forward_reach_score_send_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: forward_reach_score_send_enabled:[41634,"bool",!1,!1]
+     */
+    public static final ABProp FORWARD_REACH_SCORE_SEND_ENABLED = new ABProp(41634, "false", "false");
+
+    /**
+     * The {@code forward_reach_stats_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: forward_reach_stats_logging_enabled:[41635,"bool",!1,!1]
+     */
+    public static final ABProp FORWARD_REACH_STATS_LOGGING_ENABLED = new ABProp(41635, "false", "false");
+
+    /**
+     * The {@code forward_reach_stats_daily_bucket_cap} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: forward_reach_stats_daily_bucket_cap:[41636,"int",50,50]
+     */
+    public static final ABProp FORWARD_REACH_STATS_DAILY_BUCKET_CAP = new ABProp(41636, "50", "50");
+
+    /**
+     * The {@code group_membership_form_gem_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_membership_form_gem_enabled:[41646,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_MEMBERSHIP_FORM_GEM_ENABLED = new ABProp(41646, "false", "false");
+
+    /**
+     * The {@code system_provenance_destinations} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: system_provenance_destinations:[41649,"string","{\"destinations\": []}","{\"destinations\": []}"]
+     */
+    public static final ABProp SYSTEM_PROVENANCE_DESTINATIONS = new ABProp(41649, "{\"destinations\": []}", "{\"destinations\": []}");
+
+    /**
+     * The {@code legacy_provenance_detection_disabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: legacy_provenance_detection_disabled:[41650,"bool",!1,!1]
+     */
+    public static final ABProp LEGACY_PROVENANCE_DETECTION_DISABLED = new ABProp(41650, "false", "false");
+
+    /**
+     * The {@code anti_stripping_detection_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: anti_stripping_detection_enabled:[41651,"bool",!1,!0]
+     */
+    public static final ABProp ANTI_STRIPPING_DETECTION_ENABLED = new ABProp(41651, "false", "true");
+
+    /**
+     * The {@code username_pn_sharing_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_pn_sharing_receiver_enabled:[41664,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_PN_SHARING_RECEIVER_ENABLED = new ABProp(41664, "false", "false");
+
+    /**
+     * The {@code vod_vsr_num_setup_retries} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_vsr_num_setup_retries:[41700,"int",0,0]
+     */
+    public static final ABProp VOD_VSR_NUM_SETUP_RETRIES = new ABProp(41700, "0", "0");
+
+    /**
+     * The {@code vod_vsr_retry_interval_s} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_vsr_retry_interval_s:[41701,"int",10,10]
+     */
+    public static final ABProp VOD_VSR_RETRY_INTERVAL_S = new ABProp(41701, "10", "10");
+
+    /**
+     * The {@code payments_receipt_and_state_hide_bubble_add_receipt} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_receipt_and_state_hide_bubble_add_receipt:[41705,"bool",!1,!1]
+     */
+    public static final ABProp PAYMENTS_RECEIPT_AND_STATE_HIDE_BUBBLE_ADD_RECEIPT = new ABProp(41705, "false", "false");
+
+    /**
+     * The {@code payments_receipt_and_state_bubble_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payments_receipt_and_state_bubble_version:[41745,"int",0,0]
+     */
+    public static final ABProp PAYMENTS_RECEIPT_AND_STATE_BUBBLE_VERSION = new ABProp(41745, "0", "0");
+
+    /**
+     * The {@code aura_profile_name_badge_kill_switch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_profile_name_badge_kill_switch:[41753,"bool",!1,!1]
+     */
+    public static final ABProp AURA_PROFILE_NAME_BADGE_KILL_SWITCH = new ABProp(41753, "false", "false");
+
+    /**
+     * The {@code aura_group_reactions_entrypoint_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_group_reactions_entrypoint_enabled:[41769,"bool",!1,!1]
+     */
+    public static final ABProp AURA_GROUP_REACTIONS_ENTRYPOINT_ENABLED = new ABProp(41769, "false", "false");
+
+    /**
+     * The {@code web_empty_group_creation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_empty_group_creation_enabled:[41772,"bool",!1,!1]
+     */
+    public static final ABProp WEB_EMPTY_GROUP_CREATION_ENABLED = new ABProp(41772, "false", "false");
+
+    /**
+     * The {@code aura_group_reactions_nux_max_count} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_group_reactions_nux_max_count:[41783,"int",0,3]
+     */
+    public static final ABProp AURA_GROUP_REACTIONS_NUX_MAX_COUNT = new ABProp(41783, "0", "3");
+
+    /**
+     * The {@code poll_enable_static_add_option_msg} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_enable_static_add_option_msg:[41785,"bool",!1,!1]
+     */
+    public static final ABProp POLL_ENABLE_STATIC_ADD_OPTION_MSG = new ABProp(41785, "false", "false");
+
+    /**
+     * The {@code vod_vsr_model_load_queue_priority} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: vod_vsr_model_load_queue_priority:[41796,"int",0,0]
+     */
+    public static final ABProp VOD_VSR_MODEL_LOAD_QUEUE_PRIORITY = new ABProp(41796, "0", "0");
+
+    /**
+     * The {@code br_consumer_promotions_in_purchase_hub_variant} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: br_consumer_promotions_in_purchase_hub_variant:[41803,"int",0,0]
+     */
+    public static final ABProp BR_CONSUMER_PROMOTIONS_IN_PURCHASE_HUB_VARIANT = new ABProp(41803, "0", "0");
+
+    /**
+     * The {@code web_voip_incoming_stanza_from_heap} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_incoming_stanza_from_heap:[41822,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_INCOMING_STANZA_FROM_HEAP = new ABProp(41822, "false", "false");
+
+    /**
+     * The {@code poll_failure_recovery_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_failure_recovery_version:[41828,"int",0,0]
+     */
+    public static final ABProp POLL_FAILURE_RECOVERY_VERSION = new ABProp(41828, "0", "0");
+
+    /**
+     * The {@code web_syncd_batched_orphan_apply} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_syncd_batched_orphan_apply:[41877,"bool",!1,!0]
+     */
+    public static final ABProp WEB_SYNCD_BATCHED_ORPHAN_APPLY = new ABProp(41877, "false", "true");
+
+    /**
+     * The {@code username_pn_sharing_common_group_count} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_pn_sharing_common_group_count:[41879,"int",1,1]
+     */
+    public static final ABProp USERNAME_PN_SHARING_COMMON_GROUP_COUNT = new ABProp(41879, "1", "1");
+
+    /**
+     * The {@code ai_hatch_in_app_activation_with_subscription_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_in_app_activation_with_subscription_enabled:[41923,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_IN_APP_ACTIVATION_WITH_SUBSCRIPTION_ENABLED = new ABProp(41923, "false", "false");
+
+    /**
+     * The {@code system_provenance_allowed_fields} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: system_provenance_allowed_fields:[41936,"string","{\"fields\": [\"iptc-digital-source-type\"]}","{\"fields\": [\"iptc-digital-source-type\"]}"]
+     */
+    public static final ABProp SYSTEM_PROVENANCE_ALLOWED_FIELDS = new ABProp(41936, "{\"fields\": [\"iptc-digital-source-type\"]}", "{\"fields\": [\"iptc-digital-source-type\"]}");
+
+    /**
+     * The {@code win_hybrid_add_call_participants_async_lookup_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_add_call_participants_async_lookup_enabled:[41938,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_ADD_CALL_PARTICIPANTS_ASYNC_LOOKUP_ENABLED = new ABProp(41938, "false", "false");
+
+    /**
+     * The {@code win_hybrid_voip_perf_sampling_off_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_voip_perf_sampling_off_ui_enabled:[41939,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_VOIP_PERF_SAMPLING_OFF_UI_ENABLED = new ABProp(41939, "false", "false");
+
+    /**
+     * The {@code win_hybrid_media_file_prep_off_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_media_file_prep_off_ui_enabled:[41940,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_MEDIA_FILE_PREP_OFF_UI_ENABLED = new ABProp(41940, "false", "false");
+
+    /**
+     * The {@code win_hybrid_extension_folder_prep_off_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_extension_folder_prep_off_ui_enabled:[41941,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_EXTENSION_FOLDER_PREP_OFF_UI_ENABLED = new ABProp(41941, "false", "false");
+
+    /**
+     * The {@code status_session_split_scoped_recovery_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_session_split_scoped_recovery_enabled:[41950,"bool",!0,!0]
+     */
+    public static final ABProp STATUS_SESSION_SPLIT_SCOPED_RECOVERY_ENABLED = new ABProp(41950, "true", "true");
+
+    /**
+     * The {@code wa_web_companion_discovery_upsell_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_companion_discovery_upsell_enabled:[41953,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_COMPANION_DISCOVERY_UPSELL_ENABLED = new ABProp(41953, "false", "false");
+
+    /**
+     * The {@code web_ptt_browser_permission_button} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_ptt_browser_permission_button:[41954,"bool",!1,!1]
+     */
+    public static final ABProp WEB_PTT_BROWSER_PERMISSION_BUTTON = new ABProp(41954, "false", "false");
+
+    /**
+     * The {@code web_photo_capture_browser_permission_button} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_photo_capture_browser_permission_button:[41955,"bool",!1,!1]
+     */
+    public static final ABProp WEB_PHOTO_CAPTURE_BROWSER_PERMISSION_BUTTON = new ABProp(41955, "false", "false");
+
+    /**
+     * The {@code win_hybrid_webview_lifecycle_skip_redundant_calls_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_webview_lifecycle_skip_redundant_calls_enabled:[41968,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_WEBVIEW_LIFECYCLE_SKIP_REDUNDANT_CALLS_ENABLED = new ABProp(41968, "false", "false");
+
+    /**
+     * The {@code win_hybrid_contacts_invalidate_off_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_contacts_invalidate_off_ui_enabled:[41969,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_CONTACTS_INVALIDATE_OFF_UI_ENABLED = new ABProp(41969, "false", "false");
+
+    /**
+     * The {@code win_hybrid_contacts_invalid_chunked_commit_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_contacts_invalid_chunked_commit_enabled:[41970,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_CONTACTS_INVALID_CHUNKED_COMMIT_ENABLED = new ABProp(41970, "false", "false");
+
+    /**
+     * The {@code win_hybrid_profile_pictures_chunked_commit_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_profile_pictures_chunked_commit_enabled:[41971,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_PROFILE_PICTURES_CHUNKED_COMMIT_ENABLED = new ABProp(41971, "false", "false");
+
+    /**
+     * The {@code win_hybrid_native_to_web_events_via_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_native_to_web_events_via_ui_enabled:[41972,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_NATIVE_TO_WEB_EVENTS_VIA_UI_ENABLED = new ABProp(41972, "false", "false");
+
+    /**
+     * The {@code win_hybrid_crash_snapshot_off_caller_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_crash_snapshot_off_caller_enabled:[41973,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_CRASH_SNAPSHOT_OFF_CALLER_ENABLED = new ABProp(41973, "false", "false");
+
+    /**
+     * The {@code win_hybrid_log_upload_async_io_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_log_upload_async_io_enabled:[41974,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_LOG_UPLOAD_ASYNC_IO_ENABLED = new ABProp(41974, "false", "false");
+
+    /**
+     * The {@code win_hybrid_memory_reporter_toolhelp_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_memory_reporter_toolhelp_enabled:[41975,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_MEMORY_REPORTER_TOOLHELP_ENABLED = new ABProp(41975, "false", "false");
+
+    /**
+     * The {@code ctwa_conversion_creation_skip_agm} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_conversion_creation_skip_agm:[41995,"bool",!1,!0]
+     */
+    public static final ABProp CTWA_CONVERSION_CREATION_SKIP_AGM = new ABProp(41995, "false", "true");
+
+    /**
+     * The {@code ai_content_inspection_url_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_content_inspection_url_enabled:[41999,"bool",!1,!0]
+     */
+    public static final ABProp AI_CONTENT_INSPECTION_URL_ENABLED = new ABProp(41999, "false", "true");
+
+    /**
+     * The {@code web_gif_search_preview_commit_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_gif_search_preview_commit_enabled:[42002,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GIF_SEARCH_PREVIEW_COMMIT_ENABLED = new ABProp(42002, "false", "false");
+
+    /**
+     * The {@code web_gif_search_compact_preview_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_gif_search_compact_preview_enabled:[42003,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GIF_SEARCH_COMPACT_PREVIEW_ENABLED = new ABProp(42003, "false", "false");
+
+    /**
+     * The {@code win_hybrid_log_writer_thread_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_log_writer_thread_enabled:[42018,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_LOG_WRITER_THREAD_ENABLED = new ABProp(42018, "false", "false");
+
+    /**
+     * The {@code aura_original_quality_media_tooltips_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_original_quality_media_tooltips_enabled:[42021,"bool",!1,!1]
+     */
+    public static final ABProp AURA_ORIGINAL_QUALITY_MEDIA_TOOLTIPS_ENABLED = new ABProp(42021, "false", "false");
+
+    /**
+     * The {@code username_pn_sharing_fetch_cooldown_sec} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_pn_sharing_fetch_cooldown_sec:[42065,"int",600,600]
+     */
+    public static final ABProp USERNAME_PN_SHARING_FETCH_COOLDOWN_SEC = new ABProp(42065, "600", "600");
+
+    /**
+     * The {@code companion_prechatd_pairing_progress_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: companion_prechatd_pairing_progress_ui_enabled:[42069,"bool",!1,!1]
+     */
+    public static final ABProp COMPANION_PRECHATD_PAIRING_PROGRESS_UI_ENABLED = new ABProp(42069, "false", "false");
+
+    /**
+     * The {@code companion_critical_sync_progress_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: companion_critical_sync_progress_ui_enabled:[42073,"bool",!1,!1]
+     */
+    public static final ABProp COMPANION_CRITICAL_SYNC_PROGRESS_UI_ENABLED = new ABProp(42073, "false", "false");
+
+    /**
+     * The {@code wa_web_reply_with_selected_text} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_reply_with_selected_text:[42129,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_REPLY_WITH_SELECTED_TEXT = new ABProp(42129, "false", "false");
+
+    /**
+     * The {@code ai_hatch_group_history_share_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_group_history_share_enabled:[42143,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_GROUP_HISTORY_SHARE_ENABLED = new ABProp(42143, "false", "false");
+
+    /**
+     * The {@code web_employee_commands_prod_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_employee_commands_prod_enabled:[42155,"bool",!1,!1]
+     */
+    public static final ABProp WEB_EMPLOYEE_COMMANDS_PROD_ENABLED = new ABProp(42155, "false", "false");
+
+    /**
+     * The {@code group_join_request_batch_approval} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_join_request_batch_approval:[42161,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_JOIN_REQUEST_BATCH_APPROVAL = new ABProp(42161, "false", "false");
+
+    /**
+     * The {@code biz_ai_web_sc_failure_cache_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_web_sc_failure_cache_enabled:[42168,"bool",!0,!0]
+     */
+    public static final ABProp BIZ_AI_WEB_SC_FAILURE_CACHE_ENABLED = new ABProp(42168, "true", "true");
+
+    /**
+     * The {@code meta_one_smb_focus_schedules_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: meta_one_smb_focus_schedules_enabled:[42177,"bool",!1,!0]
+     */
+    public static final ABProp META_ONE_SMB_FOCUS_SCHEDULES_ENABLED = new ABProp(42177, "false", "true");
+
+    /**
+     * The {@code web_filtered_contacts_coalesce_recompute} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_filtered_contacts_coalesce_recompute:[42190,"bool",!1,!0]
+     */
+    public static final ABProp WEB_FILTERED_CONTACTS_COALESCE_RECOMPUTE = new ABProp(42190, "false", "true");
+
+    /**
+     * The {@code android_instants_video_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: android_instants_video_enabled:[42199,"bool",!1,!0]
+     */
+    public static final ABProp ANDROID_INSTANTS_VIDEO_ENABLED = new ABProp(42199, "false", "true");
+
+    /**
+     * The {@code sticker_suggestion_emoji_group_update_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sticker_suggestion_emoji_group_update_enabled:[42203,"bool",!1,!1]
+     */
+    public static final ABProp STICKER_SUGGESTION_EMOJI_GROUP_UPDATE_ENABLED = new ABProp(42203, "false", "false");
+
+    /**
+     * The {@code channels_questions_replies_adjusted_layout_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_questions_replies_adjusted_layout_enabled:[42209,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_QUESTIONS_REPLIES_ADJUSTED_LAYOUT_ENABLED = new ABProp(42209, "false", "false");
+
+    /**
+     * The {@code wa_web_voice_note_transcript_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_voice_note_transcript_enabled:[42214,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_VOICE_NOTE_TRANSCRIPT_ENABLED = new ABProp(42214, "false", "false");
+
+    /**
+     * The {@code aura_original_quality_media_share_extension_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_original_quality_media_share_extension_enabled:[42234,"bool",!1,!1]
+     */
+    public static final ABProp AURA_ORIGINAL_QUALITY_MEDIA_SHARE_EXTENSION_ENABLED = new ABProp(42234, "false", "false");
+
+    /**
+     * The {@code aura_pinned_chats_hidden_pins_fix_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_pinned_chats_hidden_pins_fix_enabled:[42239,"bool",!1,!1]
+     */
+    public static final ABProp AURA_PINNED_CHATS_HIDDEN_PINS_FIX_ENABLED = new ABProp(42239, "false", "false");
+
+    /**
+     * The {@code aura_pinned_chats_trim_requires_synced_benefits_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_pinned_chats_trim_requires_synced_benefits_enabled:[42240,"bool",!1,!1]
+     */
+    public static final ABProp AURA_PINNED_CHATS_TRIM_REQUIRES_SYNCED_BENEFITS_ENABLED = new ABProp(42240, "false", "false");
+
+    /**
+     * The {@code wa_subscription_resync_after_missing_active_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_subscription_resync_after_missing_active_seconds:[42241,"int",0,0]
+     */
+    public static final ABProp WA_SUBSCRIPTION_RESYNC_AFTER_MISSING_ACTIVE_SECONDS = new ABProp(42241, "0", "0");
+
+    /**
+     * The {@code win_hybrid_watchdog_normal_priority_ping_relay_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_watchdog_normal_priority_ping_relay_enabled:[42259,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_WATCHDOG_NORMAL_PRIORITY_PING_RELAY_ENABLED = new ABProp(42259, "false", "false");
+
+    /**
+     * The {@code wa_web_reply_with_selected_text_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_reply_with_selected_text_version:[42261,"int",0,0]
+     */
+    public static final ABProp WA_WEB_REPLY_WITH_SELECTED_TEXT_VERSION = new ABProp(42261, "0", "0");
+
+    /**
+     * The {@code channels_post_status_card_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_post_status_card_web_enabled:[42263,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_POST_STATUS_CARD_WEB_ENABLED = new ABProp(42263, "false", "false");
+
+    /**
+     * The {@code web_group_members_view_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_group_members_view_enabled:[42264,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GROUP_MEMBERS_VIEW_ENABLED = new ABProp(42264, "false", "false");
+
+    /**
+     * The {@code aura_premium_sticker_freemium_reset_days} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_premium_sticker_freemium_reset_days:[42273,"int",0,0]
+     */
+    public static final ABProp AURA_PREMIUM_STICKER_FREEMIUM_RESET_DAYS = new ABProp(42273, "0", "0");
+
+    /**
+     * The {@code sound_stickers_giphy_clips_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sound_stickers_giphy_clips_enabled:[42276,"bool",!1,!1]
+     */
+    public static final ABProp SOUND_STICKERS_GIPHY_CLIPS_ENABLED = new ABProp(42276, "false", "false");
+
+    /**
+     * The {@code privacy_token_backfill_requester_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: privacy_token_backfill_requester_enabled:[42278,"bool",!1,!1]
+     */
+    public static final ABProp PRIVACY_TOKEN_BACKFILL_REQUESTER_ENABLED = new ABProp(42278, "false", "false");
+
+    /**
+     * The {@code wa_web_status_playable_before_thumbnail} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_playable_before_thumbnail:[42284,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_STATUS_PLAYABLE_BEFORE_THUMBNAIL = new ABProp(42284, "false", "false");
+
+    /**
+     * The {@code ai_hatch_cvm_settings_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_cvm_settings_enabled:[42286,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_CVM_SETTINGS_ENABLED = new ABProp(42286, "false", "false");
+
+    /**
+     * The {@code wa_web_status_list_prefetch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_list_prefetch:[42287,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_STATUS_LIST_PREFETCH = new ABProp(42287, "false", "false");
+
+    /**
+     * The {@code wa_web_status_list_prefetch_depth} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_list_prefetch_depth:[42288,"int",2,2]
+     */
+    public static final ABProp WA_WEB_STATUS_LIST_PREFETCH_DEPTH = new ABProp(42288, "2", "2");
+
+    /**
+     * The {@code wa_web_status_progressive_decrypt} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_progressive_decrypt:[42292,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_STATUS_PROGRESSIVE_DECRYPT = new ABProp(42292, "false", "false");
+
+    /**
+     * The {@code aura_profile_name_badge_testing_about} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_profile_name_badge_testing_about:[42296,"bool",!1,!1]
+     */
+    public static final ABProp AURA_PROFILE_NAME_BADGE_TESTING_ABOUT = new ABProp(42296, "false", "false");
+
+    /**
+     * The {@code ai_rich_response_inline_media_side_by_side_survey_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_inline_media_side_by_side_survey_enabled:[42321,"bool",!1,!1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_INLINE_MEDIA_SIDE_BY_SIDE_SURVEY_ENABLED = new ABProp(42321, "false", "false");
+
+    /**
+     * The {@code ai_rich_response_side_by_side_survey_skip_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_side_by_side_survey_skip_enabled:[42322,"bool",!1,!1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_SIDE_BY_SIDE_SURVEY_SKIP_ENABLED = new ABProp(42322, "false", "false");
+
+    /**
+     * The {@code aura_original_quality_media_share_send_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_original_quality_media_share_send_enabled:[42323,"bool",!1,!1]
+     */
+    public static final ABProp AURA_ORIGINAL_QUALITY_MEDIA_SHARE_SEND_ENABLED = new ABProp(42323, "false", "false");
+
+    /**
+     * The {@code wabai_thread_sync_fixes_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wabai_thread_sync_fixes_enabled:[42348,"int",0,0]
+     */
+    public static final ABProp WABAI_THREAD_SYNC_FIXES_ENABLED = new ABProp(42348, "0", "0");
+
+    /**
+     * The {@code ai_hatch_cvm_activation_pairing_window_ttl} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_cvm_activation_pairing_window_ttl:[42391,"int",43200,43200]
+     */
+    public static final ABProp AI_HATCH_CVM_ACTIVATION_PAIRING_WINDOW_TTL = new ABProp(42391, "43200", "43200");
+
+    /**
+     * The {@code call_spam_prompt_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_spam_prompt_logging_enabled:[42406,"bool",!0,!0]
+     */
+    public static final ABProp CALL_SPAM_PROMPT_LOGGING_ENABLED = new ABProp(42406, "true", "true");
+
+    /**
+     * The {@code call_spam_prompt_session_id_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_spam_prompt_session_id_enabled:[42407,"bool",!1,!1]
+     */
+    public static final ABProp CALL_SPAM_PROMPT_SESSION_ID_ENABLED = new ABProp(42407, "false", "false");
+
+    /**
+     * The {@code support_wass_chat_auth_refresh_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: support_wass_chat_auth_refresh_enabled:[42420,"bool",!1,!1]
+     */
+    public static final ABProp SUPPORT_WASS_CHAT_AUTH_REFRESH_ENABLED = new ABProp(42420, "false", "false");
+
+    /**
+     * The {@code web_group_status_posting_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_group_status_posting_enabled:[42424,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GROUP_STATUS_POSTING_ENABLED = new ABProp(42424, "false", "false");
+
+    /**
+     * The {@code aura_group_reactions_server_field_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_group_reactions_server_field_enabled:[42442,"bool",!1,!1]
+     */
+    public static final ABProp AURA_GROUP_REACTIONS_SERVER_FIELD_ENABLED = new ABProp(42442, "false", "false");
+
+    /**
+     * The {@code win_hybrid_efficiency_mode_opt_out_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_efficiency_mode_opt_out_enabled:[42448,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_EFFICIENCY_MODE_OPT_OUT_ENABLED = new ABProp(42448, "false", "false");
+
+    /**
+     * The {@code username_pn_sharing_sender_companion_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_pn_sharing_sender_companion_enabled:[42497,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_PN_SHARING_SENDER_COMPANION_ENABLED = new ABProp(42497, "false", "false");
+
+    /**
+     * The {@code biz_ai_web_checkout_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_web_checkout_enabled:[42503,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_WEB_CHECKOUT_ENABLED = new ABProp(42503, "false", "false");
+
+    /**
+     * The {@code username_pn_sharing_history_sync_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_pn_sharing_history_sync_enabled:[42509,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_PN_SHARING_HISTORY_SYNC_ENABLED = new ABProp(42509, "false", "false");
+
+    /**
+     * The {@code meta_one_biz_ai_power_user_upsell} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: meta_one_biz_ai_power_user_upsell:[42517,"bool",!1,!1]
+     */
+    public static final ABProp META_ONE_BIZ_AI_POWER_USER_UPSELL = new ABProp(42517, "false", "false");
+
+    /**
+     * The {@code smb_lists_list_details_open_chat_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_lists_list_details_open_chat_enabled:[42553,"bool",!1,!1]
+     */
+    public static final ABProp SMB_LISTS_LIST_DETAILS_OPEN_CHAT_ENABLED = new ABProp(42553, "false", "false");
+
+    /**
+     * The {@code meta_one_smb_original_media_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: meta_one_smb_original_media_enabled:[42567,"bool",!1,!0]
+     */
+    public static final ABProp META_ONE_SMB_ORIGINAL_MEDIA_ENABLED = new ABProp(42567, "false", "true");
+
+    /**
+     * The {@code aura_native_benefit_previews_bottom_button_variant} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_native_benefit_previews_bottom_button_variant:[42578,"int",0,0]
+     */
+    public static final ABProp AURA_NATIVE_BENEFIT_PREVIEWS_BOTTOM_BUTTON_VARIANT = new ABProp(42578, "0", "0");
+
+    /**
+     * The {@code live_location_companion_viewing_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: live_location_companion_viewing_enabled:[42584,"bool",!1,!1]
+     */
+    public static final ABProp LIVE_LOCATION_COMPANION_VIEWING_ENABLED = new ABProp(42584, "false", "false");
+
+    /**
+     * The {@code ai_hatch_connectors_new_ui_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_connectors_new_ui_enabled:[42591,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_CONNECTORS_NEW_UI_ENABLED = new ABProp(42591, "false", "false");
+
+    /**
+     * The {@code web_socket_handshake_timeout_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_socket_handshake_timeout_enabled:[42615,"bool",!1,!0]
+     */
+    public static final ABProp WEB_SOCKET_HANDSHAKE_TIMEOUT_ENABLED = new ABProp(42615, "false", "true");
+
+    /**
+     * The {@code rust_sandbox_enable_libwebp} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: rust_sandbox_enable_libwebp:[42618,"bool",!1,!1]
+     */
+    public static final ABProp RUST_SANDBOX_ENABLE_LIBWEBP = new ABProp(42618, "false", "false");
+
+    /**
+     * The {@code channels_post_status_video_card_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_post_status_video_card_web_enabled:[42627,"bool",!1,!0]
+     */
+    public static final ABProp CHANNELS_POST_STATUS_VIDEO_CARD_WEB_ENABLED = new ABProp(42627, "false", "true");
+
+    /**
+     * The {@code web_employee_thanks_prod_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_employee_thanks_prod_enabled:[42631,"bool",!1,!1]
+     */
+    public static final ABProp WEB_EMPLOYEE_THANKS_PROD_ENABLED = new ABProp(42631, "false", "false");
+
+    /**
+     * The {@code web_socket_handshake_timeout_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_socket_handshake_timeout_seconds:[42640,"int",30,30]
+     */
+    public static final ABProp WEB_SOCKET_HANDSHAKE_TIMEOUT_SECONDS = new ABProp(42640, "30", "30");
+
+    /**
+     * The {@code ks_claimed_type_validation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ks_claimed_type_validation_enabled:[42641,"bool",!1,!0]
+     */
+    public static final ABProp KS_CLAIMED_TYPE_VALIDATION_ENABLED = new ABProp(42641, "false", "true");
+
+    /**
+     * The {@code web_contact_db_broadcast_rows_cleanup_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_contact_db_broadcast_rows_cleanup_enabled:[42646,"bool",!1,!0]
+     */
+    public static final ABProp WEB_CONTACT_DB_BROADCAST_ROWS_CLEANUP_ENABLED = new ABProp(42646, "false", "true");
+
+    /**
+     * The {@code companion_pairing_progress_ui_enabled_prechatd} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: companion_pairing_progress_ui_enabled_prechatd:[42650,"bool",!1,!1]
+     */
+    public static final ABProp COMPANION_PAIRING_PROGRESS_UI_ENABLED_PRECHATD = new ABProp(42650, "false", "false");
+
+    /**
+     * The {@code web_calling_in_call_chat_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_calling_in_call_chat_enabled:[42665,"bool",!1,!0]
+     */
+    public static final ABProp WEB_CALLING_IN_CALL_CHAT_ENABLED = new ABProp(42665, "false", "true");
+
+    /**
+     * The {@code web_voip_audio_shared_call_context} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_audio_shared_call_context:[42667,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_AUDIO_SHARED_CALL_CONTEXT = new ABProp(42667, "false", "false");
+
+    /**
+     * The {@code win_hybrid_contact_activities_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_contact_activities_enabled:[42680,"bool",!1,!0]
+     */
+    public static final ABProp WIN_HYBRID_CONTACT_ACTIVITIES_ENABLED = new ABProp(42680, "false", "true");
+
+    /**
+     * The {@code companion_passkey_pairing_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: companion_passkey_pairing_enabled:[42682,"bool",!1,!0]
+     */
+    public static final ABProp COMPANION_PASSKEY_PAIRING_ENABLED = new ABProp(42682, "false", "true");
+
+    /**
+     * The {@code aura_static_benefit_rows_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_static_benefit_rows_enabled:[42703,"bool",!1,!1]
+     */
+    public static final ABProp AURA_STATIC_BENEFIT_ROWS_ENABLED = new ABProp(42703, "false", "false");
+
+    /**
+     * The {@code business_broadcast_mv_credits_expired_days} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: business_broadcast_mv_credits_expired_days:[42715,"int",3,3]
+     */
+    public static final ABProp BUSINESS_BROADCAST_MV_CREDITS_EXPIRED_DAYS = new ABProp(42715, "3", "3");
+
+    /**
+     * The {@code smb_business_broadcast_pro_account_insights_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_business_broadcast_pro_account_insights_enabled:[42721,"bool",!1,!1]
+     */
+    public static final ABProp SMB_BUSINESS_BROADCAST_PRO_ACCOUNT_INSIGHTS_ENABLED = new ABProp(42721, "false", "false");
+
+    /**
+     * The {@code guest_calling_discoverability_awareness} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: guest_calling_discoverability_awareness:[42722,"int",0,0]
+     */
+    public static final ABProp GUEST_CALLING_DISCOVERABILITY_AWARENESS = new ABProp(42722, "0", "0");
+
+    /**
+     * The {@code web_voip_camera_and_microphone_permission_button} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_camera_and_microphone_permission_button:[42726,"bool",!1,!1]
+     */
+    public static final ABProp WEB_VOIP_CAMERA_AND_MICROPHONE_PERMISSION_BUTTON = new ABProp(42726, "false", "false");
+
+    /**
+     * The {@code web_product_list_identity_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_product_list_identity_mode:[42731,"int",0,2]
+     */
+    public static final ABProp WEB_PRODUCT_LIST_IDENTITY_MODE = new ABProp(42731, "0", "2");
+
+    /**
+     * The {@code web_voip_background_blur} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_background_blur:[42751,"bool",!1,!0]
+     */
+    public static final ABProp WEB_VOIP_BACKGROUND_BLUR = new ABProp(42751, "false", "true");
+
+    /**
+     * The {@code ai_group_muse_soak_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_muse_soak_enabled:[42753,"bool",!1,!0]
+     */
+    public static final ABProp AI_GROUP_MUSE_SOAK_ENABLED = new ABProp(42753, "false", "true");
+
+    /**
+     * The {@code web_db_upgrade_from_stored_version} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_db_upgrade_from_stored_version:[42759,"bool",!1,!0]
+     */
+    public static final ABProp WEB_DB_UPGRADE_FROM_STORED_VERSION = new ABProp(42759, "false", "true");
+
+    /**
+     * The {@code ptv_forwarding_to_status_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ptv_forwarding_to_status_enabled:[42769,"bool",!1,!0]
+     */
+    public static final ABProp PTV_FORWARDING_TO_STATUS_ENABLED = new ABProp(42769, "false", "true");
+
+    /**
+     * The {@code wa_web_status_hover_prefetch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_hover_prefetch:[42779,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_STATUS_HOVER_PREFETCH = new ABProp(42779, "false", "false");
+
+    /**
+     * The {@code wa_web_status_unread_dot_prefetch} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_unread_dot_prefetch:[42780,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_STATUS_UNREAD_DOT_PREFETCH = new ABProp(42780, "false", "false");
+
+    /**
+     * The {@code wa_subscriptions_unified_api_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_subscriptions_unified_api_enabled:[42797,"bool",!1,!1]
+     */
+    public static final ABProp WA_SUBSCRIPTIONS_UNIFIED_API_ENABLED = new ABProp(42797, "false", "false");
+
+    /**
+     * The {@code wa_web_status_hover_prefetch_dwell_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_hover_prefetch_dwell_ms:[42816,"int",200,200]
+     */
+    public static final ABProp WA_WEB_STATUS_HOVER_PREFETCH_DWELL_MS = new ABProp(42816, "200", "200");
+
+    /**
+     * The {@code status_web_vpv_impression_snapshot_fix_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_web_vpv_impression_snapshot_fix_enabled:[42817,"bool",!1,!0]
+     */
+    public static final ABProp STATUS_WEB_VPV_IMPRESSION_SNAPSHOT_FIX_ENABLED = new ABProp(42817, "false", "true");
+
+    /**
+     * The {@code wa_contact_manager_meta_one_rollout_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_contact_manager_meta_one_rollout_enabled:[42884,"bool",!1,!1]
+     */
+    public static final ABProp WA_CONTACT_MANAGER_META_ONE_ROLLOUT_ENABLED = new ABProp(42884, "false", "false");
+
+    /**
+     * The {@code enable_web_voip_webtransport_until_accept} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_webtransport_until_accept:[42895,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_WEB_VOIP_WEBTRANSPORT_UNTIL_ACCEPT = new ABProp(42895, "false", "false");
+
+    /**
+     * The {@code syncd_no_retry_on_resource_limit_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: syncd_no_retry_on_resource_limit_enabled:[42960,"bool",!1,!0]
+     */
+    public static final ABProp SYNCD_NO_RETRY_ON_RESOURCE_LIMIT_ENABLED = new ABProp(42960, "false", "true");
+
+    /**
+     * The {@code wa_web_status_video_recovery} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_video_recovery:[42965,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_STATUS_VIDEO_RECOVERY = new ABProp(42965, "false", "false");
+
+    /**
+     * The {@code poll_option_replay_retention_days} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_option_replay_retention_days:[42973,"int",31,31]
+     */
+    public static final ABProp POLL_OPTION_REPLAY_RETENTION_DAYS = new ABProp(42973, "31", "31");
+
+    /**
+     * The {@code events_v2_invite_message_self_state_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: events_v2_invite_message_self_state_enabled:[42975,"bool",!1,!1]
+     */
+    public static final ABProp EVENTS_V2_INVITE_MESSAGE_SELF_STATE_ENABLED = new ABProp(42975, "false", "false");
+
+    /**
+     * The {@code web_chat_cell_skip_content_visibility} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_chat_cell_skip_content_visibility:[42988,"bool",!1,!0]
+     */
+    public static final ABProp WEB_CHAT_CELL_SKIP_CONTENT_VISIBILITY = new ABProp(42988, "false", "true");
+
+    /**
+     * The {@code ctwa_web_budgeting_na_zo_model_arm} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_budgeting_na_zo_model_arm:[43013,"int",0,0]
+     */
+    public static final ABProp CTWA_WEB_BUDGETING_NA_ZO_MODEL_ARM = new ABProp(43013, "0", "0");
+
+    /**
+     * The {@code ctwa_web_budgeting_na_zo_model_dummy_arm} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_budgeting_na_zo_model_dummy_arm:[43014,"int",0,0]
+     */
+    public static final ABProp CTWA_WEB_BUDGETING_NA_ZO_MODEL_DUMMY_ARM = new ABProp(43014, "0", "0");
+
+    /**
+     * The {@code enable_events_v2_companion_features} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_events_v2_companion_features:[43023,"int",0,0]
+     */
+    public static final ABProp ENABLE_EVENTS_V2_COMPANION_FEATURES = new ABProp(43023, "0", "0");
+
+    /**
+     * The {@code web_voip_video_effects} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_video_effects:[43065,"bool",!1,!0]
+     */
+    public static final ABProp WEB_VOIP_VIDEO_EFFECTS = new ABProp(43065, "false", "true");
+
+    /**
+     * The {@code web_voip_video_effects_entry_points} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_video_effects_entry_points:[43066,"string","menu_and_self_view","menu_and_self_view"]
+     */
+    public static final ABProp WEB_VOIP_VIDEO_EFFECTS_ENTRY_POINTS = new ABProp(43066, "menu_and_self_view", "menu_and_self_view");
+
+    /**
+     * The {@code ai_group_muse_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_muse_enabled:[43108,"bool",!1,!0]
+     */
+    public static final ABProp AI_GROUP_MUSE_ENABLED = new ABProp(43108, "false", "true");
+
+    /**
+     * The {@code ai_pdfn_nux_ai_group_muse_member_notice_id} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_pdfn_nux_ai_group_muse_member_notice_id:[43114,"int",0,0]
+     */
+    public static final ABProp AI_PDFN_NUX_AI_GROUP_MUSE_MEMBER_NOTICE_ID = new ABProp(43114, "0", "0");
+
+    /**
+     * The {@code guest_calling_discoverability_invite_flows} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: guest_calling_discoverability_invite_flows:[43168,"int",0,0]
+     */
+    public static final ABProp GUEST_CALLING_DISCOVERABILITY_INVITE_FLOWS = new ABProp(43168, "0", "0");
+
+    /**
+     * The {@code channels_forward_to_my_status_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_forward_to_my_status_web_enabled:[43192,"bool",!1,!0]
+     */
+    public static final ABProp CHANNELS_FORWARD_TO_MY_STATUS_WEB_ENABLED = new ABProp(43192, "false", "true");
+
+    /**
+     * The {@code music_on_chats_catalog_promo_banner_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: music_on_chats_catalog_promo_banner_enabled:[43199,"bool",!1,!1]
+     */
+    public static final ABProp MUSIC_ON_CHATS_CATALOG_PROMO_BANNER_ENABLED = new ABProp(43199, "false", "false");
+
+    /**
+     * The {@code web_group_status_own_unread_ring_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_group_status_own_unread_ring_enabled:[43200,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GROUP_STATUS_OWN_UNREAD_RING_ENABLED = new ABProp(43200, "false", "false");
+
+    /**
+     * The {@code web_group_status_attribution_contact_info_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_group_status_attribution_contact_info_enabled:[43201,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GROUP_STATUS_ATTRIBUTION_CONTACT_INFO_ENABLED = new ABProp(43201, "false", "false");
+
+    /**
+     * The {@code web_group_status_reply_privately_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_group_status_reply_privately_enabled:[43202,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GROUP_STATUS_REPLY_PRIVATELY_ENABLED = new ABProp(43202, "false", "false");
+
+    /**
+     * The {@code web_group_status_floating_like_heads_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_group_status_floating_like_heads_enabled:[43203,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GROUP_STATUS_FLOATING_LIKE_HEADS_ENABLED = new ABProp(43203, "false", "false");
+
+    /**
+     * The {@code web_group_status_floating_like_heads_dismiss_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_group_status_floating_like_heads_dismiss_enabled:[43204,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GROUP_STATUS_FLOATING_LIKE_HEADS_DISMISS_ENABLED = new ABProp(43204, "false", "false");
+
+    /**
+     * The {@code web_admin_hub} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_admin_hub:[43224,"bool",!1,!1]
+     */
+    public static final ABProp WEB_ADMIN_HUB = new ABProp(43224, "false", "false");
+
+    /**
+     * The {@code win_hybrid_bg_task_class_mta_registration_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_bg_task_class_mta_registration_enabled:[43226,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_BG_TASK_CLASS_MTA_REGISTRATION_ENABLED = new ABProp(43226, "false", "false");
+
+    /**
+     * The {@code ctwa_smb_h2_2026_ofs_migration_dummy_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_smb_h2_2026_ofs_migration_dummy_enabled:[43254,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_SMB_H2_2026_OFS_MIGRATION_DUMMY_ENABLED = new ABProp(43254, "false", "false");
+
+    /**
+     * The {@code system_provenance_allowed_values} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: system_provenance_allowed_values:[43258,"string","","{\"version\":1,\"make\":[],\"ai_system_used\":[{\"written_value\":\"Meta    AI\",\"input_match_values\":[]},{\"written_value\":\"Gemini\",\"input_match_values\":[\"Google    Gemini\"]}],\"publisher\":[{\"written_value\":\"Meta\",\"input_match_values\":[\"Meta Platforms,    Inc.\"]},{\"written_value\":\"Google\",\"input_match_values\":[\"Google LLC\",\"Google Media Processing    Services\"]}]}"]
+     */
+    public static final ABProp SYSTEM_PROVENANCE_ALLOWED_VALUES = new ABProp(43258, "", "{\"version\":1,\"make\":[],\"ai_system_used\":[{\"written_value\":\"Meta    AI\",\"input_match_values\":[]},{\"written_value\":\"Gemini\",\"input_match_values\":[\"Google    Gemini\"]}],\"publisher\":[{\"written_value\":\"Meta\",\"input_match_values\":[\"Meta Platforms,    Inc.\"]},{\"written_value\":\"Google\",\"input_match_values\":[\"Google LLC\",\"Google Media Processing    Services\"]}]}");
+
+    /**
+     * The {@code web_offline_resume_primary_snapshot_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_offline_resume_primary_snapshot_enabled:[43273,"bool",!1,!1]
+     */
+    public static final ABProp WEB_OFFLINE_RESUME_PRIMARY_SNAPSHOT_ENABLED = new ABProp(43273, "false", "false");
+
+    /**
+     * The {@code md_logout_trigger_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: md_logout_trigger_enabled:[43274,"bool",!1,!1]
+     */
+    public static final ABProp MD_LOGOUT_TRIGGER_ENABLED = new ABProp(43274, "false", "false");
+
+    /**
+     * The {@code biz_integrity_query_lid_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_integrity_query_lid_enabled:[43301,"bool",!0,!0]
+     */
+    public static final ABProp BIZ_INTEGRITY_QUERY_LID_ENABLED = new ABProp(43301, "true", "true");
+
+    /**
+     * The {@code web_emoji_17} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_emoji_17:[43328,"bool",!1,!0]
+     */
+    public static final ABProp WEB_EMOJI_17 = new ABProp(43328, "false", "true");
+
+    /**
+     * The {@code music_on_chats_clear_storage_row_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: music_on_chats_clear_storage_row_enabled:[43359,"bool",!0,!0]
+     */
+    public static final ABProp MUSIC_ON_CHATS_CLEAR_STORAGE_ROW_ENABLED = new ABProp(43359, "true", "true");
+
+    /**
+     * The {@code ai_group_muse_add_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_muse_add_enabled:[43366,"bool",!1,!0]
+     */
+    public static final ABProp AI_GROUP_MUSE_ADD_ENABLED = new ABProp(43366, "false", "true");
+
+    /**
+     * The {@code wa_web_status_list_open_prefetch_depth} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_list_open_prefetch_depth:[43376,"int",0,0]
+     */
+    public static final ABProp WA_WEB_STATUS_LIST_OPEN_PREFETCH_DEPTH = new ABProp(43376, "0", "0");
+
+    /**
+     * The {@code payment_links_psp_logo_urls} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: payment_links_psp_logo_urls:[43405,"string","{}","{}"]
+     */
+    public static final ABProp PAYMENT_LINKS_PSP_LOGO_URLS = new ABProp(43405, "{}", "{}");
+
+    /**
+     * The {@code ctwa_web_native_ads_status_boost_enabled_dummy} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_status_boost_enabled_dummy:[43448,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_WEB_NATIVE_ADS_STATUS_BOOST_ENABLED_DUMMY = new ABProp(43448, "false", "false");
+
+    /**
+     * The {@code ctwa_web_native_ads_status_boost_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_status_boost_enabled:[43449,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_WEB_NATIVE_ADS_STATUS_BOOST_ENABLED = new ABProp(43449, "false", "false");
+
+    /**
+     * The {@code wa_web_media_editor_quality_for_all_photos_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_media_editor_quality_for_all_photos_enabled:[43484,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_MEDIA_EDITOR_QUALITY_FOR_ALL_PHOTOS_ENABLED = new ABProp(43484, "false", "true");
+
+    /**
+     * The {@code ctwa_conversation_counter_message_types} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_conversation_counter_message_types:[43485,"string","text,image,video,audio,ptv,document,sticker,album,location,contact,interactive,list,interactiveResponse,buttonsResponse,templateButtonReply","text,image,video,audio,ptv,document,sticker,album,location,contact,interactive,list,interactiveResponse,buttonsResponse,templateButtonReply"]
+     */
+    public static final ABProp CTWA_CONVERSATION_COUNTER_MESSAGE_TYPES = new ABProp(43485, "text,image,video,audio,ptv,document,sticker,album,location,contact,interactive,list,interactiveResponse,buttonsResponse,templateButtonReply", "text,image,video,audio,ptv,document,sticker,album,location,contact,interactive,list,interactiveResponse,buttonsResponse,templateButtonReply");
+
+    /**
+     * The {@code smb_web_fb_linking} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_fb_linking:[43576,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_FB_LINKING = new ABProp(43576, "false", "false");
+
+    /**
+     * The {@code chat_sticker_forward_to_my_status_web_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: chat_sticker_forward_to_my_status_web_enabled:[43582,"bool",!1,!0]
+     */
+    public static final ABProp CHAT_STICKER_FORWARD_TO_MY_STATUS_WEB_ENABLED = new ABProp(43582, "false", "true");
+
+    /**
+     * The {@code guest_calling_discoverability_dialer_flows} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: guest_calling_discoverability_dialer_flows:[43625,"int",0,0]
+     */
+    public static final ABProp GUEST_CALLING_DISCOVERABILITY_DIALER_FLOWS = new ABProp(43625, "0", "0");
+
+    /**
+     * The {@code web_group_member_list_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_group_member_list_logging_enabled:[43635,"bool",!0,!0]
+     */
+    public static final ABProp WEB_GROUP_MEMBER_LIST_LOGGING_ENABLED = new ABProp(43635, "true", "true");
+
+    /**
+     * The {@code biz_ai_web_checkout_partners_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: biz_ai_web_checkout_partners_enabled:[43651,"bool",!1,!1]
+     */
+    public static final ABProp BIZ_AI_WEB_CHECKOUT_PARTNERS_ENABLED = new ABProp(43651, "false", "false");
+
+    /**
+     * The {@code web_email_invites_m3_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_email_invites_m3_enabled:[43656,"bool",!1,!1]
+     */
+    public static final ABProp WEB_EMAIL_INVITES_M3_ENABLED = new ABProp(43656, "false", "false");
+
+    /**
+     * The {@code ai_group_muse_companion_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_muse_companion_enabled:[43672,"bool",!1,!1]
+     */
+    public static final ABProp AI_GROUP_MUSE_COMPANION_ENABLED = new ABProp(43672, "false", "false");
+
+    /**
+     * The {@code ai_group_muse_history_share_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_muse_history_share_enabled:[43673,"bool",!1,!1]
+     */
+    public static final ABProp AI_GROUP_MUSE_HISTORY_SHARE_ENABLED = new ABProp(43673, "false", "false");
+
+    /**
+     * The {@code ai_group_muse_report_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_muse_report_enabled:[43676,"bool",!1,!1]
+     */
+    public static final ABProp AI_GROUP_MUSE_REPORT_ENABLED = new ABProp(43676, "false", "false");
+
+    /**
+     * The {@code ai_hatch_fab_large_size_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_fab_large_size_enabled:[43679,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_FAB_LARGE_SIZE_ENABLED = new ABProp(43679, "false", "false");
+
+    /**
+     * The {@code web_memlab_fixes_5} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_memlab_fixes_5:[43709,"bool",!1,!0]
+     */
+    public static final ABProp WEB_MEMLAB_FIXES_5 = new ABProp(43709, "false", "true");
+
+    /**
+     * The {@code ai_hatch_web_fab_sign_up_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_web_fab_sign_up_enabled:[43716,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_WEB_FAB_SIGN_UP_ENABLED = new ABProp(43716, "false", "false");
+
+    /**
+     * The {@code wa_ai_meta_ai_voyager_dictation_languages} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_ai_meta_ai_voyager_dictation_languages:[43724,"string","",""]
+     */
+    public static final ABProp WA_AI_META_AI_VOYAGER_DICTATION_LANGUAGES = new ABProp(43724, "", "");
+
+    /**
+     * The {@code call_screening_log_privacy_settings_user_journey} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_screening_log_privacy_settings_user_journey:[43751,"bool",!0,!0]
+     */
+    public static final ABProp CALL_SCREENING_LOG_PRIVACY_SETTINGS_USER_JOURNEY = new ABProp(43751, "true", "true");
+
+    /**
+     * The {@code call_screening_log_screening_user_journey} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: call_screening_log_screening_user_journey:[43752,"bool",!0,!0]
+     */
+    public static final ABProp CALL_SCREENING_LOG_SCREENING_USER_JOURNEY = new ABProp(43752, "true", "true");
+
+    /**
+     * The {@code ai_meta_ai_thread_web_creation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_meta_ai_thread_web_creation_enabled:[43762,"bool",!1,!1]
+     */
+    public static final ABProp AI_META_AI_THREAD_WEB_CREATION_ENABLED = new ABProp(43762, "false", "false");
+
+    /**
+     * The {@code wa_web_curve25519_donna_migration_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_curve25519_donna_migration_enabled:[43778,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_CURVE25519_DONNA_MIGRATION_ENABLED = new ABProp(43778, "false", "false");
+
+    /**
+     * The {@code ai_hatch_peer_connections_send_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_peer_connections_send_enabled:[43785,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_PEER_CONNECTIONS_SEND_ENABLED = new ABProp(43785, "false", "true");
+
+    /**
+     * The {@code channel_status_fetch_on_join_notification_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channel_status_fetch_on_join_notification_enabled:[43809,"bool",!1,!1]
+     */
+    public static final ABProp CHANNEL_STATUS_FETCH_ON_JOIN_NOTIFICATION_ENABLED = new ABProp(43809, "false", "false");
+
+    /**
+     * The {@code enable_web_voip_webtransport_reconnect_on_relay_drain} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_webtransport_reconnect_on_relay_drain:[43821,"bool",!1,!0]
+     */
+    public static final ABProp ENABLE_WEB_VOIP_WEBTRANSPORT_RECONNECT_ON_RELAY_DRAIN = new ABProp(43821, "false", "true");
+
+    /**
+     * The {@code group_root_key_telemetry_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_root_key_telemetry_enabled:[43826,"bool",!0,!0]
+     */
+    public static final ABProp GROUP_ROOT_KEY_TELEMETRY_ENABLED = new ABProp(43826, "true", "true");
+
+    /**
+     * The {@code username_pn_sharing_creation_step_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_pn_sharing_creation_step_enabled:[43896,"bool",!1,!0]
+     */
+    public static final ABProp USERNAME_PN_SHARING_CREATION_STEP_ENABLED = new ABProp(43896, "false", "true");
+
+    /**
+     * The {@code ai_group_agent_mutual_exclusion_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_group_agent_mutual_exclusion_enabled:[43923,"bool",!1,!1]
+     */
+    public static final ABProp AI_GROUP_AGENT_MUTUAL_EXCLUSION_ENABLED = new ABProp(43923, "false", "false");
+
+    /**
+     * The {@code web_voip_relay_send_wake_and_copy} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_relay_send_wake_and_copy:[43938,"bool",!1,!0]
+     */
+    public static final ABProp WEB_VOIP_RELAY_SEND_WAKE_AND_COPY = new ABProp(43938, "false", "true");
+
+    /**
+     * The {@code web_voip_sctp_ring_start_after_flags} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_sctp_ring_start_after_flags:[43939,"bool",!1,!0]
+     */
+    public static final ABProp WEB_VOIP_SCTP_RING_START_AFTER_FLAGS = new ABProp(43939, "false", "true");
+
+    /**
+     * The {@code web_payments_br_owned_pix_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_payments_br_owned_pix_enabled:[43983,"bool",!1,!1]
+     */
+    public static final ABProp WEB_PAYMENTS_BR_OWNED_PIX_ENABLED = new ABProp(43983, "false", "false");
+
+    /**
+     * The {@code status_vpv_entrypoint_surface_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_vpv_entrypoint_surface_logging_enabled:[44046,"bool",!1,!1]
+     */
+    public static final ABProp STATUS_VPV_ENTRYPOINT_SURFACE_LOGGING_ENABLED = new ABProp(44046, "false", "false");
+
+    /**
+     * The {@code ai_hatch_shopping_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_shopping_enabled:[44084,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_SHOPPING_ENABLED = new ABProp(44084, "false", "true");
+
+    /**
+     * The {@code channels_search_category_icons_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_search_category_icons_enabled:[44128,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_SEARCH_CATEGORY_ICONS_ENABLED = new ABProp(44128, "false", "false");
+
+    /**
+     * The {@code web_voip_media_device_recovery_v2} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_media_device_recovery_v2:[44149,"int",0,0]
+     */
+    public static final ABProp WEB_VOIP_MEDIA_DEVICE_RECOVERY_V2 = new ABProp(44149, "0", "0");
+
+    /**
+     * The {@code missed_callback_button_timeout} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: missed_callback_button_timeout:[44152,"int",24,24]
+     */
+    public static final ABProp MISSED_CALLBACK_BUTTON_TIMEOUT = new ABProp(44152, "24", "24");
+
+    /**
+     * The {@code ks_aac_adts_strict_validation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ks_aac_adts_strict_validation_enabled:[44173,"bool",!1,!0]
+     */
+    public static final ABProp KS_AAC_ADTS_STRICT_VALIDATION_ENABLED = new ABProp(44173, "false", "true");
+
+    /**
+     * The {@code smb_auth_rep_groups_block_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_auth_rep_groups_block_enabled:[44210,"bool",!1,!0]
+     */
+    public static final ABProp SMB_AUTH_REP_GROUPS_BLOCK_ENABLED = new ABProp(44210, "false", "true");
+
+    /**
+     * The {@code qbm_telemetry_first_mm_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: qbm_telemetry_first_mm_enabled:[44216,"bool",!1,!1]
+     */
+    public static final ABProp QBM_TELEMETRY_FIRST_MM_ENABLED = new ABProp(44216, "false", "false");
+
+    /**
+     * The {@code channels_questions_response_composer_persistent_education} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_questions_response_composer_persistent_education:[44231,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_QUESTIONS_RESPONSE_COMPOSER_PERSISTENT_EDUCATION = new ABProp(44231, "false", "false");
+
+    /**
+     * The {@code im_a2ui_appt_web} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: im_a2ui_appt_web:[44269,"bool",!1,!1]
+     */
+    public static final ABProp IM_A2UI_APPT_WEB = new ABProp(44269, "false", "false");
+
+    /**
+     * The {@code gif_reply_sticker_layout_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: gif_reply_sticker_layout_enabled:[44271,"bool",!1,!1]
+     */
+    public static final ABProp GIF_REPLY_STICKER_LAYOUT_ENABLED = new ABProp(44271, "false", "false");
+
+    /**
+     * The {@code ai_hatch_hitl_card_field_check_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_hitl_card_field_check_enabled:[44287,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_HITL_CARD_FIELD_CHECK_ENABLED = new ABProp(44287, "false", "true");
+
+    /**
+     * The {@code ai_hatch_hitl_purchase_preapproval_card_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_hitl_purchase_preapproval_card_enabled:[44288,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_HITL_PURCHASE_PREAPPROVAL_CARD_ENABLED = new ABProp(44288, "false", "true");
+
+    /**
+     * The {@code ai_hatch_hitl_flight_card_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_hitl_flight_card_enabled:[44289,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_HITL_FLIGHT_CARD_ENABLED = new ABProp(44289, "false", "true");
+
+    /**
+     * The {@code ai_hatch_hitl_booking_cards_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_hitl_booking_cards_enabled:[44290,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_HITL_BOOKING_CARDS_ENABLED = new ABProp(44290, "false", "true");
+
+    /**
+     * The {@code ai_hatch_hitl_order_cards_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_hitl_order_cards_enabled:[44291,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_HITL_ORDER_CARDS_ENABLED = new ABProp(44291, "false", "true");
+
+    /**
+     * The {@code username_pn_sharing_reservation_activation_flow} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_pn_sharing_reservation_activation_flow:[44299,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_PN_SHARING_RESERVATION_ACTIVATION_FLOW = new ABProp(44299, "false", "false");
+
+    /**
+     * The {@code media_upload_oversized_video_fail_fast_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_upload_oversized_video_fail_fast_enabled:[44301,"bool",!1,!1]
+     */
+    public static final ABProp MEDIA_UPLOAD_OVERSIZED_VIDEO_FAIL_FAST_ENABLED = new ABProp(44301, "false", "false");
+
+    /**
+     * The {@code web_channels_follow_offline_fail_fast_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_channels_follow_offline_fail_fast_enabled:[44308,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CHANNELS_FOLLOW_OFFLINE_FAIL_FAST_ENABLED = new ABProp(44308, "false", "false");
+
+    /**
+     * The {@code ai_hatch_connections_contacts_muse_status_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_connections_contacts_muse_status_enabled:[44309,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_CONNECTIONS_CONTACTS_MUSE_STATUS_ENABLED = new ABProp(44309, "false", "false");
+
+    /**
+     * The {@code poll_date_options_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_date_options_enabled:[44324,"bool",!1,!1]
+     */
+    public static final ABProp POLL_DATE_OPTIONS_ENABLED = new ABProp(44324, "false", "false");
+
+    /**
+     * The {@code wa_contact_manager_lead_stage_read_only_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_contact_manager_lead_stage_read_only_enabled:[44325,"bool",!1,!0]
+     */
+    public static final ABProp WA_CONTACT_MANAGER_LEAD_STAGE_READ_ONLY_ENABLED = new ABProp(44325, "false", "true");
+
+    /**
+     * The {@code poll_date_add_option_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_date_add_option_enabled:[44326,"bool",!1,!1]
+     */
+    public static final ABProp POLL_DATE_ADD_OPTION_ENABLED = new ABProp(44326, "false", "false");
+
+    /**
+     * The {@code ai_rich_response_a2ui_cards_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_a2ui_cards_enabled:[44328,"bool",!1,!1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = new ABProp(44328, "false", "false");
+
+    /**
+     * The {@code ai_rich_response_audio_notes_action_tray_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_rich_response_audio_notes_action_tray_enabled:[44335,"bool",!1,!1]
+     */
+    public static final ABProp AI_RICH_RESPONSE_AUDIO_NOTES_ACTION_TRAY_ENABLED = new ABProp(44335, "false", "false");
+
+    /**
+     * The {@code ai_3p_bot_service_disabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_3p_bot_service_disabled:[44365,"bool",!1,!1]
+     */
+    public static final ABProp AI_3P_BOT_SERVICE_DISABLED = new ABProp(44365, "false", "false");
+
+    /**
+     * The {@code ai_3p_bot_creation_disabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_3p_bot_creation_disabled:[44366,"bool",!1,!1]
+     */
+    public static final ABProp AI_3P_BOT_CREATION_DISABLED = new ABProp(44366, "false", "false");
+
+    /**
+     * The {@code win_hybrid_voip_bridge} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_voip_bridge:[44379,"int",0,0]
+     */
+    public static final ABProp WIN_HYBRID_VOIP_BRIDGE = new ABProp(44379, "0", "0");
+
+    /**
+     * The {@code group_enc_key_key_request_throttle_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_enc_key_key_request_throttle_seconds:[44383,"int",14400,14400]
+     */
+    public static final ABProp GROUP_ENC_KEY_KEY_REQUEST_THROTTLE_SECONDS = new ABProp(44383, "14400", "14400");
+
+    /**
+     * The {@code status_viewer_header_gradient_darker_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_viewer_header_gradient_darker_enabled:[44420,"bool",!1,!1]
+     */
+    public static final ABProp STATUS_VIEWER_HEADER_GRADIENT_DARKER_ENABLED = new ABProp(44420, "false", "false");
+
+    /**
+     * The {@code status_chat_sticker_forward_page_color_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_chat_sticker_forward_page_color_enabled:[44421,"bool",!1,!1]
+     */
+    public static final ABProp STATUS_CHAT_STICKER_FORWARD_PAGE_COLOR_ENABLED = new ABProp(44421, "false", "false");
+
+    /**
+     * The {@code status_viewer_header_gradient_darker_alpha} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: status_viewer_header_gradient_darker_alpha:[44422,"float",0.800000011920929,0.800000011920929]
+     */
+    public static final ABProp STATUS_VIEWER_HEADER_GRADIENT_DARKER_ALPHA = new ABProp(44422, "0.800000011920929", "0.800000011920929");
+
+    /**
+     * The {@code username_pn_sharing_ui_settings_edit_companion_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: username_pn_sharing_ui_settings_edit_companion_enabled:[44460,"bool",!1,!1]
+     */
+    public static final ABProp USERNAME_PN_SHARING_UI_SETTINGS_EDIT_COMPANION_ENABLED = new ABProp(44460, "false", "false");
+
+    /**
+     * The {@code smb_web_business_broadcast_home_redesign} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_business_broadcast_home_redesign:[44473,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_BUSINESS_BROADCAST_HOME_REDESIGN = new ABProp(44473, "false", "false");
+
+    /**
+     * The {@code ghs_drop_msg_missing_from_public_stanza} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ghs_drop_msg_missing_from_public_stanza:[44484,"bool",!1,!0]
+     */
+    public static final ABProp GHS_DROP_MSG_MISSING_FROM_PUBLIC_STANZA = new ABProp(44484, "false", "true");
+
+    /**
+     * The {@code channels_quiz_shuffle_options_sender_mode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_quiz_shuffle_options_sender_mode:[44498,"int",0,0]
+     */
+    public static final ABProp CHANNELS_QUIZ_SHUFFLE_OPTIONS_SENDER_MODE = new ABProp(44498, "0", "0");
+
+    /**
+     * The {@code web_history_sync_account_username_ingestion} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_history_sync_account_username_ingestion:[44507,"bool",!1,!1]
+     */
+    public static final ABProp WEB_HISTORY_SYNC_ACCOUNT_USERNAME_INGESTION = new ABProp(44507, "false", "false");
+
+    /**
+     * The {@code web_bb_nav_entrypoint_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_bb_nav_entrypoint_enabled:[44516,"bool",!1,!0]
+     */
+    public static final ABProp WEB_BB_NAV_ENTRYPOINT_ENABLED = new ABProp(44516, "false", "true");
+
+    /**
+     * The {@code web_bb_nav_entrypoint_target} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_bb_nav_entrypoint_target:[44567,"int",0,0]
+     */
+    public static final ABProp WEB_BB_NAV_ENTRYPOINT_TARGET = new ABProp(44567, "0", "0");
+
+    /**
+     * The {@code group_enc_key_key_history_retention_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_enc_key_key_history_retention_seconds:[44583,"int",7776000,7776000]
+     */
+    public static final ABProp GROUP_ENC_KEY_KEY_HISTORY_RETENTION_SECONDS = new ABProp(44583, "7776000", "7776000");
+
+    /**
+     * The {@code group_enc_key_key_request_initial_delay_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_enc_key_key_request_initial_delay_seconds:[44585,"int",14400,14400]
+     */
+    public static final ABProp GROUP_ENC_KEY_KEY_REQUEST_INITIAL_DELAY_SECONDS = new ABProp(44585, "14400", "14400");
+
+    /**
+     * The {@code web_channel_qr_code_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_channel_qr_code_enabled:[44625,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CHANNEL_QR_CODE_ENABLED = new ABProp(44625, "false", "false");
+
+    /**
+     * The {@code web_album_v2_sender_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_album_v2_sender_enabled:[44632,"bool",!1,!1]
+     */
+    public static final ABProp WEB_ALBUM_V2_SENDER_ENABLED = new ABProp(44632, "false", "false");
+
+    /**
+     * The {@code scheduled_messages_delete_system_message_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: scheduled_messages_delete_system_message_enabled:[44687,"bool",!1,!1]
+     */
+    public static final ABProp SCHEDULED_MESSAGES_DELETE_SYSTEM_MESSAGE_ENABLED = new ABProp(44687, "false", "false");
+
+    /**
+     * The {@code wa_web_status_reshare_poster_side_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_status_reshare_poster_side_enabled:[44704,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_STATUS_RESHARE_POSTER_SIDE_ENABLED = new ABProp(44704, "false", "false");
+
+    /**
+     * The {@code web_group_status_views_count_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_group_status_views_count_enabled:[44706,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GROUP_STATUS_VIEWS_COUNT_ENABLED = new ABProp(44706, "false", "false");
+
+    /**
+     * The {@code channels_status_archive_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_status_archive_enabled:[44707,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_STATUS_ARCHIVE_ENABLED = new ABProp(44707, "false", "false");
+
+    /**
+     * The {@code enable_opportunistic_vod_sharpen} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_opportunistic_vod_sharpen:[44713,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_OPPORTUNISTIC_VOD_SHARPEN = new ABProp(44713, "false", "false");
+
+    /**
+     * The {@code ai_3p_bot_sunset_end_date} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_3p_bot_sunset_end_date:[44718,"int",20270114,20270114]
+     */
+    public static final ABProp AI_3P_BOT_SUNSET_END_DATE = new ABProp(44718, "20270114", "20270114");
+
+    /**
+     * The {@code group_enc_key_key_history_share_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_enc_key_key_history_share_enabled:[44736,"bool",!0,!0]
+     */
+    public static final ABProp GROUP_ENC_KEY_KEY_HISTORY_SHARE_ENABLED = new ABProp(44736, "true", "true");
+
+    /**
+     * The {@code group_enc_key_lost_key_rotation_delay_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_enc_key_lost_key_rotation_delay_seconds:[44773,"int",86400,86400]
+     */
+    public static final ABProp GROUP_ENC_KEY_LOST_KEY_ROTATION_DELAY_SECONDS = new ABProp(44773, "86400", "86400");
+
+    /**
+     * The {@code group_membership_form_key_fingerprint_send_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_membership_form_key_fingerprint_send_enabled:[44774,"bool",!0,!0]
+     */
+    public static final ABProp GROUP_MEMBERSHIP_FORM_KEY_FINGERPRINT_SEND_ENABLED = new ABProp(44774, "true", "true");
+
+    /**
+     * The {@code web_group_status_likes_send_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_group_status_likes_send_enabled:[44776,"bool",!1,!1]
+     */
+    public static final ABProp WEB_GROUP_STATUS_LIKES_SEND_ENABLED = new ABProp(44776, "false", "false");
+
+    /**
+     * The {@code channels_sgi_persistent_ui_label_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_sgi_persistent_ui_label_enabled:[44786,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_SGI_PERSISTENT_UI_LABEL_ENABLED = new ABProp(44786, "false", "false");
+
+    /**
+     * The {@code sticker_pack_sound_sharing_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sticker_pack_sound_sharing_enabled:[44787,"bool",!1,!1]
+     */
+    public static final ABProp STICKER_PACK_SOUND_SHARING_ENABLED = new ABProp(44787, "false", "false");
+
+    /**
+     * The {@code enable_webcodec_av1_decode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_webcodec_av1_decode:[44811,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_WEBCODEC_AV1_DECODE = new ABProp(44811, "false", "false");
+
+    /**
+     * The {@code channels_thread_newer_posts_catch_up_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_thread_newer_posts_catch_up_enabled:[44815,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_THREAD_NEWER_POSTS_CATCH_UP_ENABLED = new ABProp(44815, "false", "false");
+
+    /**
+     * The {@code channels_unread_divider_like_chats_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: channels_unread_divider_like_chats_enabled:[44821,"bool",!1,!1]
+     */
+    public static final ABProp CHANNELS_UNREAD_DIVIDER_LIKE_CHATS_ENABLED = new ABProp(44821, "false", "false");
+
+    /**
+     * The {@code smb_web_business_broadcast_for_you_reset_on_reentry} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_business_broadcast_for_you_reset_on_reentry:[44823,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_BUSINESS_BROADCAST_FOR_YOU_RESET_ON_REENTRY = new ABProp(44823, "false", "false");
+
+    /**
+     * The {@code calling_dual_stream_camera_auto_off_always} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: calling_dual_stream_camera_auto_off_always:[44832,"bool",!1,!1]
+     */
+    public static final ABProp CALLING_DUAL_STREAM_CAMERA_AUTO_OFF_ALWAYS = new ABProp(44832, "false", "false");
+
+    /**
+     * The {@code gif_provider_logo_surfaces} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: gif_provider_logo_surfaces:[44852,"int",1,1]
+     */
+    public static final ABProp GIF_PROVIDER_LOGO_SURFACES = new ABProp(44852, "1", "1");
+
+    /**
+     * The {@code sound_sticker_max_sound_duration_ms} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: sound_sticker_max_sound_duration_ms:[44855,"int",30000,30000]
+     */
+    public static final ABProp SOUND_STICKER_MAX_SOUND_DURATION_MS = new ABProp(44855, "30000", "30000");
+
+    /**
+     * The {@code web_contacts_and_groups_default_grid_view} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_contacts_and_groups_default_grid_view:[44860,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CONTACTS_AND_GROUPS_DEFAULT_GRID_VIEW = new ABProp(44860, "false", "false");
+
+    /**
+     * The {@code media_provenance_read_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_provenance_read_enabled:[44867,"bool",!1,!0]
+     */
+    public static final ABProp MEDIA_PROVENANCE_READ_ENABLED = new ABProp(44867, "false", "true");
+
+    /**
+     * The {@code media_provenance_write_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_provenance_write_enabled:[44868,"bool",!1,!0]
+     */
+    public static final ABProp MEDIA_PROVENANCE_WRITE_ENABLED = new ABProp(44868, "false", "true");
+
+    /**
+     * The {@code media_provenance_config} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_provenance_config:[44869,"string","{}","{\"channels\":{\"enabled\":true,\"media_types\":[\"image\",\"video\",\"gif\"]},\"messaging\":{\"enabled\":true,\"media_types\":[\"image\",\"video\",\"gif\"]}}"]
+     */
+    public static final ABProp MEDIA_PROVENANCE_CONFIG = new ABProp(44869, "{}", "{\"channels\":{\"enabled\":true,\"media_types\":[\"image\",\"video\",\"gif\"]},\"messaging\":{\"enabled\":true,\"media_types\":[\"image\",\"video\",\"gif\"]}}");
+
+    /**
+     * The {@code wa_web_media_editor_keep_edits_on_quality_switch_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_media_editor_keep_edits_on_quality_switch_enabled:[44875,"bool",!1,!0]
+     */
+    public static final ABProp WA_WEB_MEDIA_EDITOR_KEEP_EDITS_ON_QUALITY_SWITCH_ENABLED = new ABProp(44875, "false", "true");
+
+    /**
+     * The {@code wa_subs_native_theme_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_subs_native_theme_enabled:[44886,"bool",!1,!1]
+     */
+    public static final ABProp WA_SUBS_NATIVE_THEME_ENABLED = new ABProp(44886, "false", "false");
+
+    /**
+     * The {@code wa_web_smart_thumbnails_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_smart_thumbnails_enabled:[44892,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SMART_THUMBNAILS_ENABLED = new ABProp(44892, "false", "false");
+
+    /**
+     * The {@code web_channel_status_forward_picker_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_channel_status_forward_picker_enabled:[44930,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CHANNEL_STATUS_FORWARD_PICKER_ENABLED = new ABProp(44930, "false", "false");
+
+    /**
+     * The {@code smb_web_bb_home_create_from_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_bb_home_create_from_enabled:[44963,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_BB_HOME_CREATE_FROM_ENABLED = new ABProp(44963, "false", "false");
+
+    /**
+     * The {@code smb_web_bb_home_create_from_min_refresh_interval_sec} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_bb_home_create_from_min_refresh_interval_sec:[44964,"int",3600,3600]
+     */
+    public static final ABProp SMB_WEB_BB_HOME_CREATE_FROM_MIN_REFRESH_INTERVAL_SEC = new ABProp(44964, "3600", "3600");
+
+    /**
+     * The {@code smb_web_bb_home_for_you_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_bb_home_for_you_enabled:[44965,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_BB_HOME_FOR_YOU_ENABLED = new ABProp(44965, "false", "false");
+
+    /**
+     * The {@code smb_web_bb_home_for_you_refresh_ttl_sec} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_bb_home_for_you_refresh_ttl_sec:[44966,"int",3600,3600]
+     */
+    public static final ABProp SMB_WEB_BB_HOME_FOR_YOU_REFRESH_TTL_SEC = new ABProp(44966, "3600", "3600");
+
+    /**
+     * The {@code win_hybrid_tray_start_wait_for_webview_loaded_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_tray_start_wait_for_webview_loaded_enabled:[45002,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_TRAY_START_WAIT_FOR_WEBVIEW_LOADED_ENABLED = new ABProp(45002, "false", "false");
+
+    /**
+     * The {@code smb_web_customer_manager_education_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_customer_manager_education_enabled:[45024,"bool",!1,!0]
+     */
+    public static final ABProp SMB_WEB_CUSTOMER_MANAGER_EDUCATION_ENABLED = new ABProp(45024, "false", "true");
+
+    /**
+     * The {@code ai_hatch_peer_connections_fb_ig_recs_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_peer_connections_fb_ig_recs_enabled:[45031,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_PEER_CONNECTIONS_FB_IG_RECS_ENABLED = new ABProp(45031, "false", "true");
+
+    /**
+     * The {@code ai_hatch_muse_invite_card_receive_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_muse_invite_card_receive_enabled:[45036,"bool",!0,!0]
+     */
+    public static final ABProp AI_HATCH_MUSE_INVITE_CARD_RECEIVE_ENABLED = new ABProp(45036, "true", "true");
+
+    /**
+     * The {@code ai_hatch_hitl_reservation_card_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_hitl_reservation_card_enabled:[45037,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_HITL_RESERVATION_CARD_ENABLED = new ABProp(45037, "false", "true");
+
+    /**
+     * The {@code web_new_chat_picker_contact_proximity_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_new_chat_picker_contact_proximity_enabled:[45051,"bool",!1,!1]
+     */
+    public static final ABProp WEB_NEW_CHAT_PICKER_CONTACT_PROXIMITY_ENABLED = new ABProp(45051, "false", "false");
+
+    /**
+     * The {@code web_voip_webtransport_outgoing_max_buffered_datagrams} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_webtransport_outgoing_max_buffered_datagrams:[45067,"int",0,0]
+     */
+    public static final ABProp WEB_VOIP_WEBTRANSPORT_OUTGOING_MAX_BUFFERED_DATAGRAMS = new ABProp(45067, "0", "0");
+
+    /**
+     * The {@code smb_web_business_broadcast_reuse_broadcast} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_business_broadcast_reuse_broadcast:[45093,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_BUSINESS_BROADCAST_REUSE_BROADCAST = new ABProp(45093, "false", "false");
+
+    /**
+     * The {@code smb_web_business_broadcast_reuse_broadcast_suggestion} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_business_broadcast_reuse_broadcast_suggestion:[45094,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_BUSINESS_BROADCAST_REUSE_BROADCAST_SUGGESTION = new ABProp(45094, "false", "false");
+
+    /**
+     * The {@code smb_web_business_broadcast_resume_draft_suggestion} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_business_broadcast_resume_draft_suggestion:[45095,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_BUSINESS_BROADCAST_RESUME_DRAFT_SUGGESTION = new ABProp(45095, "false", "false");
+
+    /**
+     * The {@code ai_muse_group_activity_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_muse_group_activity_enabled:[45108,"bool",!1,!1]
+     */
+    public static final ABProp AI_MUSE_GROUP_ACTIVITY_ENABLED = new ABProp(45108, "false", "false");
+
+    /**
+     * The {@code web_addon_delete_batched_parent_lookup} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_addon_delete_batched_parent_lookup:[45110,"bool",!1,!0]
+     */
+    public static final ABProp WEB_ADDON_DELETE_BATCHED_PARENT_LOOKUP = new ABProp(45110, "false", "true");
+
+    /**
+     * The {@code web_contact_sort_letters_first_once_per_sort} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_contact_sort_letters_first_once_per_sort:[45111,"bool",!1,!0]
+     */
+    public static final ABProp WEB_CONTACT_SORT_LETTERS_FIRST_ONCE_PER_SORT = new ABProp(45111, "false", "true");
+
+    /**
+     * The {@code enable_opportunistic_vod_sharpen_chat_fullscreen} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_opportunistic_vod_sharpen_chat_fullscreen:[45116,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_OPPORTUNISTIC_VOD_SHARPEN_CHAT_FULLSCREEN = new ABProp(45116, "false", "false");
+
+    /**
+     * The {@code enable_opportunistic_vod_sharpen_status} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_opportunistic_vod_sharpen_status:[45118,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_OPPORTUNISTIC_VOD_SHARPEN_STATUS = new ABProp(45118, "false", "false");
+
+    /**
+     * The {@code ai_hatch_group_background_chat_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_group_background_chat_enabled:[45123,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_GROUP_BACKGROUND_CHAT_ENABLED = new ABProp(45123, "false", "false");
+
+    /**
+     * The {@code smb_biz_ai_hub_chat_type_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_biz_ai_hub_chat_type_logging_enabled:[45127,"bool",!1,!0]
+     */
+    public static final ABProp SMB_BIZ_AI_HUB_CHAT_TYPE_LOGGING_ENABLED = new ABProp(45127, "false", "true");
+
+    /**
+     * The {@code gif_sticker_playback_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: gif_sticker_playback_enabled:[45143,"bool",!1,!1]
+     */
+    public static final ABProp GIF_STICKER_PLAYBACK_ENABLED = new ABProp(45143, "false", "false");
+
+    /**
+     * The {@code web_employee_pending_actions_prod_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_employee_pending_actions_prod_enabled:[45150,"bool",!1,!1]
+     */
+    public static final ABProp WEB_EMPLOYEE_PENDING_ACTIONS_PROD_ENABLED = new ABProp(45150, "false", "false");
+
+    /**
+     * The {@code win_hybrid_contacts_on_demand_lookup_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: win_hybrid_contacts_on_demand_lookup_enabled:[45151,"bool",!1,!1]
+     */
+    public static final ABProp WIN_HYBRID_CONTACTS_ON_DEMAND_LOOKUP_ENABLED = new ABProp(45151, "false", "false");
+
+    /**
+     * The {@code group_enc_key_join_responder_max_group_size} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_enc_key_join_responder_max_group_size:[45156,"int",32,32]
+     */
+    public static final ABProp GROUP_ENC_KEY_JOIN_RESPONDER_MAX_GROUP_SIZE = new ABProp(45156, "32", "32");
+
+    /**
+     * The {@code group_enc_key_key_request_recipient_window_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_enc_key_key_request_recipient_window_seconds:[45157,"int",86400,86400]
+     */
+    public static final ABProp GROUP_ENC_KEY_KEY_REQUEST_RECIPIENT_WINDOW_SECONDS = new ABProp(45157, "86400", "86400");
+
+    /**
+     * The {@code group_enc_key_responder_dedupe_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_enc_key_responder_dedupe_seconds:[45158,"int",600,600]
+     */
+    public static final ABProp GROUP_ENC_KEY_RESPONDER_DEDUPE_SECONDS = new ABProp(45158, "600", "600");
+
+    /**
+     * The {@code group_enc_key_offline_response_window_seconds} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_enc_key_offline_response_window_seconds:[45159,"int",86400,86400]
+     */
+    public static final ABProp GROUP_ENC_KEY_OFFLINE_RESPONSE_WINDOW_SECONDS = new ABProp(45159, "86400", "86400");
+
+    /**
+     * The {@code group_enc_key_appdata_sending_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: group_enc_key_appdata_sending_enabled:[45160,"bool",!1,!1]
+     */
+    public static final ABProp GROUP_ENC_KEY_APPDATA_SENDING_ENABLED = new ABProp(45160, "false", "false");
+
+    /**
+     * The {@code windows_hybrid_offline_launch_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: windows_hybrid_offline_launch_enabled:[45182,"bool",!1,!1]
+     */
+    public static final ABProp WINDOWS_HYBRID_OFFLINE_LAUNCH_ENABLED = new ABProp(45182, "false", "false");
+
+    /**
+     * The {@code web_native_ads_media_picker_v2_dummy_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_native_ads_media_picker_v2_dummy_enabled:[45185,"bool",!1,!1]
+     */
+    public static final ABProp WEB_NATIVE_ADS_MEDIA_PICKER_V2_DUMMY_ENABLED = new ABProp(45185, "false", "false");
+
+    /**
+     * The {@code web_native_ads_media_picker_v2_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_native_ads_media_picker_v2_enabled:[45187,"bool",!1,!1]
+     */
+    public static final ABProp WEB_NATIVE_ADS_MEDIA_PICKER_V2_ENABLED = new ABProp(45187, "false", "false");
+
+    /**
+     * The {@code ctwa_web_native_ads_settings_advertise_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_settings_advertise_enabled:[45188,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_WEB_NATIVE_ADS_SETTINGS_ADVERTISE_ENABLED = new ABProp(45188, "false", "false");
+
+    /**
+     * The {@code ctwa_web_native_ads_settings_advertise_enabled_dummy} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_native_ads_settings_advertise_enabled_dummy:[45190,"bool",!1,!1]
+     */
+    public static final ABProp CTWA_WEB_NATIVE_ADS_SETTINGS_ADVERTISE_ENABLED_DUMMY = new ABProp(45190, "false", "false");
+
+    /**
+     * The {@code wa_web_smb_meta_one_dialog_preload_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_smb_meta_one_dialog_preload_enabled:[45208,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SMB_META_ONE_DIALOG_PRELOAD_ENABLED = new ABProp(45208, "false", "false");
+
+    /**
+     * The {@code smb_web_business_broadcast_broadcast_audience_details_dialog} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: smb_web_business_broadcast_broadcast_audience_details_dialog:[45230,"bool",!1,!1]
+     */
+    public static final ABProp SMB_WEB_BUSINESS_BROADCAST_BROADCAST_AUDIENCE_DETAILS_DIALOG = new ABProp(45230, "false", "false");
+
+    /**
+     * The {@code ks_heif_strict_validation_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ks_heif_strict_validation_enabled:[45234,"bool",!1,!0]
+     */
+    public static final ABProp KS_HEIF_STRICT_VALIDATION_ENABLED = new ABProp(45234, "false", "true");
+
+    /**
+     * The {@code ai_hatch_pix_charge_card_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_pix_charge_card_enabled:[45258,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_PIX_CHARGE_CARD_ENABLED = new ABProp(45258, "false", "false");
+
+    /**
+     * The {@code web_voip_dynamic_video_codec} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_voip_dynamic_video_codec:[45266,"bool",!1,!0]
+     */
+    public static final ABProp WEB_VOIP_DYNAMIC_VIDEO_CODEC = new ABProp(45266, "false", "true");
+
+    /**
+     * The {@code wa_ctwa_thread_open_timing_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_ctwa_thread_open_timing_enabled:[45299,"bool",!1,!1]
+     */
+    public static final ABProp WA_CTWA_THREAD_OPEN_TIMING_ENABLED = new ABProp(45299, "false", "false");
+
+    /**
+     * The {@code ios_status_vsr_current_item_only_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ios_status_vsr_current_item_only_enabled:[45305,"bool",!1,!1]
+     */
+    public static final ABProp IOS_STATUS_VSR_CURRENT_ITEM_ONLY_ENABLED = new ABProp(45305, "false", "false");
+
+    /**
+     * The {@code ios_status_vsr_model_keep_alive_s} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ios_status_vsr_model_keep_alive_s:[45306,"int",0,0]
+     */
+    public static final ABProp IOS_STATUS_VSR_MODEL_KEEP_ALIVE_S = new ABProp(45306, "0", "0");
+
+    /**
+     * The {@code ios_chat_vsr_current_item_only_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ios_chat_vsr_current_item_only_enabled:[45307,"bool",!1,!1]
+     */
+    public static final ABProp IOS_CHAT_VSR_CURRENT_ITEM_ONLY_ENABLED = new ABProp(45307, "false", "false");
+
+    /**
+     * The {@code ios_chat_vsr_model_keep_alive_s} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ios_chat_vsr_model_keep_alive_s:[45308,"int",0,0]
+     */
+    public static final ABProp IOS_CHAT_VSR_MODEL_KEEP_ALIVE_S = new ABProp(45308, "0", "0");
+
+    /**
+     * The {@code web_smb_native_appointments_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_smb_native_appointments_enabled:[45309,"bool",!1,!1]
+     */
+    public static final ABProp WEB_SMB_NATIVE_APPOINTMENTS_ENABLED = new ABProp(45309, "false", "false");
+
+    /**
+     * The {@code ctwa_web_budget_rec_model_v1_arm} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_budget_rec_model_v1_arm:[45322,"int",0,0]
+     */
+    public static final ABProp CTWA_WEB_BUDGET_REC_MODEL_V1_ARM = new ABProp(45322, "0", "0");
+
+    /**
+     * The {@code ctwa_web_budget_rec_model_v1_dummy_arm} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ctwa_web_budget_rec_model_v1_dummy_arm:[45323,"int",0,0]
+     */
+    public static final ABProp CTWA_WEB_BUDGET_REC_MODEL_V1_DUMMY_ARM = new ABProp(45323, "0", "0");
+
+    /**
+     * The {@code ai_hatch_invite_link_local_preview_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_invite_link_local_preview_enabled:[45326,"bool",!1,!0]
+     */
+    public static final ABProp AI_HATCH_INVITE_LINK_LOCAL_PREVIEW_ENABLED = new ABProp(45326, "false", "true");
+
+    /**
+     * The {@code rt_receiver_skip_stored_duplicate_failure_web} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: rt_receiver_skip_stored_duplicate_failure_web:[45330,"bool",!1,!0]
+     */
+    public static final ABProp RT_RECEIVER_SKIP_STORED_DUPLICATE_FAILURE_WEB = new ABProp(45330, "false", "true");
+
+    /**
+     * The {@code media_provenance_logging_channels_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_provenance_logging_channels_enabled:[45350,"bool",!1,!0]
+     */
+    public static final ABProp MEDIA_PROVENANCE_LOGGING_CHANNELS_ENABLED = new ABProp(45350, "false", "true");
+
+    /**
+     * The {@code media_provenance_logging_messaging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_provenance_logging_messaging_enabled:[45351,"bool",!1,!0]
+     */
+    public static final ABProp MEDIA_PROVENANCE_LOGGING_MESSAGING_ENABLED = new ABProp(45351, "false", "true");
+
+    /**
+     * The {@code aura_premium_sticker_received_upsell_sheet_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_premium_sticker_received_upsell_sheet_enabled:[45356,"bool",!1,!1]
+     */
+    public static final ABProp AURA_PREMIUM_STICKER_RECEIVED_UPSELL_SHEET_ENABLED = new ABProp(45356, "false", "false");
+
+    /**
+     * The {@code web_contacts_and_groups_save_suggestion_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_contacts_and_groups_save_suggestion_enabled:[45377,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CONTACTS_AND_GROUPS_SAVE_SUGGESTION_ENABLED = new ABProp(45377, "false", "false");
+
+    /**
+     * The {@code aura_focus_lists_companion_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: aura_focus_lists_companion_enabled:[45379,"bool",!1,!1]
+     */
+    public static final ABProp AURA_FOCUS_LISTS_COMPANION_ENABLED = new ABProp(45379, "false", "false");
+
+    /**
+     * The {@code web_contacts_and_groups_logging_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_contacts_and_groups_logging_enabled:[45383,"bool",!1,!1]
+     */
+    public static final ABProp WEB_CONTACTS_AND_GROUPS_LOGGING_ENABLED = new ABProp(45383, "false", "false");
+
+    /**
+     * The {@code message_multi_reaction_receiver_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: message_multi_reaction_receiver_enabled:[45393,"bool",!1,!1]
+     */
+    public static final ABProp MESSAGE_MULTI_REACTION_RECEIVER_ENABLED = new ABProp(45393, "false", "false");
+
+    /**
+     * The {@code message_multi_reaction_sender_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: message_multi_reaction_sender_enabled:[45395,"bool",!1,!1]
+     */
+    public static final ABProp MESSAGE_MULTI_REACTION_SENDER_ENABLED = new ABProp(45395, "false", "false");
+
+    /**
+     * The {@code media_upload_content_length_header_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: media_upload_content_length_header_enabled:[45437,"bool",!1,!1]
+     */
+    public static final ABProp MEDIA_UPLOAD_CONTENT_LENGTH_HEADER_ENABLED = new ABProp(45437, "false", "false");
+
+    /**
+     * The {@code web_phone_number_link_add_contact} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: web_phone_number_link_add_contact:[45467,"bool",!1,!0]
+     */
+    public static final ABProp WEB_PHONE_NUMBER_LINK_ADD_CONTACT = new ABProp(45467, "false", "true");
+
+    /**
+     * The {@code wa_web_smb_meta_one_mobile_handoff_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_smb_meta_one_mobile_handoff_enabled:[45499,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SMB_META_ONE_MOBILE_HANDOFF_ENABLED = new ABProp(45499, "false", "false");
+
+    /**
+     * The {@code enable_web_voip_webtransport_reconnect_on_session_loss} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_web_voip_webtransport_reconnect_on_session_loss:[45501,"bool",!1,!0]
+     */
+    public static final ABProp ENABLE_WEB_VOIP_WEBTRANSPORT_RECONNECT_ON_SESSION_LOSS = new ABProp(45501, "false", "true");
+
+    /**
+     * The {@code wa_web_smb_meta_one_ringtone_upsell_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_smb_meta_one_ringtone_upsell_enabled:[45515,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SMB_META_ONE_RINGTONE_UPSELL_ENABLED = new ABProp(45515, "false", "false");
+
+    /**
+     * The {@code wa_web_smb_meta_one_own_badge_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_smb_meta_one_own_badge_enabled:[45523,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SMB_META_ONE_OWN_BADGE_ENABLED = new ABProp(45523, "false", "false");
+
+    /**
+     * The {@code wa_web_smb_meta_one_badge_education_upsell_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_smb_meta_one_badge_education_upsell_enabled:[45524,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SMB_META_ONE_BADGE_EDUCATION_UPSELL_ENABLED = new ABProp(45524, "false", "false");
+
+    /**
+     * The {@code wa_web_smb_meta_one_pin_limit_upsell_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_smb_meta_one_pin_limit_upsell_enabled:[45526,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SMB_META_ONE_PIN_LIMIT_UPSELL_ENABLED = new ABProp(45526, "false", "false");
+
+    /**
+     * The {@code enable_webcodec_av1_encode} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: enable_webcodec_av1_encode:[45542,"bool",!1,!1]
+     */
+    public static final ABProp ENABLE_WEBCODEC_AV1_ENCODE = new ABProp(45542, "false", "false");
+
+    /**
+     * The {@code poll_creation_version_cleanup_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: poll_creation_version_cleanup_enabled:[45557,"bool",!1,!1]
+     */
+    public static final ABProp POLL_CREATION_VERSION_CLEANUP_ENABLED = new ABProp(45557, "false", "false");
+
+    /**
+     * The {@code ai_hatch_wallet_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: ai_hatch_wallet_enabled:[45569,"bool",!1,!1]
+     */
+    public static final ABProp AI_HATCH_WALLET_ENABLED = new ABProp(45569, "false", "false");
+
+    /**
+     * The {@code wa_web_smb_meta_one_sticker_upsell_enabled} AB prop.
+     *
+     * <p>Source definition in {@code WAWebABPropsConfigs}: wa_web_smb_meta_one_sticker_upsell_enabled:[45575,"bool",!1,!1]
+     */
+    public static final ABProp WA_WEB_SMB_META_ONE_STICKER_UPSELL_ENABLED = new ABProp(45575, "false", "false");
 
     /**
      * Constructs a new {@code ABProp} definition.
