@@ -197,9 +197,8 @@ class LidMigrationServiceResolveThreadTest {
     }
 
     @Test
-    @DisplayName("PN chat, primary hit, localLid differs, log_out_on_mismatch=true, chat newer than sync -> PrimaryMappingsObsolete")
+    @DisplayName("PN chat, primary hit, localLid differs, chat newer than sync -> PrimaryMappingsObsolete")
     void primaryMappingsObsoleteThrows() {
-        // Default log_out_on_mismatch=true.
         var h = build();
         // Prime primary cache via changeLid.
         h.service.changeLid(PEER_PN, PEER_LID, null);
@@ -213,9 +212,9 @@ class LidMigrationServiceResolveThreadTest {
     }
 
     @Test
-    @DisplayName("PN chat, primary hit, localLid differs, log_out_on_mismatch=true, chat older than sync -> Migrate(primaryLid)")
+    @DisplayName("PN chat, primary hit, localLid differs, chat older than sync -> Migrate(primaryLid)")
     void migrateOnPrimaryChatOlderThanSync() {
-        // Default log_out_on_mismatch=true. The mismatch path inspects the chat's conversation timestamp:
+        // The mismatch path inspects the chat's conversation timestamp:
         // a timestamp BEFORE the effective sync timestamp means the primary is fresher and we
         // proceed with the migration; only chat timestamps at-or-after the sync trigger the throw.
         var h = build();
@@ -295,24 +294,6 @@ class LidMigrationServiceResolveThreadTest {
         chat.setConversationTimestamp(Instant.parse("2026-01-01T00:00:00Z"));
         assertThrows(WhatsAppLidMigrationException.PrimaryMappingsObsolete.class,
                 () -> h.service.resolveThread(chat));
-    }
-
-    @Test
-    @DisplayName("PN chat, primary hit, localLid differs, log_out_on_mismatch=false -> Migrate(primaryLid)")
-    void migrateOnPrimaryLogOutDisabled() {
-        var props = TestABPropsService.builder()
-                .with(ABProp.LID_ONE_ON_ONE_MIGRATION_LOG_OUT_ON_MISMATCH, false)
-                .build();
-        var h = build(props);
-        h.service.changeLid(PEER_PN, PEER_LID, null);
-
-        var chat = h.client.store().chatStore().addNewChat(PEER_PN);
-        chat.setLid(OTHER_LID);
-        chat.setConversationTimestamp(Instant.now());
-
-        var resolution = h.service.resolveThread(chat);
-        assertInstanceOf(LidMigrationResolution.Migrate.class, resolution);
-        assertEquals(PEER_LID, ((LidMigrationResolution.Migrate) resolution).targetLid());
     }
 
     @Test

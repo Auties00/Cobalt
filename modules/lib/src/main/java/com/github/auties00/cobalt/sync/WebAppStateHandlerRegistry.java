@@ -115,7 +115,7 @@ public final class WebAppStateHandlerRegistry {
         registerHandler(new BusinessBroadcastCampaignHandler());
         registerHandler(new BusinessBroadcastInsightsHandler());
         registerHandler(new CustomerDataHandler());
-        registerHandler(new MerchantPaymentPartnerHandler(abPropsService));
+        registerHandler(new MerchantPaymentPartnerHandler());
         registerHandler(new NoteEditHandler());
 
         registerHandler(new FavoriteStickerHandler());

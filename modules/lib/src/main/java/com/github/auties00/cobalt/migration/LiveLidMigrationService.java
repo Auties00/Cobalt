@@ -176,9 +176,8 @@ public final class LiveLidMigrationService implements LidMigrationService {
      * migration.
      *
      * <p>The props read are
-     * {@code lid_one_on_one_migration_peer_sync_timeout_in_seconds},
-     * {@code lid_one_on_one_migration_compatible}, and
-     * {@code lid_one_on_one_migration_log_out_on_mismatch}.
+     * {@code lid_one_on_one_migration_peer_sync_timeout_in_seconds} and
+     * {@code lid_one_on_one_migration_compatible}.
      */
     private final ABPropsService abPropsService;
 
@@ -986,9 +985,9 @@ public final class LiveLidMigrationService implements LidMigrationService {
      *
      * @implNote
      * This implementation consults {@link #primaryPnToAssignedLidCache} for the
-     * primary's view, not the merged {@link #primaryPnToLatestLidCache}. The
-     * {@link ABProp#LID_ONE_ON_ONE_MIGRATION_LOG_OUT_ON_MISMATCH} branch uses a
-     * non-strict comparison so a local chat whose timestamp is at or after
+     * primary's view, not the merged {@link #primaryPnToLatestLidCache}. When
+     * the local LID differs from the primary's, a non-strict comparison is
+     * used so a local chat whose timestamp is at or after
      * {@link #getEffectiveSyncTimestamp()} is considered fresher than the
      * primary's mapping and forces a
      * {@link WhatsAppLidMigrationException.PrimaryMappingsObsolete}.
@@ -998,8 +997,7 @@ public final class LiveLidMigrationService implements LidMigrationService {
      *                           by LID, used to detect split-thread collisions
      * @return the {@link LidMigrationResolution} to apply
      * @throws WhatsAppLidMigrationException.PrimaryMappingsObsolete if the local
-     *         chat is fresher than the primary mapping table and the mismatch
-     *         AB prop is on
+     *         chat is fresher than the primary mapping table
      * @throws WhatsAppLidMigrationException.NoLidAvailable if a non-deletable
      *         chat has no LID mapping anywhere
      * @throws WhatsAppLidMigrationException.SplitThreadMismatch if the local LID
@@ -1058,12 +1056,9 @@ public final class LiveLidMigrationService implements LidMigrationService {
                 return new LidMigrationResolution.Migrate(jid, primaryLid);
             }
 
-            if (abPropsService.getBool(ABProp.LID_ONE_ON_ONE_MIGRATION_LOG_OUT_ON_MISMATCH)) {
-                var chatTimestamp = chat.conversationTimestamp();
-                var effectiveSyncTimestamp = getEffectiveSyncTimestamp();
-                if (chatTimestamp.isPresent() && !chatTimestamp.get().isBefore(effectiveSyncTimestamp)) {
-                    throw new WhatsAppLidMigrationException.PrimaryMappingsObsolete();
-                }
+            var chatTimestamp = chat.conversationTimestamp();
+            if (chatTimestamp.isPresent() && !chatTimestamp.get().isBefore(getEffectiveSyncTimestamp())) {
+                throw new WhatsAppLidMigrationException.PrimaryMappingsObsolete();
             }
 
             return new LidMigrationResolution.Migrate(jid, primaryLid);
@@ -1115,9 +1110,9 @@ public final class LiveLidMigrationService implements LidMigrationService {
      * Returns the effective timestamp the migration uses to compare the
      * freshness of local chats against the primary's mapping table.
      *
-     * <p>This value is consulted by {@link #resolveThread(Chat, Set)} under the
-     * {@link ABProp#LID_ONE_ON_ONE_MIGRATION_LOG_OUT_ON_MISMATCH} branch to
-     * decide whether a local chat is fresher than the primary's view and should
+     * <p>This value is consulted by {@link #resolveThread(Chat, Set)} when the
+     * local LID differs from the primary's, to decide whether a local chat is
+     * fresher than the primary's view and should
      * fail the migration with
      * {@link WhatsAppLidMigrationException.PrimaryMappingsObsolete}.
      *
