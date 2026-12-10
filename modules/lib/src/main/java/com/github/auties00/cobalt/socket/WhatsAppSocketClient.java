@@ -43,6 +43,7 @@ import javax.net.ssl.SSLSocket;
 import javax.security.auth.DestroyFailedException;
 import java.io.EOFException;
 import java.io.IOException;
+import java.security.GeneralSecurityException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.System.Logger.Level;
@@ -246,6 +247,25 @@ public sealed abstract class WhatsAppSocketClient {
      * metadata required to assemble the handshake payload.
      */
     final LinkedWhatsAppStore store;
+
+    private volatile WhatsAppNoiseMode noiseMode = WhatsAppNoiseMode.CLASSICAL;
+    private volatile WhatsAppServerNoiseKeys serverNoiseKeys;
+
+    public WhatsAppNoiseMode noiseMode() {
+        return noiseMode;
+    }
+
+    public void setNoiseMode(WhatsAppNoiseMode noiseMode) {
+        this.noiseMode = Objects.requireNonNull(noiseMode, "noiseMode");
+    }
+
+    public WhatsAppServerNoiseKeys serverNoiseKeys() {
+        return serverNoiseKeys;
+    }
+
+    public void setServerNoiseKeys(WhatsAppServerNoiseKeys serverNoiseKeys) {
+        this.serverNoiseKeys = serverNoiseKeys;
+    }
 
     /**
      * The SSL configuration applied to every TLS hop on this
@@ -1048,59 +1068,137 @@ public sealed abstract class WhatsAppSocketClient {
         var handshakeStart = Instant.now();
         var ephemeralKeyPair = SignalIdentityKeyPair.random();
         var prologue = handshakePrologue();
+        var mode = this.noiseMode;
+        var cachedKeys = this.serverNoiseKeys;
+        var usePq = mode == WhatsAppNoiseMode.PQ;
+        var useIkKemFs = usePq && cachedKeys != null && cachedKeys.hasMlkem512PublicKey();
+        var useClassicalIk = !usePq && cachedKeys != null;
+        var initialPattern = usePq
+                ? (useIkKemFs ? WhatsAppSocketHandshake.NOISE_IKKEM_FS : WhatsAppSocketHandshake.NOISE_XXKEM_FS)
+                : (useClassicalIk ? WhatsAppSocketHandshake.NOISE_IK : WhatsAppSocketHandshake.NOISE_XX);
 
-        try (var handshake = new WhatsAppSocketHandshake(in, out, prologue)) {
-            var clientHelloMessage = new HandshakeMessageBuilder()
-                    .clientHello(new HandshakeMessageClientHelloBuilder()
-                            .ephemeral(ephemeralKeyPair.publicKey().toEncodedPoint())
-                            .build())
-                    .build();
-            handshake.updateHash(ephemeralKeyPair.publicKey().toEncodedPoint());
-            handshake.writeClientHandshake(clientHelloMessage);
-
-            var serverHello = handshake.readServerHandshake()
-                    .serverHello()
-                    .orElseThrow(() -> new IOException("Missing server hello"));
-
-            var ephemeral = serverHello.ephemeral()
-                    .orElseThrow(() -> new IOException("Missing server ephemeral key"));
-            handshake.updateHash(ephemeral);
-
-            var sharedEphemeral = Curve25519.sharedKey(
-                    ephemeralKeyPair.privateKey().toEncodedPoint(), ephemeral
-            );
-            handshake.mixIntoKey(sharedEphemeral);
-
-            var staticText = serverHello._static()
-                    .orElseThrow(() -> new IOException("Missing server static key"));
-            var decodedStaticText = handshake.cipher(staticText, false);
-
-            var sharedStatic = Curve25519.sharedKey(
-                    ephemeralKeyPair.privateKey().toEncodedPoint(), decodedStaticText
-            );
-            handshake.mixIntoKey(sharedStatic);
-
-            var payload = serverHello.payload()
-                    .orElseThrow(() -> new IOException("Missing server payload"));
-            var decryptedCertificate = handshake.cipher(payload, false);
-
-            verifyCertificateChain(decryptedCertificate, decodedStaticText);
-
+        try (var handshake = new WhatsAppSocketHandshake(in, out, prologue, initialPattern)) {
+            var ephemeralPub = ephemeralKeyPair.publicKey().toEncodedPoint();
+            var ephemeralPriv = ephemeralKeyPair.privateKey().toEncodedPoint();
             var noiseKeyPair = store.signalStore().noiseKeyPair();
-            var encodedKey = handshake.cipher(noiseKeyPair.publicKey().toEncodedPoint(), true);
-            var sharedPrivate = Curve25519.sharedKey(
-                    noiseKeyPair.privateKey().toEncodedPoint(), ephemeral
-            );
-            handshake.mixIntoKey(sharedPrivate);
+            var noisePub = noiseKeyPair.publicKey().toEncodedPoint();
+            var noisePriv = noiseKeyPair.privateKey().toEncodedPoint();
+            byte[] payloadBytes = null;
 
-            var encodedPayload = handshake.cipher(handshakePayload(), true);
-            var clientFinishMessage = new HandshakeMessageBuilder()
-                    .clientFinish(new HandshakeMessageClientFinishBuilder()
-                            ._static(encodedKey)
-                            .payload(encodedPayload)
-                            .build())
-                    .build();
-            handshake.writeClientHandshake(clientFinishMessage);
+            if (useIkKemFs) {
+                payloadBytes = handshakePayload();
+                var serverStatic = cachedKeys.staticKey();
+                handshake.updateHash(serverStatic);
+                handshake.updateHash(ephemeralPub);
+
+                var staticEncap = WhatsAppSocketHandshake.encapsulateMlkem512(cachedKeys.mlkem512PublicKey());
+                handshake.updateHash(staticEncap.ciphertext());
+                handshake.mixIntoKey(staticEncap.sharedSecret());
+
+                var ephKemKp = WhatsAppSocketHandshake.generateMlkem512KeyPair();
+                var ephKemPub = WhatsAppSocketHandshake.extractRawMlkem512PublicKey(ephKemKp.getPublic());
+                var ephPayload = new byte[WhatsAppSocketHandshake.IK_EPHEMERAL_PAYLOAD_LEN];
+                System.arraycopy(WhatsAppSocketHandshake.CLIENT_KEM_EPHEMERAL_PREFIX, 0, ephPayload, 0, 2);
+                System.arraycopy(ephKemPub, 0, ephPayload, 2, WhatsAppSocketHandshake.MLKEM512_PUBLIC_KEY_LEN);
+                handshake.updateHash(ephPayload);
+
+                handshake.mixIntoKey(Curve25519.sharedKey(ephemeralPriv, serverStatic));
+
+                var combined = new byte[noisePub.length + payloadBytes.length];
+                System.arraycopy(noisePub, 0, combined, 0, noisePub.length);
+                System.arraycopy(payloadBytes, 0, combined, noisePub.length, payloadBytes.length);
+                var encryptedCombined = handshake.cipher(combined, true);
+
+                handshake.mixIntoKey(Curve25519.sharedKey(noisePriv, serverStatic));
+
+                var clientHelloMessage = new HandshakeMessageBuilder()
+                        .clientHello(new HandshakeMessageClientHelloBuilder()
+                                .ephemeral(ephemeralPub)
+                                .payload(encryptedCombined)
+                                .extendedCiphertext(WhatsAppSocketHandshake.encodePqIkClientCiphertextTlv(staticEncap.ciphertext()))
+                                .extendedEphemeral(WhatsAppSocketHandshake.encodePqIkClientEphemeralTlv(ephPayload))
+                                .pqMode(HandshakeMessage.HandshakePqMode.IKKEM_FS)
+                                .build())
+                        .build();
+                handshake.writeClientHandshake(clientHelloMessage);
+
+                var serverHello = handshake.readServerHandshake()
+                        .serverHello()
+                        .orElseThrow(() -> new IOException("Missing server hello"));
+                if (serverHello._static().isPresent()) {
+                    handshake.resetPattern(WhatsAppSocketHandshake.NOISE_XXKEM_FS_FALLBACK);
+                    handshake.updateHash(ephemeralPub);
+                    finishXxServerHello(handshake, serverHello, ephemeralPriv, noisePub, noisePriv, payloadBytes, true, true);
+                } else {
+                    var serverEphemeral = serverHello.ephemeral()
+                            .orElseThrow(() -> new IOException("Missing server ephemeral key"));
+                    var serverPayload = serverHello.payload()
+                            .orElseThrow(() -> new IOException("Missing server payload"));
+                    var serverExtCt = serverHello.extendedCiphertext()
+                            .orElseThrow(() -> new IOException("Missing IKkem-FS server extendedCiphertext"));
+
+                    handshake.updateHash(serverEphemeral);
+                    var ct2 = WhatsAppSocketHandshake.decodePqIkServerCiphertextTlv(serverExtCt);
+                    var ss2 = WhatsAppSocketHandshake.decapsulateMlkem512(ephKemKp.getPrivate(), ct2);
+                    handshake.updateHash(ct2);
+                    handshake.mixIntoKey(ss2);
+                    handshake.mixIntoKey(Curve25519.sharedKey(ephemeralPriv, serverEphemeral));
+                    handshake.mixIntoKey(Curve25519.sharedKey(noisePriv, serverEphemeral));
+                    handshake.cipher(serverPayload, false);
+                }
+            } else if (useClassicalIk) {
+                payloadBytes = handshakePayload();
+                var serverStatic = cachedKeys.staticKey();
+                handshake.updateHash(serverStatic);
+                handshake.updateHash(ephemeralPub);
+                handshake.mixIntoKey(Curve25519.sharedKey(ephemeralPriv, serverStatic));
+                var encryptedStatic = handshake.cipher(noisePub, true);
+                handshake.mixIntoKey(Curve25519.sharedKey(noisePriv, serverStatic));
+                var encryptedPayload = handshake.cipher(payloadBytes, true);
+
+                var clientHelloMessage = new HandshakeMessageBuilder()
+                        .clientHello(new HandshakeMessageClientHelloBuilder()
+                                .ephemeral(ephemeralPub)
+                                ._static(encryptedStatic)
+                                .payload(encryptedPayload)
+                                .build())
+                        .build();
+                handshake.writeClientHandshake(clientHelloMessage);
+
+                var serverHello = handshake.readServerHandshake()
+                        .serverHello()
+                        .orElseThrow(() -> new IOException("Missing server hello"));
+                if (serverHello._static().isPresent()) {
+                    handshake.resetPattern(WhatsAppSocketHandshake.NOISE_XXFALLBACK);
+                    handshake.updateHash(ephemeralPub);
+                    finishXxServerHello(handshake, serverHello, ephemeralPriv, noisePub, noisePriv, payloadBytes, false, true);
+                } else {
+                    var serverEphemeral = serverHello.ephemeral()
+                            .orElseThrow(() -> new IOException("Missing server ephemeral key"));
+                    var serverPayload = serverHello.payload()
+                            .orElseThrow(() -> new IOException("Missing server payload"));
+                    handshake.updateHash(serverEphemeral);
+                    handshake.mixIntoKey(Curve25519.sharedKey(ephemeralPriv, serverEphemeral));
+                    handshake.mixIntoKey(Curve25519.sharedKey(noisePriv, serverEphemeral));
+                    handshake.cipher(serverPayload, false);
+                }
+            } else {
+                var clientHelloBuilder = new HandshakeMessageClientHelloBuilder()
+                        .ephemeral(ephemeralPub);
+                if (usePq) {
+                    clientHelloBuilder.pqMode(HandshakeMessage.HandshakePqMode.XXKEM_FS);
+                }
+                var clientHelloMessage = new HandshakeMessageBuilder()
+                        .clientHello(clientHelloBuilder.build())
+                        .build();
+                handshake.updateHash(ephemeralPub);
+                handshake.writeClientHandshake(clientHelloMessage);
+
+                var serverHello = handshake.readServerHandshake()
+                        .serverHello()
+                        .orElseThrow(() -> new IOException("Missing server hello"));
+                finishXxServerHello(handshake, serverHello, ephemeralPriv, noisePub, noisePriv, handshakePayload(), usePq, usePq);
+            }
 
             var keys = handshake.finish();
             this.writeKey = new SecretKeySpec(keys, 0, 32, "AES");
@@ -1114,6 +1212,74 @@ public sealed abstract class WhatsAppSocketClient {
         } catch (Throwable e) {
             if (Log.ERROR) LOGGER.log(Level.ERROR, "noise handshake failed with unexpected exception", e);
             throw new IOException("Noise handshake failure", e);
+        }
+    }
+
+    private void finishXxServerHello(
+            WhatsAppSocketHandshake handshake,
+            HandshakeMessage.ServerHello serverHello,
+            byte[] ephemeralPriv,
+            byte[] noisePub,
+            byte[] noisePriv,
+            byte[] clientPayloadBytes,
+            boolean pq,
+            boolean cacheServerKeys
+    ) throws IOException, GeneralSecurityException {
+        var ephemeral = serverHello.ephemeral()
+                .orElseThrow(() -> new IOException("Missing server ephemeral key"));
+        handshake.updateHash(ephemeral);
+
+        var sharedEphemeral = Curve25519.sharedKey(ephemeralPriv, ephemeral);
+        handshake.mixIntoKey(sharedEphemeral);
+
+        var staticText = serverHello._static()
+                .orElseThrow(() -> new IOException("Missing server static key"));
+        var decodedStaticText = handshake.cipher(staticText, false);
+
+        var sharedStatic = Curve25519.sharedKey(ephemeralPriv, decodedStaticText);
+        handshake.mixIntoKey(sharedStatic);
+
+        var payload = serverHello.payload()
+                .orElseThrow(() -> new IOException("Missing server payload"));
+        var decryptedPayload = handshake.cipher(payload, false);
+
+        byte[] decryptedCertificate = decryptedPayload;
+        byte[] serverMlkem512Pub = null;
+        if (pq) {
+            var parsed = WhatsAppSocketHandshake.parsePqServerHelloPayload(decryptedPayload);
+            serverMlkem512Pub = parsed.mlkem512PublicKey();
+            decryptedCertificate = parsed.certChain();
+        }
+
+        verifyCertificateChain(decryptedCertificate, decodedStaticText);
+
+        byte[] extendedCiphertext = null;
+        if (pq) {
+            // KEM step runs immediately after ServerHello.payload and BEFORE ClientFinish.static.
+            var encap = WhatsAppSocketHandshake.encapsulateMlkem512(serverMlkem512Pub);
+            extendedCiphertext = encap.ciphertext();
+            handshake.updateHash(extendedCiphertext);
+            handshake.mixIntoKey(encap.sharedSecret());
+        }
+
+        var encodedKey = handshake.cipher(noisePub, true);
+        var sharedPrivate = Curve25519.sharedKey(noisePriv, ephemeral);
+        handshake.mixIntoKey(sharedPrivate);
+
+        var encodedPayload = handshake.cipher(clientPayloadBytes, true);
+        var finishBuilder = new HandshakeMessageClientFinishBuilder()
+                ._static(encodedKey)
+                .payload(encodedPayload);
+        if (extendedCiphertext != null) {
+            finishBuilder.extendedCiphertext(extendedCiphertext);
+        }
+        var clientFinishMessage = new HandshakeMessageBuilder()
+                .clientFinish(finishBuilder.build())
+                .build();
+        handshake.writeClientHandshake(clientFinishMessage);
+
+        if (cacheServerKeys) {
+            this.serverNoiseKeys = new WhatsAppServerNoiseKeys(decodedStaticText, serverMlkem512Pub);
         }
     }
 

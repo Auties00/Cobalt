@@ -23,6 +23,9 @@ import java.lang.System.Logger.Level;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.security.*;
+import java.security.spec.NamedParameterSpec;
+import java.security.spec.X509EncodedKeySpec;
+import java.util.Arrays;
 import java.util.Objects;
 
 /**
@@ -79,12 +82,169 @@ final class WhatsAppSocketHandshake implements AutoCloseable {
      */
     private static final byte[] FINISH_KEY = new byte[0];
 
-    /**
-     * The Noise protocol name padded to exactly 32 bytes so it can be
-     * used verbatim as the initial hash, salt and cipher key without
-     * an additional SHA-256 reduction.
-     */
-    private static final byte[] NOISE_PROTOCOL = "Noise_XX_25519_AESGCM_SHA256\0\0\0\0".getBytes(StandardCharsets.UTF_8);
+    static final String NOISE_XX = "Noise_XX_25519_AESGCM_SHA256";
+    static final String NOISE_IK = "Noise_IK_25519_AESGCM_SHA256";
+    static final String NOISE_XXFALLBACK = "Noise_XXfallback_25519_AESGCM_SHA256";
+    static final String NOISE_XXKEM = "Noise_XXkem_25519_MLKEM512_AESGCM_SHA256";
+    static final String NOISE_XXKEM_FS = "Noise_XXkem-FS_25519_MLKEM512_AESGCM_SHA256";
+    static final String NOISE_IKKEM = "Noise_IKkem+X25519+MLKEM512+AESGCM256+SHA256";
+    static final String NOISE_IKKEM_FS = "Noise_IKkem-FS+X25519+MLKEM512+AESGCM256+SHA256";
+    static final String NOISE_XXKEM_FALLBACK = "Noise_XXkemfallback_25519_MLKEM512_AESGCM_SHA256";
+    static final String NOISE_XXKEM_FS_FALLBACK = "Noise_XXkem-FSfallback_25519_MLKEM512_AESGCM_SHA256";
+
+    static final int MLKEM512_PUBLIC_KEY_LEN = 800;
+    static final int MLKEM512_CIPHERTEXT_LEN = 768;
+    static final int MLKEM512_SHARED_SECRET_LEN = 32;
+
+    static final byte TLV_TAG_KEM_NAME = 0x01;
+    static final byte TLV_TAG_KEM_PUBLIC_KEY = 0x02;
+    static final byte TLV_TAG_CLIENT_IK_CIPHERTEXT = 0x01;
+    static final byte TLV_TAG_CLIENT_IK_EPHEMERAL = 0x03;
+    static final byte TLV_TAG_SERVER_IK_CIPHERTEXT = 0x04;
+    static final byte[] KEM_NAME_MLKEM512 = "MLKEM512".getBytes(StandardCharsets.US_ASCII);
+    static final byte[] CLIENT_KEM_EPHEMERAL_PREFIX = {0x11, 0x00};
+
+    /** 814-byte TLV prefix ahead of CertChain in PQ ServerHello.payload. */
+    static final int PQ_SERVER_HELLO_TLV_PREFIX_LEN = 3 + KEM_NAME_MLKEM512.length + 3 + MLKEM512_PUBLIC_KEY_LEN;
+    static final int IK_CIPHERTEXT_TLV_LEN = 3 + MLKEM512_CIPHERTEXT_LEN;
+    static final int IK_EPHEMERAL_PAYLOAD_LEN = CLIENT_KEM_EPHEMERAL_PREFIX.length + MLKEM512_PUBLIC_KEY_LEN;
+    static final int IK_EPHEMERAL_TLV_LEN = 3 + IK_EPHEMERAL_PAYLOAD_LEN;
+
+    /** ASN.1 DER SubjectPublicKeyInfo header for FIPS 203 ML-KEM-512 (OID 2.16.840.1.101.3.4.4.1, 800B raw key). */
+    private static final byte[] MLKEM512_SPKI_HEADER = {
+            0x30, (byte) 0x82, 0x03, 0x32,
+            0x30, 0x0b,
+            0x06, 0x09, 0x60, (byte) 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x04, 0x01,
+            0x03, (byte) 0x82, 0x03, 0x21, 0x00
+    };
+
+    record PqServerHelloPayload(byte[] mlkem512PublicKey, byte[] certChain) {}
+
+    record MlKemEncapsulation(byte[] ciphertext, byte[] sharedSecret) {}
+
+    static byte[] protocolNameInitialHash(String pattern) throws NoSuchAlgorithmException {
+        var nameBytes = pattern.getBytes(StandardCharsets.UTF_8);
+        if (nameBytes.length <= 32) {
+            var padded = new byte[32];
+            System.arraycopy(nameBytes, 0, padded, 0, nameBytes.length);
+            return padded;
+        }
+        return MessageDigest.getInstance("SHA-256").digest(nameBytes);
+    }
+
+    static KeyPair generateMlkem512KeyPair() throws GeneralSecurityException {
+        var kpg = KeyPairGenerator.getInstance("ML-KEM");
+        kpg.initialize(NamedParameterSpec.ML_KEM_512);
+        return kpg.generateKeyPair();
+    }
+
+    static byte[] extractRawMlkem512PublicKey(PublicKey publicKey) throws GeneralSecurityException {
+        var encoded = publicKey.getEncoded();
+        if (encoded == null || encoded.length < MLKEM512_PUBLIC_KEY_LEN) {
+            throw new InvalidKeyException("Unexpected ML-KEM-512 SPKI encoding length");
+        }
+        return Arrays.copyOfRange(encoded, encoded.length - MLKEM512_PUBLIC_KEY_LEN, encoded.length);
+    }
+
+    static PublicKey decodeRawMlkem512PublicKey(byte[] rawPublicKey) throws GeneralSecurityException {
+        if (rawPublicKey == null || rawPublicKey.length != MLKEM512_PUBLIC_KEY_LEN) {
+            throw new InvalidKeyException("Expected 800-byte ML-KEM-512 public key");
+        }
+        var spki = new byte[MLKEM512_SPKI_HEADER.length + MLKEM512_PUBLIC_KEY_LEN];
+        System.arraycopy(MLKEM512_SPKI_HEADER, 0, spki, 0, MLKEM512_SPKI_HEADER.length);
+        System.arraycopy(rawPublicKey, 0, spki, MLKEM512_SPKI_HEADER.length, MLKEM512_PUBLIC_KEY_LEN);
+        return KeyFactory.getInstance("ML-KEM").generatePublic(new X509EncodedKeySpec(spki));
+    }
+
+    static MlKemEncapsulation encapsulateMlkem512(byte[] rawPublicKey) throws GeneralSecurityException {
+        var pk = decodeRawMlkem512PublicKey(rawPublicKey);
+        var kem = KEM.getInstance("ML-KEM");
+        var encapsulated = kem.newEncapsulator(pk).encapsulate();
+        return new MlKemEncapsulation(encapsulated.encapsulation(), encapsulated.key().getEncoded());
+    }
+
+    static byte[] decapsulateMlkem512(PrivateKey privateKey, byte[] ciphertext) throws GeneralSecurityException {
+        if (ciphertext == null || ciphertext.length != MLKEM512_CIPHERTEXT_LEN) {
+            throw new GeneralSecurityException("Expected 768-byte ML-KEM-512 ciphertext");
+        }
+        var kem = KEM.getInstance("ML-KEM");
+        return kem.newDecapsulator(privateKey).decapsulate(ciphertext).getEncoded();
+    }
+
+    static PqServerHelloPayload parsePqServerHelloPayload(byte[] payload) throws IOException {
+        if (payload == null || payload.length <= PQ_SERVER_HELLO_TLV_PREFIX_LEN) {
+            throw new IOException("PQ ServerHello payload too short: " + (payload == null ? 0 : payload.length));
+        }
+        if (payload[0] != TLV_TAG_KEM_NAME) {
+            throw new IOException(String.format("Unexpected PQ ServerHello KEM name TLV tag: 0x%02x", payload[0]));
+        }
+        var nameLen = ((payload[1] & 0xff) << 8) | (payload[2] & 0xff);
+        if (nameLen != KEM_NAME_MLKEM512.length
+                || !Arrays.equals(payload, 3, 3 + nameLen, KEM_NAME_MLKEM512, 0, KEM_NAME_MLKEM512.length)) {
+            throw new IOException("Unexpected PQ ServerHello KEM name (expected MLKEM512)");
+        }
+        var pkOffset = 3 + nameLen;
+        if (payload[pkOffset] != TLV_TAG_KEM_PUBLIC_KEY) {
+            throw new IOException(String.format("Unexpected PQ ServerHello public key TLV tag: 0x%02x", payload[pkOffset]));
+        }
+        var pkLen = ((payload[pkOffset + 1] & 0xff) << 8) | (payload[pkOffset + 2] & 0xff);
+        if (pkLen != MLKEM512_PUBLIC_KEY_LEN) {
+            throw new IOException("Unexpected PQ ServerHello ML-KEM-512 public key length: " + pkLen);
+        }
+        var pkStart = pkOffset + 3;
+        var pkEnd = pkStart + pkLen;
+        return new PqServerHelloPayload(
+                Arrays.copyOfRange(payload, pkStart, pkEnd),
+                Arrays.copyOfRange(payload, pkEnd, payload.length)
+        );
+    }
+
+    static byte[] encodePqServerHelloPayload(byte[] rawMlkem512Pub, byte[] certChain) {
+        var out = new byte[PQ_SERVER_HELLO_TLV_PREFIX_LEN + certChain.length];
+        out[0] = TLV_TAG_KEM_NAME;
+        out[1] = 0x00;
+        out[2] = (byte) KEM_NAME_MLKEM512.length;
+        System.arraycopy(KEM_NAME_MLKEM512, 0, out, 3, KEM_NAME_MLKEM512.length);
+        var pkOffset = 3 + KEM_NAME_MLKEM512.length;
+        out[pkOffset] = TLV_TAG_KEM_PUBLIC_KEY;
+        out[pkOffset + 1] = (byte) ((MLKEM512_PUBLIC_KEY_LEN >>> 8) & 0xff);
+        out[pkOffset + 2] = (byte) (MLKEM512_PUBLIC_KEY_LEN & 0xff);
+        System.arraycopy(rawMlkem512Pub, 0, out, pkOffset + 3, MLKEM512_PUBLIC_KEY_LEN);
+        System.arraycopy(certChain, 0, out, PQ_SERVER_HELLO_TLV_PREFIX_LEN, certChain.length);
+        return out;
+    }
+
+    static byte[] encodePqIkClientCiphertextTlv(byte[] ct768) {
+        var out = new byte[IK_CIPHERTEXT_TLV_LEN];
+        out[0] = TLV_TAG_CLIENT_IK_CIPHERTEXT;
+        out[1] = (byte) ((MLKEM512_CIPHERTEXT_LEN >>> 8) & 0xff);
+        out[2] = (byte) (MLKEM512_CIPHERTEXT_LEN & 0xff);
+        System.arraycopy(ct768, 0, out, 3, MLKEM512_CIPHERTEXT_LEN);
+        return out;
+    }
+
+    static byte[] encodePqIkClientEphemeralTlv(byte[] ephPayload802) {
+        var out = new byte[IK_EPHEMERAL_TLV_LEN];
+        out[0] = TLV_TAG_CLIENT_IK_EPHEMERAL;
+        out[1] = (byte) ((IK_EPHEMERAL_PAYLOAD_LEN >>> 8) & 0xff);
+        out[2] = (byte) (IK_EPHEMERAL_PAYLOAD_LEN & 0xff);
+        System.arraycopy(ephPayload802, 0, out, 3, IK_EPHEMERAL_PAYLOAD_LEN);
+        return out;
+    }
+
+    static byte[] decodePqIkServerCiphertextTlv(byte[] tlv) throws IOException {
+        if (tlv == null || tlv.length != IK_CIPHERTEXT_TLV_LEN) {
+            throw new IOException("Invalid PQ ServerHello extendedCiphertext TLV length: " + (tlv == null ? 0 : tlv.length));
+        }
+        if (tlv[0] != TLV_TAG_SERVER_IK_CIPHERTEXT) {
+            throw new IOException(String.format("Unexpected PQ ServerHello extendedCiphertext TLV tag: 0x%02x", tlv[0]));
+        }
+        var ctLen = ((tlv[1] & 0xff) << 8) | (tlv[2] & 0xff);
+        if (ctLen != MLKEM512_CIPHERTEXT_LEN) {
+            throw new IOException("Unexpected PQ ServerHello ML-KEM-512 ciphertext length: " + ctLen);
+        }
+        return Arrays.copyOfRange(tlv, 3, tlv.length);
+    }
 
     /**
      * The input stream supplying the wire bytes the server sends
@@ -194,18 +354,35 @@ final class WhatsAppSocketHandshake implements AutoCloseable {
     WhatsAppSocketHandshake(WhatsAppDatagramInputStream inputStream,
                             WhatsAppDatagramOutputStream outputStream,
                             byte[] prologue) throws NoSuchAlgorithmException, NoSuchPaddingException {
+        this(inputStream, outputStream, prologue, NOISE_XX);
+    }
+
+    WhatsAppSocketHandshake(WhatsAppDatagramInputStream inputStream,
+                            WhatsAppDatagramOutputStream outputStream,
+                            byte[] prologue,
+                            String pattern) throws NoSuchAlgorithmException, NoSuchPaddingException {
         this.inputStream = Objects.requireNonNull(inputStream, "inputStream");
         this.outputStream = Objects.requireNonNull(outputStream, "outputStream");
         this.prologue = Objects.requireNonNull(prologue, "prologue");
         this.kdf = KDF.getInstance("HKDF-SHA256");
         this.hashDigest = MessageDigest.getInstance("SHA-256");
         this.cipher = Cipher.getInstance("AES/GCM/NoPadding");
-        this.hash = NOISE_PROTOCOL;
-        this.salt = new SecretKeySpec(NOISE_PROTOCOL, "AES");
-        this.cryptoKey = new SecretKeySpec(NOISE_PROTOCOL, 0, 32, "AES");
+        resetPattern(pattern);
+        if (Log.DEBUG) LOGGER.log(Level.DEBUG, "noise handshake initialized, pattern={0}", pattern);
+    }
+
+    /**
+     * Resets symmetric Noise state to {@code pattern} and re-hashes {@link #prologue}
+     * (used when falling back from {@code IK} / {@code IKkem-FS} to {@code XXfallback} /
+     * {@code XXkem-FSfallback}) without resetting {@link #prologueSent}.
+     */
+    void resetPattern(String pattern) throws NoSuchAlgorithmException {
+        var initial = protocolNameInitialHash(Objects.requireNonNull(pattern, "pattern"));
+        this.hash = initial.clone();
+        this.salt = new SecretKeySpec(initial, "AES");
+        this.cryptoKey = new SecretKeySpec(initial, 0, 32, "AES");
         this.counter = 0;
         updateHash(prologue);
-        if (Log.DEBUG) LOGGER.log(Level.DEBUG, "noise handshake initialized, prologue={0}", prologue);
     }
 
     /**
