@@ -120,6 +120,33 @@ public final class HandshakeMessage {
     }
 
     /**
+     * Post-quantum Noise handshake mode signalled in {@link ClientHello#pqMode()}.
+     */
+    @ProtobufEnum(name = "HandshakeMessage.HandshakePqMode")
+    public enum HandshakePqMode {
+        UNKNOWN(0),
+        XXKEM(1),
+        XXKEM_FS(2),
+        WA_CLASSICAL(3),
+        WA_PQ(4),
+        IKKEM(5),
+        IKKEM_FS(6),
+        XXKEM_2(7),
+        IKKEM_2(8),
+        XXKEM_EPH(9);
+
+        final int index;
+
+        HandshakePqMode(@ProtobufEnumIndex int index) {
+            this.index = index;
+        }
+
+        public int index() {
+            return index;
+        }
+    }
+
+    /**
      * Closing frame of the Noise XX handshake, sent by the client after it has received
      * the {@link ServerHello}.
      *
@@ -279,24 +306,26 @@ public final class HandshakeMessage {
         byte[] extendedCiphertext;
 
         /**
-         * Full protobuf constructor invoked by the generated builder and the
-         * deserializer.
-         *
-         * @param ephemeral          the client ephemeral public key
-         * @param _static            the encrypted client static public key, or
-         *                           {@code null} on first connections
-         * @param payload            the encrypted opening payload
-         * @param useExtended        whether the client requests the post quantum
-         *                           hybrid handshake
-         * @param extendedCiphertext the Kyber ciphertext when the hybrid handshake is
-         *                           requested
+         * Post-quantum Noise handshake mode. Serialised as wire index {@code 9}.
          */
-        ClientHello(byte[] ephemeral, byte[] _static, byte[] payload, Boolean useExtended, byte[] extendedCiphertext) {
+        @ProtobufProperty(index = 9, type = ProtobufType.ENUM)
+        HandshakePqMode pqMode;
+
+        /**
+         * Client ephemeral ML-KEM-512 public key TLV used in {@code IKkem-FS}.
+         * Serialised as wire index {@code 10}.
+         */
+        @ProtobufProperty(index = 10, type = ProtobufType.BYTES)
+        byte[] extendedEphemeral;
+
+        ClientHello(byte[] ephemeral, byte[] _static, byte[] payload, Boolean useExtended, byte[] extendedCiphertext, HandshakePqMode pqMode, byte[] extendedEphemeral) {
             this.ephemeral = ephemeral;
             this._static = _static;
             this.payload = payload;
             this.useExtended = useExtended;
             this.extendedCiphertext = extendedCiphertext;
+            this.pqMode = pqMode;
+            this.extendedEphemeral = extendedEphemeral;
         }
 
         /**
@@ -393,6 +422,22 @@ public final class HandshakeMessage {
         public void setExtendedCiphertext(byte[] extendedCiphertext) {
             this.extendedCiphertext = extendedCiphertext;
         }
+
+        public Optional<HandshakePqMode> pqMode() {
+            return Optional.ofNullable(pqMode);
+        }
+
+        public void setPqMode(HandshakePqMode pqMode) {
+            this.pqMode = pqMode;
+        }
+
+        public Optional<byte[]> extendedEphemeral() {
+            return Optional.ofNullable(extendedEphemeral);
+        }
+
+        public void setExtendedEphemeral(byte[] extendedEphemeral) {
+            this.extendedEphemeral = extendedEphemeral;
+        }
     }
 
     /**
@@ -438,19 +483,18 @@ public final class HandshakeMessage {
         byte[] extendedStatic;
 
         /**
-         * Full protobuf constructor invoked by the generated builder and the
-         * deserializer.
-         *
-         * @param ephemeral      the server ephemeral public key
-         * @param _static        the encrypted server static public key
-         * @param payload        the encrypted server payload
-         * @param extendedStatic the server post quantum public key when in hybrid mode
+         * Server ML-KEM-512 forward-secrecy ciphertext TLV sent in {@code IKkem-FS}.
+         * Serialised as wire index {@code 6}.
          */
-        ServerHello(byte[] ephemeral, byte[] _static, byte[] payload, byte[] extendedStatic) {
+        @ProtobufProperty(index = 6, type = ProtobufType.BYTES)
+        byte[] extendedCiphertext;
+
+        ServerHello(byte[] ephemeral, byte[] _static, byte[] payload, byte[] extendedStatic, byte[] extendedCiphertext) {
             this.ephemeral = ephemeral;
             this._static = _static;
             this.payload = payload;
             this.extendedStatic = extendedStatic;
+            this.extendedCiphertext = extendedCiphertext;
         }
 
         /**
@@ -527,6 +571,14 @@ public final class HandshakeMessage {
          */
         public void setExtendedStatic(byte[] extendedStatic) {
             this.extendedStatic = extendedStatic;
+        }
+
+        public Optional<byte[]> extendedCiphertext() {
+            return Optional.ofNullable(extendedCiphertext);
+        }
+
+        public void setExtendedCiphertext(byte[] extendedCiphertext) {
+            this.extendedCiphertext = extendedCiphertext;
         }
     }
 }
