@@ -1,6 +1,7 @@
 package com.github.auties00.cobalt.sync.handler;
 
 import com.alibaba.fastjson2.JSON;
+import com.github.auties00.cobalt.listener.linked.LinkedAgentChangedListener;
 import com.github.auties00.cobalt.client.linked.LinkedWhatsAppClient;
 import com.github.auties00.cobalt.telemetry.log.Log;
 import com.github.auties00.cobalt.meta.annotation.WhatsAppWebExport;
@@ -114,7 +115,10 @@ public final class AgentActionHandler implements WebAppStateActionHandler {
 
         if (mutation.operation() == SyncdOperation.REMOVE) {
             if (Log.DEBUG) LOGGER.log(Level.DEBUG, "agent action: removing agent id={0}", agentId);
-            client.store().businessStore().removeAgentState(agentId);
+            if (client.store().businessStore().removeAgentState(agentId).isPresent()) {
+                ChatAssignmentHandler.reported(agentId);
+                notifyAgent(client, agentId);
+            }
             return MutationApplicationResult.success();
         }
 
@@ -129,13 +133,33 @@ public final class AgentActionHandler implements WebAppStateActionHandler {
 
         if (Log.DEBUG)
             LOGGER.log(Level.DEBUG, "agent action: upserting agent id={0}, deviceId={1}, deleted={2}",
-                    agentId, action.deviceID().isPresent() ? action.deviceID().getAsInt() : null, action.isDeleted());
+                    agentId, action.deviceID().orElse(-1), action.isDeleted());
+        var newAgent = client.store().businessStore().findAgentState(agentId).isEmpty();
         client.store().businessStore().putAgentState(new AgentStateBuilder()
                 .agentId(agentId)
                 .name(action.name().orElse(null))
-                .deviceId(action.deviceID().isPresent() ? action.deviceID().getAsInt() : null)
+                .deviceId(action.deviceID().orElse(-1))
                 .deleted(action.isDeleted())
                 .build());
+        notifyAgent(client, agentId);
+        if (newAgent) {
+            client.assignedChats(agentId).forEach(chat -> ChatAssignmentHandler.notifyAssignment(client, chat));
+        }
         return MutationApplicationResult.success();
+    }
+
+    /**
+     * Delivers an agent snapshot or a removal to interested listeners.
+     *
+     * @param client the linked client
+     * @param agentId the changed agent identifier
+     */
+    static void notifyAgent(LinkedWhatsAppClient client, String agentId) {
+        var agent = client.findAgent(agentId);
+        for (var listener : client.store().listeners()) {
+            if (listener instanceof LinkedAgentChangedListener typed) {
+                Thread.startVirtualThread(() -> typed.onAgentChanged(client, agentId, agent));
+            }
+        }
     }
 }

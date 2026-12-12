@@ -42,7 +42,7 @@ import java.util.SequencedCollection;
  * (welcome requests, thread titles, business-agent status, user-created bot definition) and the
  * interactive-message and note states.
  *
- * <p>None of this state is persisted; it is rebuilt at runtime from server pushes and queries.
+ * <p>The built-in persistent store saves agent and assignment state with the regular sync cursor.
  *
  * @apiNote
  * Embedders reach this through {@link LinkedWhatsAppStore#businessStore()}; most of it is only meaningful
@@ -883,4 +883,22 @@ public interface LinkedWhatsAppBusinessStore {
      * @return this store instance for method chaining
      */
     LinkedWhatsAppBusinessStore setAiBusinessAgentStatus(MaibaAIFeaturesControlAction.MaibaAIFeatureStatus status);
+
+    /**
+     * Records the order of assignment changes, including clears, for later contact resolution.
+     *
+     * @param chat the normalized chat address
+     */
+    default void recordAssignmentChange(Jid chat) {
+    }
+
+    /**
+     * Returns the relative write order of an assignment or clear.
+     *
+     * @param chat the normalized chat address
+     * @return the sequence number or zero when untracked
+     */
+    default long assignmentOrder(Jid chat) {
+        return 0;
+    }
 }

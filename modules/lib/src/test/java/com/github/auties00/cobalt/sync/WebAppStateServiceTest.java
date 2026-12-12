@@ -16,6 +16,15 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import com.github.auties00.cobalt.wire.linked.sync.SyncPatchType;
+import com.github.auties00.cobalt.wire.linked.sync.data.SyncdMutationBuilder;
+import com.github.auties00.cobalt.wire.linked.business.AgentStateBuilder;
+import com.github.auties00.cobalt.sync.handler.ChatAssignmentHandler;
+import com.github.auties00.cobalt.listener.linked.LinkedChatAssignmentChangedListener;
+import com.github.auties00.cobalt.listener.linked.LinkedAgentChangedListener;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -197,5 +206,77 @@ class WebAppStateServiceTest {
         void freshStoreNoOp() {
             assertDoesNotThrow(service::syncBlockedCollections);
         }
+    }
+
+    @Test
+    @DisplayName("Absent snapshot records generate removals")
+    void snapshotRemovals() throws Exception {
+        var chat = Jid.of("example@lid");
+        store.businessStore().putAgentState(new AgentStateBuilder().agentId("old").build());
+        ChatAssignmentHandler.updateAssignment(client, chat, "old");
+        var removed = new LinkedBlockingQueue<String>();
+        store.addListener((LinkedAgentChangedListener) (source, id, value) -> {
+            if (value.isEmpty()) removed.add(id);
+        });
+        store.addListener((LinkedChatAssignmentChangedListener) (source, jid, value) -> {
+            if (value.isEmpty()) removed.add(jid.toString());
+        });
+        client.withStore((LinkedWhatsAppStore) java.lang.reflect.Proxy.newProxyInstance(
+                LinkedWhatsAppStore.class.getClassLoader(), new Class<?>[]{LinkedWhatsAppStore.class},
+                (proxy, method, args) -> {
+                    if (method.getName().equals("contactStore")) throw new IllegalStateException("offline");
+                    return method.invoke(store, args);
+                }));
+        ChatAssignmentHandler.round(client, () -> {
+            ((LiveWebAppStateService) service).applySnapshot(SyncPatchType.REGULAR, List.of());
+            return null;
+        });
+        assertNotNull(removed.poll(1, TimeUnit.SECONDS));
+        assertNotNull(removed.poll(1, TimeUnit.SECONDS));
+        assertEquals(0, removed.size());
+    }
+
+    @Test
+    @DisplayName("A missing mutation record does not stop decryption")
+    void recordless() throws Exception {
+        var method = LiveWebAppStateService.class.getDeclaredMethod("decryptMutations", java.util.SequencedCollection.class);
+        method.setAccessible(true);
+        assertEquals(0, ((java.util.Collection<?>) method.invoke(service, List.of(new SyncdMutationBuilder().build()))).size());
+    }
+
+    @Test
+    @DisplayName("An invalid recovery preserves the saved page index")
+    void failedRecovery() {
+        var key = new byte[]{1};
+        var entry = new com.github.auties00.cobalt.wire.linked.sync.action.SyncActionEntryBuilder().indexMac(key).build();
+        store.syncStore().putSyncActionEntry(SyncPatchType.REGULAR, key, entry);
+        var invalid = new com.github.auties00.cobalt.wire.linked.sync.data.SyncdSnapshotRecoveryBuilder().build();
+        org.junit.jupiter.api.Assertions.assertThrows(RuntimeException.class, () ->
+                ((LiveWebAppStateService) service).processRecoveredSnapshot(SyncPatchType.REGULAR, invalid));
+        assertEquals(java.util.Optional.of(entry), store.syncStore().findSyncActionEntry(SyncPatchType.REGULAR, key));
+    }
+
+    @Test
+    @DisplayName("A later page restores missing entries before removal delivery")
+    void restoredOnLastPage() throws Exception {
+        var chat = Jid.of("example@lid");
+        var agent = new AgentStateBuilder().agentId("old").build();
+        store.businessStore().putAgentState(agent);
+        ChatAssignmentHandler.updateAssignment(client, chat, "old");
+        var removed = new LinkedBlockingQueue<String>();
+        store.addListener((LinkedAgentChangedListener) (source, id, value) -> {
+            if (value.isEmpty()) removed.add(id);
+        });
+        store.addListener((LinkedChatAssignmentChangedListener) (source, jid, value) -> {
+            if (value.isEmpty()) removed.add(jid.toString());
+        });
+        ChatAssignmentHandler.round(client, () -> {
+            ((LiveWebAppStateService) service).applySnapshot(SyncPatchType.REGULAR, List.of());
+            assertEquals(0, client.agents().size());
+            store.businessStore().putAgentState(agent);
+            ChatAssignmentHandler.updateAssignment(client, chat, "old");
+            return null;
+        });
+        org.junit.jupiter.api.Assertions.assertNull(removed.poll(100, TimeUnit.MILLISECONDS));
     }
 }

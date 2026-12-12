@@ -103,7 +103,7 @@ public abstract class ProtobufWhatsAppStore implements LinkedWhatsAppStore {
     private final ProtobufLinkedWebSessionStore webSessionStore;
 
     /**
-     * The WhatsApp Business and payments sub-store; not persisted (all-transient state).
+     * The WhatsApp Business and payments sub-store, sharing assignment state with the sync store.
      */
     private final ProtobufLinkedWhatsAppBusinessStore businessStore;
 
@@ -157,7 +157,7 @@ public abstract class ProtobufWhatsAppStore implements LinkedWhatsAppStore {
         Objects.requireNonNull(chatStore, "chatStore cannot be null");
         this.directory = directory;
         this.webSessionStore = Objects.requireNonNullElseGet(webSessionStore, () -> new ProtobufLinkedWebSessionStore(null, null));
-        this.businessStore = new ProtobufLinkedWhatsAppBusinessStore();
+        this.businessStore = new ProtobufLinkedWhatsAppBusinessStore(syncStore);
         this.connectionStore = new ProtobufLinkedWhatsAppConnectionStore();
         this.signalStore.setAccount(accountStore);
         this.contactStore.setAccount(accountStore);

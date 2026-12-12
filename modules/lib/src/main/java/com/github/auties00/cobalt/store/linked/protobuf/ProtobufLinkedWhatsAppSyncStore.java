@@ -1,6 +1,9 @@
 package com.github.auties00.cobalt.store.linked.protobuf;
 
 import com.github.auties00.cobalt.telemetry.log.Log;
+import com.github.auties00.cobalt.wire.core.jid.Jid;
+import com.github.auties00.cobalt.wire.linked.business.AgentState;
+import com.github.auties00.cobalt.wire.linked.chat.ChatAssignment;
 import com.github.auties00.cobalt.wire.linked.device.sync.MissingDeviceSyncKey;
 import com.github.auties00.cobalt.wire.linked.device.sync.PendingDeviceSync;
 import com.github.auties00.cobalt.wire.linked.message.system.appstate.AppStateSyncKey;
@@ -275,6 +278,24 @@ public final class ProtobufLinkedWhatsAppSyncStore implements LinkedWhatsAppSync
     boolean completeHistoryAccessGranted;
 
     /**
+     * Business agents saved with the regular cursor.
+     */
+    @ProtobufProperty(index = 34, type = ProtobufType.MAP, mapKeyType = ProtobufType.STRING, mapValueType = ProtobufType.MESSAGE)
+    final ConcurrentMap<String, AgentState> agentStates;
+
+    /**
+     * Assignments shared with the business store.
+     */
+    @ProtobufProperty(index = 35, type = ProtobufType.MAP, mapKeyType = ProtobufType.STRING, mapValueType = ProtobufType.MESSAGE)
+    final ConcurrentMap<Jid, ChatAssignment> chatAssignments;
+
+    /**
+     * Write order, including clears awaiting contact resolution.
+     */
+    @ProtobufProperty(index = 36, type = ProtobufType.MAP, mapKeyType = ProtobufType.STRING, mapValueType = ProtobufType.INT64)
+    final ConcurrentMap<Jid, Long> assignmentOrders;
+
+    /**
      * Constructs a sync sub-store and resets every collection's runtime state-machine fields.
      *
      * @param checkPatchMacs                     whether to verify patch MACs
@@ -309,8 +330,11 @@ public final class ProtobufLinkedWhatsAppSyncStore implements LinkedWhatsAppSync
      * @param historyThumbnailSyncDays           the thumbnail-sync day window, or {@code null}
      * @param historyMaxMessagesPerChat          the per-chat message cap, or {@code null}
      * @param completeHistoryAccessGranted       whether the primary granted complete history access
+     * @param agentStates                       the restored agent roster
+     * @param chatAssignments                   the restored chat assignments
+     * @param assignmentOrders                  the latest assignment sequence per chat
      */
-    ProtobufLinkedWhatsAppSyncStore(boolean checkPatchMacs, boolean syncedChats, boolean syncedContacts, boolean syncedNewsletters, boolean syncedStatus, boolean syncedBusinessCertificate, LinkedHashMap<String, AppStateSyncKey> appStateKeysMap, ConcurrentMap<String, MissingDeviceSyncKey> missingSyncKeysMap, boolean primaryDeviceSupportsSyncdRecovery, boolean externalWebBeta, List<String> primaryFeatures, long clockSkewSeconds, Instant groupAbPropsEmergencyPushTimestamp, String abPropsAbKey, String abPropsHash, long abPropsRefresh, Instant abPropsLastSyncTime, long abPropsRefreshId, long abPropsWebRefreshId, long groupAbPropsRefreshId, ConcurrentMap<SyncPatchType, SyncCollectionMetadata> webAppStateCollections, List<PendingDeviceSync> pendingDeviceSyncs, boolean primaryAllowsAllMutations, boolean fullHistorySyncRequired, boolean historyDiscarded, Boolean historyNewsletters, Integer historyFullSyncDays, Integer historyStorageQuotaMb, Integer historyRecentSyncDays, Integer historyThumbnailSyncDays, Integer historyMaxMessagesPerChat, boolean completeHistoryAccessGranted) {
+    ProtobufLinkedWhatsAppSyncStore(boolean checkPatchMacs, boolean syncedChats, boolean syncedContacts, boolean syncedNewsletters, boolean syncedStatus, boolean syncedBusinessCertificate, LinkedHashMap<String, AppStateSyncKey> appStateKeysMap, ConcurrentMap<String, MissingDeviceSyncKey> missingSyncKeysMap, boolean primaryDeviceSupportsSyncdRecovery, boolean externalWebBeta, List<String> primaryFeatures, long clockSkewSeconds, Instant groupAbPropsEmergencyPushTimestamp, String abPropsAbKey, String abPropsHash, long abPropsRefresh, Instant abPropsLastSyncTime, long abPropsRefreshId, long abPropsWebRefreshId, long groupAbPropsRefreshId, ConcurrentMap<SyncPatchType, SyncCollectionMetadata> webAppStateCollections, List<PendingDeviceSync> pendingDeviceSyncs, boolean primaryAllowsAllMutations, boolean fullHistorySyncRequired, boolean historyDiscarded, Boolean historyNewsletters, Integer historyFullSyncDays, Integer historyStorageQuotaMb, Integer historyRecentSyncDays, Integer historyThumbnailSyncDays, Integer historyMaxMessagesPerChat, boolean completeHistoryAccessGranted, ConcurrentMap<String, AgentState> agentStates, ConcurrentMap<Jid, ChatAssignment> chatAssignments, ConcurrentMap<Jid, Long> assignmentOrders) {
         this.checkPatchMacs = checkPatchMacs;
         this.syncedChats = syncedChats;
         this.syncedContacts = syncedContacts;
@@ -355,6 +379,9 @@ public final class ProtobufLinkedWhatsAppSyncStore implements LinkedWhatsAppSync
         this.historyThumbnailSyncDays = historyThumbnailSyncDays;
         this.historyMaxMessagesPerChat = historyMaxMessagesPerChat;
         this.completeHistoryAccessGranted = completeHistoryAccessGranted;
+        this.agentStates = requireNonNullElseGet(agentStates, ConcurrentHashMap::new);
+        this.chatAssignments = requireNonNullElseGet(chatAssignments, ConcurrentHashMap::new);
+        this.assignmentOrders = requireNonNullElseGet(assignmentOrders, ConcurrentHashMap::new);
         this.webAppStatePendingMutations = new ConcurrentHashMap<>();
         this.syncActionEntries = new ConcurrentHashMap<>();
         this.orphanMutationEntriesMap = new ConcurrentHashMap<>();
