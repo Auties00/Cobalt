@@ -7,6 +7,7 @@ import com.github.auties00.cobalt.wire.linked.sync.action.SyncActionEntry;
 import com.github.auties00.cobalt.wire.linked.sync.action.SyncActionEntryBuilder;
 import com.github.auties00.cobalt.wire.linked.sync.action.SyncActionMessageRange;
 import com.github.auties00.cobalt.wire.linked.sync.action.SyncActionState;
+import com.github.auties00.cobalt.wire.linked.sync.action.chat.ChatAssignmentAction;
 import com.github.auties00.cobalt.wire.linked.sync.mutation.MutationConflictResolutionState;
 import com.github.auties00.cobalt.wire.linked.sync.mutation.MutationApplicationResult;
 import com.github.auties00.cobalt.wire.linked.sync.mutation.OrphanMutationEntry;
@@ -59,6 +60,7 @@ import com.github.auties00.cobalt.sync.exchange.SyncRequest;
 import com.github.auties00.cobalt.sync.key.MissingSyncKeyRequestService;
 import com.github.auties00.cobalt.sync.key.MissingSyncKeyTimeoutScheduler;
 import com.github.auties00.cobalt.sync.key.SyncKeyRotationService;
+import com.github.auties00.cobalt.sync.handler.ChatAssignmentHandler;
 import com.github.auties00.cobalt.sync.handler.SyncdIndexUtils;
 import com.github.auties00.cobalt.util.BufferedProtobufInputStream;
 import com.github.auties00.cobalt.util.ScheduledTask;
@@ -178,6 +180,19 @@ import java.lang.System.Logger.Level;
 @WhatsAppWebModule(moduleName = "WAWebSyncdWamReportingUtils")
 @WhatsAppWebModule(moduleName = "WAWebSyncdWamAppState")
 public final class LiveWebAppStateService implements WebAppStateService {
+    /**
+     * Applies a verified replacement.
+     *
+     * @param collection the collection being replaced
+     * @param mutations the decoded snapshot records
+     */
+    void applySnapshot(SyncPatchType collection, SequencedCollection<DecryptedMutation.Trusted> mutations) {
+        if (collection == SyncPatchType.REGULAR) {
+            ChatAssignmentHandler.replace(whatsapp);
+        }
+        applyMutations(collection, mutations);
+    }
+
     /**
      * The logger for {@link LiveWebAppStateService}.
      */
@@ -665,7 +680,7 @@ public final class LiveWebAppStateService implements WebAppStateService {
         var retrigger = new ArrayList<SyncPatchType>();
         var result = false;
         try {
-            result = coordinator.runLocked(() -> syncCollectionsBatchedLocked(admitted));
+            result = coordinator.runLocked(() -> ChatAssignmentHandler.round(whatsapp, () -> syncCollectionsBatchedLocked(admitted)));
         } finally {
             for (var patchType : admitted) {
                 if (coordinator.clearInFlight(patchType)) {
@@ -1250,7 +1265,10 @@ public final class LiveWebAppStateService implements WebAppStateService {
         while (!coordinator.admitForRound(Set.of(patchType)).isEmpty()) {
             var retrigger = false;
             try {
-                coordinator.runLocked(() -> syncCollectionLocked(patchType));
+                coordinator.runLocked(() -> ChatAssignmentHandler.round(whatsapp, () -> {
+                    syncCollectionLocked(patchType);
+                    return null;
+                }));
             } finally {
                 retrigger = coordinator.clearInFlight(patchType);
             }
@@ -1464,8 +1482,6 @@ public final class LiveWebAppStateService implements WebAppStateService {
         var recoveredFromSnapshot = false;
         if (Log.DEBUG) LOGGER.log(Level.DEBUG, "applying sync response for {0}: bootstrapped={1}, snapshot={2}, patches={3}", collectionName, wasBootstrapped, snapshotAppliedFromServer, syncResponse.patches().size());
         if (syncResponse.snapshotReference().isPresent()) {
-            store.syncStore().clearSyncActionEntries(collectionName);
-
             var snapshot = coordinator.runWithMonitorReleased(() -> downloadAndDecodeSnapshot(syncResponse.snapshotReference().get()));
             var snapshotVersionEntry = snapshot.version().orElse(null);
             var snapshotProtoVersion = snapshotVersionEntry == null
@@ -1493,7 +1509,7 @@ public final class LiveWebAppStateService implements WebAppStateService {
                 validateNoDuplicateIndices(collectionName, untrusted, false);
             }
 
-            var newHash = computeNewLTHash(collectionName, MutationLTHash.EMPTY_HASH, untrusted);
+            var newHash = computeNewLTHash(collectionName, MutationLTHash.EMPTY_HASH, untrusted, true);
 
             emitSyncdBundleAndSummaryWamEvents(
                     collectionName,
@@ -1512,14 +1528,13 @@ public final class LiveWebAppStateService implements WebAppStateService {
 
                 var versionApplied = updateCollectionState(collectionName, snapshotProtoVersion, newHash.newHash());
                 if (versionApplied) {
+                    store.syncStore().clearSyncActionEntries(collectionName);
                     applySyncActionEntryUpdates(collectionName, newHash.updates());
-                }
-                if (!untrusted.isEmpty()) {
                     var snapshotTrusted = new ArrayList<DecryptedMutation.Trusted>(untrusted.size());
                     for (var entry : untrusted) {
                         snapshotTrusted.add(new DecryptedMutation.Trusted(entry.index(), entry.value().orElse(null), entry.operation(), entry.timestamp(), entry.actionVersion()));
                     }
-                    applyMutations(collectionName, snapshotTrusted);
+                    applySnapshot(collectionName, snapshotTrusted);
                 }
             } catch (WhatsAppWebAppStateSyncException e) {
                 if (!e.isFatal() || !snapshotRecoveryService.shouldAttemptRecovery(collectionName, snapshotMutations.size())) {
@@ -1542,11 +1557,9 @@ public final class LiveWebAppStateService implements WebAppStateService {
                             "Recovery response collection mismatch: expected " + collectionName + " but got " + recoveredName, null);
                 }
 
-                store.syncStore().clearSyncActionEntries(collectionName);
-
                 var recoveredTrusted = processRecoveredSnapshot(collectionName, recoveredSnapshot);
-                if (!recoveredTrusted.isEmpty()) {
-                    applyMutations(collectionName, recoveredTrusted);
+                if (recoveredTrusted != null) {
+                    applySnapshot(collectionName, recoveredTrusted);
                 }
                 recoveredFromSnapshot = true;
             }
@@ -1633,7 +1646,7 @@ public final class LiveWebAppStateService implements WebAppStateService {
                         "Empty LT-Hash for non-bootstrap patch version " + patchVersion + " in " + collectionName);
             }
 
-            var newHash = computeNewLTHash(collectionName, currentHash, untrusted);
+            var newHash = computeNewLTHash(collectionName, currentHash, untrusted, false);
 
             emitSyncdBundleAndSummaryWamEvents(
                     collectionName,
@@ -2172,7 +2185,7 @@ public final class LiveWebAppStateService implements WebAppStateService {
      * dropped.
      *
      * <p>Called on the in-patch mutation list just before
-     * {@link #computeNewLTHash(SyncPatchType, byte[], SequencedCollection)} so
+     * {@link #computeNewLTHash(SyncPatchType, byte[], SequencedCollection, boolean)} so
      * the LT-Hash subtract-then-add sequence sees REMOVEs ahead of SETs and
      * never tries to subtract a value MAC that the same patch is about to add
      * fresh; this preserves the net "SET wins" semantics of single-patch
@@ -2210,7 +2223,7 @@ public final class LiveWebAppStateService implements WebAppStateService {
      * under the same operation.
      *
      * <p>Called from the patch and snapshot ingest paths before
-     * {@link #computeNewLTHash(SyncPatchType, byte[], SequencedCollection)}; a
+     * {@link #computeNewLTHash(SyncPatchType, byte[], SequencedCollection, boolean)}; a
      * duplicate index within a single payload is the canary for a server-side
      * or sender-side encoding bug, since the LT-Hash math depends on each
      * index appearing at most once per direction. The {@code fatal} flag
@@ -2315,7 +2328,7 @@ public final class LiveWebAppStateService implements WebAppStateService {
      * has never been seeded.
      *
      * <p>Used as the base value when
-     * {@link #computeNewLTHash(SyncPatchType, byte[], SequencedCollection)}
+     * {@link #computeNewLTHash(SyncPatchType, byte[], SequencedCollection, boolean)}
      * folds a fresh batch of mutations into a new hash; the empty-hash
      * fallback lets the first snapshot land on a freshly initialised
      * collection without a spurious mismatch.
@@ -2390,7 +2403,7 @@ public final class LiveWebAppStateService implements WebAppStateService {
      * {@link SyncdOperation#SET} mutation.
      *
      * <p>Called by the snapshot ingest path so the same downstream pipeline
-     * ({@link #decryptMutations}, {@link #computeNewLTHash(SyncPatchType, byte[], SequencedCollection)},
+     * ({@link #decryptMutations}, {@link #computeNewLTHash(SyncPatchType, byte[], SequencedCollection, boolean)},
      * {@link #applyMutations}) can process snapshots and patches without
      * branching; a snapshot represents the full state at a given version, so
      * every record is by definition a SET.
@@ -2432,7 +2445,7 @@ public final class LiveWebAppStateService implements WebAppStateService {
      * @param collectionName    the collection being recovered
      * @param recoveredSnapshot the decoded recovery snapshot from the
      *                          primary device
-     * @return the trusted mutations extracted from the recovery data
+     * @return the trusted mutations extracted from the recovery data, or null for a stale version
      * @throws WhatsAppWebAppStateSyncException.UnexpectedError if a
      *         required field on the recovery payload is missing
      * @throws WhatsAppWebAppStateSyncException.MissingKey if the
@@ -2443,10 +2456,11 @@ public final class LiveWebAppStateService implements WebAppStateService {
      *         the recovery record carries no action timestamp
      */
     @WhatsAppWebExport(moduleName = "WAWebSyncdCollectionHandlerTypesConverter", exports = "syncActionsToDecryptedMutation", adaptation = WhatsAppAdaptation.ADAPTED)
-    private SequencedCollection<DecryptedMutation.Trusted> processRecoveredSnapshot(
+    SequencedCollection<DecryptedMutation.Trusted> processRecoveredSnapshot(
             SyncPatchType collectionName,
             SyncdSnapshotRecovery recoveredSnapshot
     ) {
+        var updates = new ArrayList<SyncActionEntryUpdate>();
         var records = recoveredSnapshot.mutationRecords();
         var trusted = new ArrayList<DecryptedMutation.Trusted>(records.size());
 
@@ -2486,14 +2500,14 @@ public final class LiveWebAppStateService implements WebAppStateService {
                 var indexMacResult = indexMac.doFinal(indexBytes);
 
                 var indexString = new String(indexBytes, StandardCharsets.UTF_8);
-                store.syncStore().putSyncActionEntry(collectionName, indexMacResult, new SyncActionEntryBuilder()
+                updates.add(new SyncActionEntryUpdate(indexMacResult, new SyncActionEntryBuilder()
                         .indexMac(indexMacResult)
                         .valueMac(valueMac)
                         .keyId(keyId)
                         .actionIndex(indexString)
                         .actionValue(actionValue)
                         .actionVersion(actionVersion)
-                        .build());
+                        .build(), false));
 
                 trusted.add(new DecryptedMutation.Trusted(
                         indexString,
@@ -2520,7 +2534,11 @@ public final class LiveWebAppStateService implements WebAppStateService {
                         "Recovery response missing LT-Hash for " + collectionName,
                         null
                 ));
-        updateCollectionState(collectionName, recoveryVersion, recoveryLtHash);
+        if (!updateCollectionState(collectionName, recoveryVersion, recoveryLtHash)) {
+            return null;
+        }
+        store.syncStore().clearSyncActionEntries(collectionName);
+        applySyncActionEntryUpdates(collectionName, updates);
 
         return trusted;
     }
@@ -2947,8 +2965,10 @@ public final class LiveWebAppStateService implements WebAppStateService {
         var decrypted = new ArrayList<DecryptedMutation.Untrusted>(mutations.size());
 
         for (var mutation : mutations) {
-            var record = mutation.record()
-                    .orElseThrow(() -> new WhatsAppWebAppStateSyncException.UnexpectedError("Missing record in mutation", null));
+            var record = mutation.record().orElse(null);
+            if (record == null) {
+                continue;
+            }
 
             var operation = mutation.operation()
                     .orElseThrow(() -> new WhatsAppWebAppStateSyncException.UnexpectedError("Missing operation in mutation", null));
@@ -3625,6 +3645,13 @@ public final class LiveWebAppStateService implements WebAppStateService {
             return;
         }
 
+        // The retry queue is append-only. Keep only the latest SET for this chat,
+        // including when a batch assigns and clears it before the agent arrives.
+        if (ChatAssignmentAction.ACTION_NAME.equals(actionName)
+                && (result.isOrphan() || result.actionState() == SyncActionState.SUCCESS)) {
+            ChatAssignmentHandler.removeSuperseded(whatsapp, mutation.index());
+        }
+
         var fallbackModelId = extractModelId(mutation.index());
         for (var entry : store.syncStore().getSyncActionEntries(collectionName)) {
             if (!Objects.equals(entry.actionIndex(), mutation.index())
@@ -3888,10 +3915,11 @@ public final class LiveWebAppStateService implements WebAppStateService {
      * @param baseHash  the starting LT-Hash; {@code null} is treated as
      *                  {@link MutationLTHash#EMPTY_HASH}
      * @param mutations the decoded mutations to fold in
+     * @param replacement whether the hash starts from a fresh snapshot
      * @return the new LT-Hash and the entry updates to apply on commit
      */
     @WhatsAppWebExport(moduleName = "WAWebGetSyncAction", exports = "getSyncActionsByIndexMacsInTransaction", adaptation = WhatsAppAdaptation.ADAPTED)
-    private LtHashComputation computeNewLTHash(SyncPatchType patchType, byte[] baseHash, SequencedCollection<DecryptedMutation.Untrusted> mutations) {
+    private LtHashComputation computeNewLTHash(SyncPatchType patchType, byte[] baseHash, SequencedCollection<DecryptedMutation.Untrusted> mutations, boolean replacement) {
         var currentHash = baseHash != null ? baseHash : MutationLTHash.EMPTY_HASH;
         var toAdd = new ArrayList<byte[]>();
         var toRemove = new ArrayList<byte[]>();
@@ -3902,8 +3930,10 @@ public final class LiveWebAppStateService implements WebAppStateService {
             var valueMac = mutation.valueMac();
 
             if (mutation.operation() == SyncdOperation.SET) {
-                store.syncStore().findSyncActionEntry(patchType, indexMac)
-                        .ifPresent(existing -> toRemove.add(existing.valueMac()));
+                if (!replacement) {
+                    store.syncStore().findSyncActionEntry(patchType, indexMac)
+                            .ifPresent(existing -> toRemove.add(existing.valueMac()));
+                }
                 toAdd.add(valueMac);
                 updates.add(new SyncActionEntryUpdate(
                         indexMac,
@@ -3936,7 +3966,7 @@ public final class LiveWebAppStateService implements WebAppStateService {
 
     /**
      * Commits the {@link SyncActionEntryUpdate} list computed by
-     * {@link #computeNewLTHash(SyncPatchType, byte[], SequencedCollection)}
+     * {@link #computeNewLTHash(SyncPatchType, byte[], SequencedCollection, boolean)}
      * into the per-collection sync-action store.
      *
      * <p>Called only after the version guard inside

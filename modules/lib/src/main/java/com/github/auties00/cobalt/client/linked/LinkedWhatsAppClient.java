@@ -131,6 +131,7 @@ import java.net.URI;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
+import com.github.auties00.cobalt.sync.handler.ChatAssignmentHandler;
 import java.util.*;
 import java.util.function.Function;
 
@@ -5236,6 +5237,75 @@ public non-sealed interface LinkedWhatsAppClient extends WhatsAppClient<LinkedWh
     ChatMessageInfo sendBroadcast(JidProvider broadcastListId, LinkedMessageContainer message);
 
     /**
+     * Lists the agents synced during this WhatsApp Business session.
+     *
+     * @return the agents, including those marked deleted
+     */
+    default List<BusinessAgent> agents() {
+        return store().businessStore().agentStates().stream()
+                .map(this::toBusinessAgent)
+                .toList();
+    }
+
+    /**
+     * Looks up a synced WhatsApp Business agent.
+     *
+     * @param agentId the agent identifier
+     * @return the agent when present
+     */
+    default Optional<BusinessAgent> findAgent(String agentId) {
+        return store().businessStore().findAgentState(agentId).map(this::toBusinessAgent);
+    }
+
+    /**
+     * Looks up the agent for a chat by either its phone or LID address.
+     *
+     * @param chat the chat to look up
+     * @return the agent, or an empty optional until both records have synced
+     */
+    default Optional<BusinessAgent> findChatAgent(JidProvider chat) {
+        var jid = ChatAssignmentHandler.latest(this, chat.toJid());
+        var business = store().businessStore();
+        return business.findChatAssignment(jid)
+                .flatMap(assignment -> assignment.agentId())
+                .flatMap(business::findAgentState)
+                .map(this::toBusinessAgent);
+    }
+
+    /**
+     * Lists chats currently assigned to a known business agent.
+     *
+     * @param agentId the agent identifier
+     * @return chat addresses from the current session
+     */
+    default List<Jid> assignedChats(String agentId) {
+        var business = store().businessStore();
+        if (business.findAgentState(agentId).isEmpty()) {
+            return List.of();
+        }
+        return business.chatAssignments().stream()
+                .filter(assignment -> assignment.agentId().filter(agentId::equals).isPresent())
+                .map(assignment -> assignment.chatJid())
+                .filter(chat -> chat.equals(ChatAssignmentHandler.latest(this, chat)))
+                .toList();
+    }
+
+    /**
+     * Resolves local account details for a synced agent.
+     *
+     * @param state the stored agent
+     * @return the display snapshot
+     */
+    private BusinessAgent toBusinessAgent(com.github.auties00.cobalt.wire.linked.business.AgentState state) {
+        var account = store().accountStore();
+        var device = state.deviceId().orElse(-1);
+        var name = state.name().orElse("");
+        var current = account.jid().filter(jid -> jid.device() == device).isPresent();
+        return new BusinessAgent(state.agentId(), device == 0 ? account.name().orElse(name) : name,
+                device, state.deleted(), current);
+    }
+
+    /**
      * Assigns the given chat to the given agent.
      *
      * @apiNote
@@ -9406,6 +9476,26 @@ public non-sealed interface LinkedWhatsAppClient extends WhatsAppClient<LinkedWh
      * @return this client
      */
     LinkedWhatsAppClient addListener(LinkedListener listener);
+
+    /**
+     * Registers a {@link LinkedChatAssignmentChangedListener}.
+     *
+     * @param listener the event listener
+     * @return this client
+     */
+    default LinkedWhatsAppClient addChatAssignmentChangedListener(LinkedChatAssignmentChangedListener listener) {
+        return addListener(listener);
+    }
+
+    /**
+     * Registers a {@link LinkedAgentChangedListener}.
+     *
+     * @param listener the event listener
+     * @return this client
+     */
+    default LinkedWhatsAppClient addAgentChangedListener(LinkedAgentChangedListener listener) {
+        return addListener(listener);
+    }
 
     /**
      * Unregisters an event listener previously passed to

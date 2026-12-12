@@ -516,6 +516,12 @@ Listeners register exactly as on the Linked client, and `sendMessage` takes the 
 
 ---
 
+## Chat assignments on linked Business accounts
+
+WhatsApp must enable chat assignment for the Business account. After the regular app state sync, use `agents()`, `findAgent(id)`, `findChatAgent(chat)` and `assignedChats(id)` on the linked client. The built-in persistent store saves the roster, assignments and clears with the regular cursor. Older checkpoints without this data need a fresh regular snapshot. Custom stores should persist the business maps and assignment order alongside the cursor. These synchronous lookups also run inside mutation handlers, so they cannot safely reset a cursor or start a nested sync. Without persistence, lookups only reflect changes received in this session.
+
+Use `assignChatToAgent(chat, id)` to assign or reassign and `unassignChatFromAgent(chat)` to clear the assignment. Register `addAgentChangedListener` and `addChatAssignmentChangedListener` to receive changes. An empty agent in a callback signals removal or unassignment. A deleted agent remains in the roster with `deleted()` set until removed.
+
 ## Documentation
 
 Every member of the library, public and internal alike, carries extensive Javadocs, so this README only covers the essentials. For anything not spelled out here, or any doubt about how a type or method behaves, refer to the [Javadoc][javadoc].

@@ -44,14 +44,8 @@ import java.util.concurrent.locks.ReentrantLock;
 /**
  * The {@link LinkedWhatsAppBusinessStore} holding this session's WhatsApp Business and payments state.
  *
- * <p>This sub-store of {@link ProtobufWhatsAppStore} holds only transient, runtime-rebuilt state, so
- * unlike the other sub-stores it is not a protobuf message: the owning aggregate allocates a fresh
- * instance on every construction and never serializes it.
- *
- * @implNote
- * This implementation backs every collection with a {@link ConcurrentHashMap} (or
- * {@link ArrayList} for the custom payment methods) allocated in the no-argument constructor; all
- * scalar fields start {@code null} or {@code false}.
+ * <p>The assignment maps belong to the sync store so they share the regular cursor's checkpoint.
+ * Other business state is rebuilt at runtime.
  */
 @SuppressWarnings({"unused", "UnusedReturnValue"})
 final class ProtobufLinkedWhatsAppBusinessStore implements LinkedWhatsAppBusinessStore {
@@ -228,15 +222,19 @@ final class ProtobufLinkedWhatsAppBusinessStore implements LinkedWhatsAppBusines
     private MaibaAIFeaturesControlAction.MaibaAIFeatureStatus aiBusinessAgentStatus;
 
     /**
-     * Constructs an empty business sub-store with freshly allocated backing collections.
+     * Constructs the business view of the current session.
+     *
+     * @param sync the owner of the persisted assignment maps
      */
-    ProtobufLinkedWhatsAppBusinessStore() {
+    ProtobufLinkedWhatsAppBusinessStore(ProtobufLinkedWhatsAppSyncStore sync) {
         this.businessFeatureFlags = new ConcurrentHashMap<>();
         this.businessCampaignStatuses = new ConcurrentHashMap<>();
         this.businessSubscriptions = new ConcurrentHashMap<>();
         this.ctwaDataSharingPreferences = new ConcurrentHashMap<>();
-        this.agentStates = new ConcurrentHashMap<>();
-        this.chatAssignments = new ConcurrentHashMap<>();
+        this.agentStates = sync.agentStates;
+        this.chatAssignments = sync.chatAssignments;
+        this.assignmentOrders = sync.assignmentOrders;
+        this.assignmentSequence.set(assignmentOrders.values().stream().mapToLong(Long::longValue).max().orElse(0));
         this.marketingMessages = new ConcurrentHashMap<>();
         this.marketingMessageBroadcasts = new ConcurrentHashMap<>();
         this.businessBroadcastLists = new ConcurrentHashMap<>();
@@ -538,6 +536,7 @@ final class ProtobufLinkedWhatsAppBusinessStore implements LinkedWhatsAppBusines
     @Override
     public LinkedWhatsAppBusinessStore clearChatAssignments() {
         chatAssignments.clear();
+        assignmentOrders.clear();
         return this;
     }
 
@@ -869,5 +868,31 @@ final class ProtobufLinkedWhatsAppBusinessStore implements LinkedWhatsAppBusines
     public LinkedWhatsAppBusinessStore setAiBusinessAgentStatus(MaibaAIFeaturesControlAction.MaibaAIFeatureStatus status) {
         this.aiBusinessAgentStatus = status;
         return this;
+    }
+
+    /**
+     * Per-address order, including clears before contact sync.
+     */
+    private final ConcurrentMap<Jid, Long> assignmentOrders;
+
+    /**
+     * Sequence shared by all addresses in this session.
+     */
+    private final java.util.concurrent.atomic.AtomicLong assignmentSequence = new java.util.concurrent.atomic.AtomicLong();
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void recordAssignmentChange(Jid chat) {
+        assignmentOrders.put(chat, assignmentSequence.incrementAndGet());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public long assignmentOrder(Jid chat) {
+        return assignmentOrders.getOrDefault(chat, 0L);
     }
 }

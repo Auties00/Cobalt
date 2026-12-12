@@ -339,6 +339,7 @@ import com.github.auties00.cobalt.sync.crypto.DecryptedMutation;
 import com.github.auties00.cobalt.sync.factory.*;
 import com.github.auties00.cobalt.sync.handler.AiThreadDeleteHandler;
 import com.github.auties00.cobalt.sync.handler.BusinessBroadcastAssociationHandler;
+import com.github.auties00.cobalt.sync.handler.ChatAssignmentHandler;
 import com.github.auties00.cobalt.sync.handler.PinChatHandler;
 import com.github.auties00.cobalt.sync.handler.SyncdIndexUtils;
 import com.github.auties00.cobalt.sync.key.SyncKeyUtils;
@@ -11003,7 +11004,8 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
     public void assignChatToAgent(JidProvider chatProvider, String agentId) {
         var chat = Objects.requireNonNull(chatProvider, "chat cannot be null").toJid();
         Objects.requireNonNull(agentId, "agentId cannot be null");
-        var existingAssignment = store.businessStore().findChatAssignment(chat).orElse(null);
+        var resolved = store.chatStore().findChatByJid(chat).map(model -> model.toJid()).orElse(chat);
+        var existingAssignment = store.businessStore().findChatAssignment(resolved).orElse(null);
         var hadPreviousAssignment = existingAssignment != null && existingAssignment.agentId().isPresent();
         var timestamp = Instant.now();
         var mutation = chatAssignmentMutationFactory.createChatAssignmentMutation(
@@ -11012,15 +11014,8 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
                 timestamp
         );
         webAppStateService.pushPatches(ChatAssignmentAction.COLLECTION_NAME, List.of(mutation));
-        if (agentId.isEmpty()) {
-            store.businessStore().removeChatAssignment(chat);
-        } else {
-            store.businessStore().putChatAssignment(new ChatAssignmentBuilder()
-                    .chatJid(chat)
-                    .agentId(agentId)
-                    .opened(existingAssignment != null && existingAssignment.opened())
-                    .build());
-        }
+        ChatAssignmentHandler.removeSuperseded(this, mutation.mutation().index());
+        ChatAssignmentHandler.updateAssignment(this, resolved, agentId);
         emitChatAssignmentEvent(chat, agentId, hadPreviousAssignment);
         emitChatAssignmentSecondaryActionEvent(chat, agentId);
     }

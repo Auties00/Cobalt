@@ -35,6 +35,7 @@ import com.github.auties00.cobalt.wire.linked.setting.privacy.OptOutEntry;
 import com.github.auties00.cobalt.wire.linked.sync.action.SyncAction;
 import com.github.auties00.cobalt.stanza.model.Stanza;
 
+import java.util.Optional;
 import java.util.Collection;
 import java.util.List;
 import java.util.SequencedCollection;
@@ -90,6 +91,8 @@ public non-sealed interface LinkedWhatsAppClientListener extends LinkedListener,
         LinkedAboutChangedListener,
         LinkedIntegrityChallengeListener,
         LinkedContactTextStatusListener,
+        LinkedAgentChangedListener,
+        LinkedChatAssignmentChangedListener,
         LinkedLocaleChangedListener,
         LinkedContactBlockedListener,
         LinkedOptOutListListener,
@@ -221,6 +224,16 @@ public non-sealed interface LinkedWhatsAppClientListener extends LinkedListener,
 
     @Override
     default void onContactTextStatus(LinkedWhatsAppClient whatsapp, Jid contact, ContactTextStatus status) {
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    default void onAgentChanged(LinkedWhatsAppClient whatsapp, String agentId, Optional<BusinessAgent> agent) {
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    default void onChatAssignmentChanged(LinkedWhatsAppClient whatsapp, Jid chat, Optional<BusinessAgent> agent) {
     }
 
     @Override
