@@ -3741,13 +3741,28 @@ public non-sealed interface LinkedWhatsAppClient extends WhatsAppClient<LinkedWh
      * Drives the live-validation probe behind the username picker UI.
      * The server returns both an availability result and an array of
      * suggested alternatives generated when the candidate is taken
-     * or invalid; this helper projects only the boolean.
+     * or invalid; this helper projects only the boolean. Use
+     * {@link #queryUsernameAvailability(String)} to also read the
+     * suggestions.
      *
      * @param candidate the candidate username to validate; {@code null} forwards an empty payload, treated by the relay as a no-op probe
      * @return {@code true} when the relay reports the candidate as available, {@code false} when it is rejected or the relay returned no payload
      * @throws WhatsAppSessionException.Closed if the socket is no longer open
      */
     boolean checkUsernameAvailability(String candidate);
+
+    /**
+     * Checks whether the given candidate username is available for registration on the WhatsApp relay and returns the
+     * alternatives the relay suggests.
+     *
+     * <p>The answer carries the availability flag, the raw status token and the suggested usernames. The suggestion
+     * list is usually populated only when the candidate is taken or invalid.
+     *
+     * @param candidate the candidate username to validate; {@code null} forwards an empty payload, treated by the relay as a no-op probe
+     * @return the relay's answer, or {@link Optional#empty()} when the relay returned no payload
+     * @throws WhatsAppSessionException.Closed if the socket is no longer open
+     */
+    Optional<UsernameAvailability> queryUsernameAvailability(String candidate);
 
     /**
      * Removes the authenticated user's username, clearing it on the relay and locally.

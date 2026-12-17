@@ -1184,6 +1184,11 @@ public final class TestWhatsAppClient implements LinkedWhatsAppClient {
     }
 
     @Override
+    public Optional<UsernameAvailability> queryUsernameAvailability(String candidate) {
+        throw new UnsupportedOperationException("TestWhatsAppClient: queryUsernameAvailability(..) is not stubbed");
+    }
+
+    @Override
     public boolean removeUsername() {
         throw new UnsupportedOperationException("TestWhatsAppClient: removeUsername(..) is not stubbed");
     }
