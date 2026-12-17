@@ -203,7 +203,8 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * Routes the operation to its handler, validates the payload, and sends the ack on success.
      *
      * <p>The payload is rejected with a {@link NackReason#PARSING_ERROR} ack when it carries a fatal extension error or
-     * a {@code null} {@code data} member. The recognised op names map to newsletter, text-status, group,
+     * a {@code null} {@code data} member. Every handler receives the {@code data} member, which carries the
+     * {@code xwa2_*} envelope the operation reads. The recognised op names map to newsletter, text-status, group,
      * community-owner, and username/LID handlers; the integrity-challenge op is answered with the configured passkey
      * authenticator; the message-capping-info op commits capping telemetry through
      * {@link #handleMessageCappingInfo(JSONObject)}; remaining UI-only ops (brigading, limit sharing, reachout
@@ -227,7 +228,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
             return;
         }
 
-        var data = payload.get("data");
+        var data = payload.get("data") instanceof JSONObject object ? object : null;
         if (data == null) {
             if (Log.WARNING) {
                 LOGGER.log(Level.WARNING,
@@ -254,22 +255,22 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
                  "NewsletterResponseStateUpdate",
                  "NotificationNewsletterBlockUser",
                  "NotificationNewsletterPaidPartnershipUpdate",
-                 "NotificationNewsletterMilestone" -> handleNewsletterOperation(operationName, payload);
+                 "NotificationNewsletterMilestone" -> handleNewsletterOperation(operationName, data);
             case "TextStatusUpdateNotification",
-                 "TextStatusUpdateNotificationSideSub" -> handleTextStatusOperation(payload);
+                 "TextStatusUpdateNotificationSideSub" -> handleTextStatusOperation(data);
             case "NotificationGroupPropertyUpdate",
                  "NotificationGroupHiddenPropertyUpdate",
                  "NotificationGroupSafetyCheckPropertyUpdate",
                  "NotificationGroupMemberLinkPropertyUpdate",
                  "NotificationGroupMemberShareGroupHistoryModePropertyUpdate" ->
-                    refreshGroups(payload);
+                    refreshGroups(data);
             case "NotificationCommunityOwnerUpdate" ->
-                    refreshGroups(payload);
+                    refreshGroups(data);
             case "UsernameSetNotification",
                  "UsernameDeleteNotification",
                  "UsernameUpdateNotification",
                  "AccountSyncUsernameNotification",
-                 "LidChangeNotification" -> handleUserOperation(operationName, payload);
+                 "LidChangeNotification" -> handleUserOperation(operationName, data);
             case "NotificationUserBrigadingUpdate" -> {
                 if (Log.DEBUG) {
                     LOGGER.log(Level.DEBUG, "ignoring brigading update mex operation (UI-only feature)");
@@ -285,8 +286,8 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
                     LOGGER.log(Level.DEBUG, "ignoring reachout timelock update mex operation (UI-only feature)");
                 }
             }
-            case "NotificationIntegrityChallengeRequest" -> handleIntegrityChallenge(payload);
-            case "MessageCappingInfoNotification" -> handleMessageCappingInfo(payload);
+            case "NotificationIntegrityChallengeRequest" -> handleIntegrityChallenge(data);
+            case "MessageCappingInfoNotification" -> handleMessageCappingInfo(data);
             default -> throw new MissingMexNotificationHandlerException(operationName);
         }
 
@@ -368,7 +369,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * {@code NotificationNewsletterStateChange} branches through {@link #handleNewsletterStateChange(JSONObject)}.
      *
      * @param operationName the Meta Exchange op name
-     * @param payload       the parsed JSON payload
+     * @param payload       the {@code data} member of the notification payload
      */
     private void handleNewsletterOperation(String operationName, JSONObject payload) {
         switch (operationName) {
@@ -392,7 +393,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * tombstone; any other state refreshes the metadata. A payload without the
      * {@code xwa2_notify_newsletter_on_state_change} envelope falls back to a full newsletter refresh.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleNewsletterStateChange(JSONObject payload) {
         var root = payload.getJSONObject("xwa2_notify_newsletter_on_state_change");
@@ -428,7 +429,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * <p>Only JIDs on the user or LID server are processed; a failure on one JID is debug-logged and the loop
      * continues.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleTextStatusOperation(JSONObject payload) {
         for (var jid : collectJids(payload)) {
@@ -456,7 +457,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * the change to both the contact record and the chat record so the username displays consistently across surfaces.
      *
      * @param operationName the Meta Exchange op name
-     * @param payload       the parsed JSON payload
+     * @param payload       the {@code data} member of the notification payload
      */
     private void handleUserOperation(String operationName, JSONObject payload) {
         switch (operationName) {
@@ -472,7 +473,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
     /**
      * Writes the new username from a {@code xwa2_notify_username_on_change} payload to the contact keyed by LID.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleUsernameSet(JSONObject payload) {
         var root = payload.getJSONObject("xwa2_notify_username_on_change");
@@ -492,7 +493,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
     /**
      * Clears the username on the contact keyed by LID from a {@code xwa2_notify_username_delete} payload.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleUsernameDelete(JSONObject payload) {
         var root = payload.getJSONObject("xwa2_notify_username_delete");
@@ -512,7 +513,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * Applies the username carried by the {@code xwa2_notify_wa_user} account-sync envelope to the contact keyed by
      * LID.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleUsernameAccountSync(JSONObject payload) {
         var root = payload.getJSONObject("xwa2_notify_wa_user");
@@ -544,7 +545,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * notification body is inline JSON rather than the IQ-wrapped envelope that parser expects; the {@code old} and
      * {@code new} keys under {@code xwa2_notify_lid_change} are read directly.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleLidChange(JSONObject payload) {
         var root = payload.getJSONObject("xwa2_notify_lid_change");
@@ -596,14 +597,10 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * {@link LinkedWhatsAppClientPasskeyAuthenticator}; any other type, a missing authenticator, a
      * server rejection, or a ceremony failure logs the session out.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleIntegrityChallenge(JSONObject payload) {
-        var data = payload.getJSONObject("data");
-        var root = data != null ? data.getJSONObject("xwa2_notify_integrity_challenge") : null;
-        if (root == null) {
-            root = payload.getJSONObject("xwa2_notify_integrity_challenge");
-        }
+        var root = payload.getJSONObject("xwa2_notify_integrity_challenge");
         if (root == null) {
             return;
         }
@@ -740,7 +737,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * staler than the client's persisted copy, which Cobalt cannot reproduce because it keeps no client-side capping
      * record to compare against.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     @WhatsAppWebExport(moduleName = "WAWebNewChatMessageCappingNotificationHandler", exports = "mexHandleNewChatMessageCappingNotification", adaptation = WhatsAppAdaptation.ADAPTED)
     private void handleMessageCappingInfo(JSONObject payload) {
@@ -759,21 +756,11 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
     /**
      * Reads the {@code xwa2_notify_new_chat_messages_capping_info_update} envelope from the notification payload.
      *
-     * <p>The envelope sits under the {@code data} member the server wraps every Meta Exchange notification in; a
-     * top-level copy is accepted as a fallback for payloads delivered without the {@code data} wrapper.
-     *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      * @return the capping-info object, or {@code null} when absent
      */
     private JSONObject extractCappingInfo(JSONObject payload) {
-        var data = payload.getJSONObject("data");
-        var cappingInfo = data != null
-                ? data.getJSONObject("xwa2_notify_new_chat_messages_capping_info_update")
-                : null;
-        if (cappingInfo == null) {
-            cappingInfo = payload.getJSONObject("xwa2_notify_new_chat_messages_capping_info_update");
-        }
-        return cappingInfo;
+        return payload.getJSONObject("xwa2_notify_new_chat_messages_capping_info_update");
     }
 
     /**
@@ -782,7 +769,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * <p>Used by every {@code NotificationGroup*PropertyUpdate} op and by {@code NotificationCommunityOwnerUpdate}. A
      * failure on one JID is debug-logged and the loop continues.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void refreshGroups(JSONObject payload) {
         for (var jid : collectJids(payload)) {
@@ -807,7 +794,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      *
      * <p>Used by the catch-all newsletter branch when no specific handler matches the op name.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void refreshNewsletters(JSONObject payload) {
         for (var jid : collectJids(payload)) {
@@ -825,7 +812,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * <p>Used by the {@code UsernameUpdateNotification} side-sub variant and by the default user-op branch. A contact
      * record is created when none exists; a failure on one JID is debug-logged and the loop continues.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void refreshUsers(JSONObject payload) {
         for (var jid : collectJids(payload)) {
