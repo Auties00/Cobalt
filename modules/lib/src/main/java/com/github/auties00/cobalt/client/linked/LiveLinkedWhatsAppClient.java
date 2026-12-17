@@ -6949,11 +6949,23 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
     @WhatsAppWebExport(moduleName = "WAWebMexUsernameAvailability", exports = "mexCheckUsernameAvailabilityQueryJob",
             adaptation = WhatsAppAdaptation.DIRECT)
     public boolean checkUsernameAvailability(String candidate) {
+        return queryUsernameAvailability(candidate)
+                .map(UsernameAvailability::available)
+                .orElse(false);
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    @WhatsAppWebExport(moduleName = "WAWebMexUsernameAvailability", exports = "mexCheckUsernameAvailabilityQueryJob",
+            adaptation = WhatsAppAdaptation.DIRECT)
+    public Optional<UsernameAvailability> queryUsernameAvailability(String candidate) {
         var request = new UsernameAvailabilityMexRequest(candidate);
         var response = sendNode(request);
         return UsernameAvailabilityMexResponse.of(response)
-                .map(UsernameAvailabilityMexResponse::isUsernameAvailable)
-                .orElse(false);
+                .map(parsed -> new UsernameAvailability(
+                        parsed.isUsernameAvailable(),
+                        parsed.result().orElse(null),
+                        parsed.suggestedUsernames()));
     }
 
     /** {@inheritDoc} */
