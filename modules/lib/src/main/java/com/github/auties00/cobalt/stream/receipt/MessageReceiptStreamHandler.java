@@ -44,6 +44,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Consumes the {@code <receipt>} stanzas that carry delivery, read, played
@@ -358,6 +359,8 @@ public final class MessageReceiptStreamHandler extends SocketStreamHandler.Concu
             return;
         }
 
+        learnStatusReceiptUsername(receipt.from(), receipt.participant(), receipt.participantUsername());
+
         if (receipt.from().hasBroadcastServer() && receipt.participant() != null) {
             var self = whatsapp.store().accountStore().jid().orElse(null);
             if (self != null && sameUser(self, receipt.participant())) {
@@ -374,6 +377,51 @@ public final class MessageReceiptStreamHandler extends SocketStreamHandler.Concu
 
             updateMessage(receipt, info, externalId, receipt.participant(), receipt.ack(), receipt.timestamp());
         }
+    }
+
+    /**
+     * Stores the username a status receipt reports for its LID participant.
+     *
+     * <p>Only receipts from the status broadcast account whose participant is a LID carry a username worth keeping;
+     * every other receipt is ignored. The username is written to the contact keyed by the participant's LID, or to
+     * the phone-number-keyed contact when a LID-to-phone mapping exists, and the contact is created when missing.
+     *
+     * @implNote
+     * This implementation applies the username synchronously and does not insert the username-change system message
+     * WA Web adds through {@code WAWebInsertUsernameChangeSystemMsg}.
+     *
+     * @param from                the {@code from} JID of the receipt
+     * @param participant         the participant device JID, or {@code null}
+     * @param participantUsername the {@code participant_username} attribute, or {@code null}
+     */
+    @WhatsAppWebExport(moduleName = "WAWebHandleStatusReceipt", exports = "handleStatusSimpleReceipt",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    private void learnStatusReceiptUsername(Jid from, Jid participant, String participantUsername) {
+        if (from == null || !from.isStatusBroadcastAccount()) {
+            return;
+        }
+
+        if (participant == null || !participant.hasLidServer()) {
+            return;
+        }
+
+        if (participantUsername == null || participantUsername.isBlank()) {
+            return;
+        }
+
+        var lid = participant.toUserJid();
+        var contactStore = whatsapp.store().contactStore();
+        var phoneJid = contactStore.findPhoneByLid(lid).orElse(null);
+        var contact = contactStore.findContactByJid(lid)
+                .or(() -> phoneJid != null ? contactStore.findContactByJid(phoneJid) : Optional.empty())
+                .orElseGet(() -> contactStore.addNewContact(phoneJid != null ? phoneJid : lid));
+        if (participantUsername.equals(contact.username().orElse(null))) {
+            return;
+        }
+
+        contact.setLid(lid);
+        contact.setUsername(participantUsername);
+        contactStore.addContact(contact);
     }
 
     /**
@@ -411,6 +459,7 @@ public final class MessageReceiptStreamHandler extends SocketStreamHandler.Concu
         }
 
         for (var participantReceipt : receipt.receipts()) {
+            learnStatusReceiptUsername(receipt.from(), participantReceipt.participant(), participantReceipt.participantUsername());
             var info = findMessage(receipt.from(), participantReceipt.participant(), receipt.externalId());
             if (info == null) {
                 if (Log.TRACE) LOGGER.log(Level.TRACE, "no stored message for aggregated-by-type receipt id={0}", receipt.externalId());
@@ -449,6 +498,7 @@ public final class MessageReceiptStreamHandler extends SocketStreamHandler.Concu
      */
     private void handleAggregatedByMessage(AggregatedByMessageReceipt receipt) {
         for (var participantReceipt : receipt.receipts()) {
+            learnStatusReceiptUsername(receipt.from(), participantReceipt.participant(), participantReceipt.participantUsername());
             var info = findMessage(receipt.from(), participantReceipt.participant(), receipt.externalId());
             if (info == null) {
                 if (Log.TRACE) LOGGER.log(Level.TRACE, "no stored message for aggregated-by-message receipt id={0}", receipt.externalId());
@@ -1943,8 +1993,8 @@ public final class MessageReceiptStreamHandler extends SocketStreamHandler.Concu
      * helpers actually touch. The full per-class record fields stay
      * accessible through pattern matching when more detail is needed
      * (the parser-private {@code stanzaId}, {@code participantPn} and
-     * {@code participantUsername} fields are intentionally excluded
-     * because no caller consumes them).
+     * {@code participantUsername} fields are excluded because they are
+     * read from the concrete records rather than through this view).
      */
     private interface ReceiptLike {
         /**
