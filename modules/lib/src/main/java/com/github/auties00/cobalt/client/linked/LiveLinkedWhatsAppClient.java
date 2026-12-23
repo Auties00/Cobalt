@@ -261,6 +261,7 @@ import com.github.auties00.cobalt.wire.stanza.iq.stats.IqIssuePrivateStatsTokenR
 import com.github.auties00.cobalt.wire.stanza.iq.stats.IqIssuePrivateStatsTokenResponse;
 import com.github.auties00.cobalt.wire.stanza.iq.status.*;
 import com.github.auties00.cobalt.wire.stanza.iq.tos.*;
+import com.github.auties00.cobalt.wire.stanza.mex.MexError;
 import com.github.auties00.cobalt.wire.stanza.mex.MexStanza;
 import com.github.auties00.cobalt.wire.stanza.mex.json.MexGroupQueryContext;
 import com.github.auties00.cobalt.wire.stanza.mex.json.community.*;
@@ -6915,9 +6916,7 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
         var journeyStartMs = System.currentTimeMillis();
         var request = new SetUsernameMexRequest(username, null, null, null);
         var response = sendNode(request);
-        var success = SetUsernameMexResponse.of(response)
-                .map(SetUsernameMexResponse::isSuccess)
-                .orElse(false);
+        var success = isUsernameChanged(response);
         if (success) {
             store.accountStore()
                     .setUsername(username)
@@ -6925,6 +6924,27 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
             emitUsernameCreationActionEvent(hadUsername, System.currentTimeMillis() - journeyStartMs);
         }
         return success;
+    }
+
+    /**
+     * Interprets the reply to a set-username mutation.
+     *
+     * @param response the reply
+     * @return {@code true} when the relay reports {@code "SUCCESS"}, {@code false} otherwise
+     * @throws WhatsAppUsernameChangeException if the relay refused the change with a username error code
+     */
+    @WhatsAppWebExport(moduleName = "WAWebUsernameErrorUtils", exports = "WAWebUsernameErrorCodes",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    static boolean isUsernameChanged(Stanza response) {
+        var failure = MexError.of(response)
+                .flatMap(error -> WhatsAppUsernameChangeException.of(error.code()))
+                .orElse(null);
+        if (failure != null) {
+            throw failure;
+        }
+        return SetUsernameMexResponse.of(response)
+                .map(SetUsernameMexResponse::isSuccess)
+                .orElse(false);
     }
 
     /** {@inheritDoc} */
@@ -6963,9 +6983,7 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
     public boolean removeUsername() {
         var request = new SetUsernameMexRequest(null, null, null, null);
         var response = sendNode(request);
-        var success = SetUsernameMexResponse.of(response)
-                .map(SetUsernameMexResponse::isSuccess)
-                .orElse(false);
+        var success = isUsernameChanged(response);
         if (success) {
             store.accountStore()
                     .setUsername(null)
