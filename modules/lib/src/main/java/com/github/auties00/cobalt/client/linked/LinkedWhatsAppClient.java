@@ -3715,6 +3715,7 @@ public non-sealed interface LinkedWhatsAppClient extends WhatsAppClient<LinkedWh
      *
      * @param username the candidate username to claim, or {@code null}/empty to forward an empty variables payload
      * @return {@code true} when the relay reports {@code "SUCCESS"}, {@code false} when it answers with any other status token or no payload
+     * @throws WhatsAppUsernameChangeException if the username is not available, was changed too often or may not be changed
      * @throws WhatsAppSessionException.Closed if the socket is no longer open
      */
     boolean editUsername(String username);
@@ -3757,6 +3758,7 @@ public non-sealed interface LinkedWhatsAppClient extends WhatsAppClient<LinkedWh
      *
      * @apiNote There is no separate recovery-PIN removal; clearing the username clears its recovery PIN.
      * @return {@code true} if the relay confirmed the removal, {@code false} otherwise
+     * @throws WhatsAppUsernameChangeException if the username was changed too often or may not be changed
      * @throws WhatsAppSessionException.Closed if the socket is no longer open
      */
     boolean removeUsername();
