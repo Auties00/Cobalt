@@ -345,6 +345,8 @@ import com.github.auties00.cobalt.sync.key.SyncKeyUtils;
 import com.github.auties00.cobalt.tos.LiveTosService;
 import com.github.auties00.cobalt.tos.TosService;
 import com.github.auties00.cobalt.util.BusinessLabelConstants;
+import com.github.auties00.cobalt.util.ContactUsernames;
+import com.github.auties00.cobalt.util.GroupUsernames;
 import com.github.auties00.cobalt.wire.core.util.DataUtils;
 import com.github.auties00.cobalt.wire.core.util.RandomIdUtils;
 import com.github.auties00.cobalt.wam.*;
@@ -2729,6 +2731,7 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
      * @return the parsed chat metadata
      */
     private ChatMetadata parseChatMetadata(Stanza stanza) {
+        GroupUsernames.learnGroup(store, stanza);
         var groupIdUser = stanza.getRequiredAttributeAsString("id");
         var groupId = Jid.of(groupIdUser, JidServer.groupOrCommunity());
         var subject = stanza.getAttributeAsString("subject", "");
@@ -2780,16 +2783,7 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
             var groupSafetyCheck = stanza.hasChild("group_safety_check");
             var participants = stanza.streamChildren("participant")
                     .filter(entry -> !entry.hasAttribute("error"))
-                    .map(entry -> {
-                        var id = entry.getRequiredAttributeAsJid("jid");
-                        var role = entry.getAttributeAsString("type")
-                                .flatMap(GroupPartipantRole::of)
-                                .orElse(GroupPartipantRole.MEMBER);
-                        return new GroupParticipantBuilder()
-                                .userJid(id)
-                                .rank(role)
-                                .build();
-                    })
+                    .map(LiveLinkedWhatsAppClient::parseMetadataParticipant)
                     .collect(Collectors.toCollection(LinkedHashSet::new));
             return new GroupMetadataBuilder()
                     .jid(groupId)
@@ -2956,6 +2950,23 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
     }
 
     /**
+     * Parses a {@code participant} child of a {@code group} stanza.
+     *
+     * @param stanza the participant stanza
+     * @return the parsed participant, a plain member when the stanza names no
+     *         known role
+     */
+    static GroupParticipant parseMetadataParticipant(Stanza stanza) {
+        return new GroupParticipantBuilder()
+                .userJid(stanza.getRequiredAttributeAsJid("jid"))
+                .rank(stanza.getAttributeAsString("type")
+                        .flatMap(GroupPartipantRole::of)
+                        .orElse(GroupPartipantRole.MEMBER))
+                .username(stanza.getAttributeAsString("username", null))
+                .build();
+    }
+
+    /**
      * Parses a {@code participant} stanza into a {@link GroupParticipant},
      * skipping entries that carry an {@code error} attribute.
      *
@@ -2974,6 +2985,7 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
         var result = new GroupParticipantBuilder()
                 .userJid(id)
                 .rank(role)
+                .username(stanza.getAttributeAsString("username", null))
                 .build();
         return Stream.of(result);
     }
@@ -12261,7 +12273,7 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
         var request = new FetchGroupInfoMexRequest(group.toString(), includeUsername, participantsPhash, MexGroupQueryContext.UNKNOWN);
         var response = sendNode(request);
         return FetchGroupInfoMexResponse.of(response)
-                .map(this::mapFetchGroupInfoToMetadata);
+                .map(info -> mapFetchGroupInfoToMetadata(store, info));
     }
 
     /** {@inheritDoc} */
@@ -12280,7 +12292,23 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
         var request = new FetchGroupInfoIncludBotsMexRequest(group.toString(), includeUsername, participantsPhash, MexGroupQueryContext.UNKNOWN);
         var response = sendNode(request);
         return FetchGroupInfoIncludBotsMexResponse.of(response)
-                .map(this::mapFetchGroupInfoIncludeBotsToMetadata);
+                .map(info -> mapFetchGroupInfoIncludeBotsToMetadata(store, info));
+    }
+
+    /**
+     * Stores a username read from a group info response.
+     *
+     * @param store    the store to update
+     * @param user     the JID of the user, or {@code null}
+     * @param phone    the phone number of the user, if the relay sent it
+     * @param username the username, or {@code null}
+     */
+    @WhatsAppWebExport(moduleName = "WAWebLidMappingUsernameLearnUtils",
+            exports = "processParsedGroupInfosForLidMappingAndUsernames", adaptation = WhatsAppAdaptation.ADAPTED)
+    private static void learnMexUsername(LinkedWhatsAppStore store, Jid user, Optional<String> phone, String username) {
+        if (username != null) {
+            ContactUsernames.learn(store, user, phone.map(Jid::of).orElse(null), username);
+        }
     }
 
     /**
@@ -12296,10 +12324,13 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
      * member-add / member-link mode, ephemeral expiration, parent group jid,
      * limit-sharing flag and the support / capi / hidden-group markers).
      *
+     * <p>The usernames in the response are also stored on the contacts.
+     *
+     * @param store    the store to update with the usernames
      * @param response the non-{@code null} parsed MEX response
      * @return the domain-level {@link GroupMetadata}; never {@code null}
      */
-    private GroupMetadata mapFetchGroupInfoToMetadata(FetchGroupInfoMexResponse response) {
+    static GroupMetadata mapFetchGroupInfoToMetadata(LinkedWhatsAppStore store, FetchGroupInfoMexResponse response) {
         var jid = response.id().map(Jid::of).orElseThrow(() -> new NoSuchElementException("Missing id in group info response"));
         var subject = response.subject().flatMap(FetchGroupInfoMexResponse.Subject::value).orElse("");
         var subjectAuthor = response.subject()
@@ -12322,6 +12353,12 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
                 .flatMap(FetchGroupInfoMexResponse.Description.Creator::id)
                 .map(Jid::of)
                 .orElse(null);
+        response.creator().ifPresent(creator -> learnMexUsername(store, founder, creator.pn(),
+                creator.usernameInfo().flatMap(FetchGroupInfoMexResponse.Creator.UsernameInfo::username).orElse(null)));
+        response.subject().flatMap(FetchGroupInfoMexResponse.Subject::creator).ifPresent(creator -> learnMexUsername(store, subjectAuthor, creator.pn(),
+                creator.usernameInfo().flatMap(FetchGroupInfoMexResponse.Subject.Creator.UsernameInfo::username).orElse(null)));
+        response.description().flatMap(FetchGroupInfoMexResponse.Description::creator).ifPresent(creator -> learnMexUsername(store, descriptionAuthor, creator.pn(),
+                creator.usernameInfo().flatMap(FetchGroupInfoMexResponse.Description.Creator.UsernameInfo::username).orElse(null)));
         var participants = response.participants()
                 .map(FetchGroupInfoMexResponse.Participants::edges)
                 .orElse(List.of())
@@ -12334,6 +12371,11 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
                     if (participantJid == null) {
                         return null;
                     }
+                    var username = edge.node()
+                            .flatMap(FetchGroupInfoMexResponse.Participants.Edges.Node::usernameInfo)
+                            .flatMap(FetchGroupInfoMexResponse.Participants.Edges.Node.UsernameInfo::username)
+                            .orElse(null);
+                    learnMexUsername(store, participantJid, edge.node().flatMap(FetchGroupInfoMexResponse.Participants.Edges.Node::pn), username);
                     var role = edge.role()
                             .map(String::toLowerCase)
                             .flatMap(GroupPartipantRole::of)
@@ -12341,6 +12383,7 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
                     return new GroupParticipantBuilder()
                             .userJid(participantJid)
                             .rank(role)
+                            .username(username)
                             .build();
                 })
                 .filter(Objects::nonNull)
@@ -12415,10 +12458,13 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
      * wire-level difference is that the participant edge list also enumerates
      * bot accounts as first-class members.
      *
+     * <p>The usernames in the response are also stored on the contacts.
+     *
+     * @param store    the store to update with the usernames
      * @param response the non-{@code null} parsed MEX response
      * @return the domain-level {@link GroupMetadata}; never {@code null}
      */
-    private GroupMetadata mapFetchGroupInfoIncludeBotsToMetadata(FetchGroupInfoIncludBotsMexResponse response) {
+    static GroupMetadata mapFetchGroupInfoIncludeBotsToMetadata(LinkedWhatsAppStore store, FetchGroupInfoIncludBotsMexResponse response) {
         var jid = response.id().map(Jid::of).orElseThrow(() -> new NoSuchElementException("Missing id in group info response"));
         var subject = response.subject().flatMap(FetchGroupInfoIncludBotsMexResponse.Subject::value).orElse("");
         var subjectAuthor = response.subject()
@@ -12441,6 +12487,12 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
                 .flatMap(FetchGroupInfoIncludBotsMexResponse.Description.Creator::id)
                 .map(Jid::of)
                 .orElse(null);
+        response.creator().ifPresent(creator -> learnMexUsername(store, founder, creator.pn(),
+                creator.usernameInfo().flatMap(FetchGroupInfoIncludBotsMexResponse.Creator.UsernameInfo::username).orElse(null)));
+        response.subject().flatMap(FetchGroupInfoIncludBotsMexResponse.Subject::creator).ifPresent(creator -> learnMexUsername(store, subjectAuthor, creator.pn(),
+                creator.usernameInfo().flatMap(FetchGroupInfoIncludBotsMexResponse.Subject.Creator.UsernameInfo::username).orElse(null)));
+        response.description().flatMap(FetchGroupInfoIncludBotsMexResponse.Description::creator).ifPresent(creator -> learnMexUsername(store, descriptionAuthor, creator.pn(),
+                creator.usernameInfo().flatMap(FetchGroupInfoIncludBotsMexResponse.Description.Creator.UsernameInfo::username).orElse(null)));
         var participants = response.participants()
                 .map(FetchGroupInfoIncludBotsMexResponse.Participants::edges)
                 .orElse(List.of())
@@ -12453,6 +12505,11 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
                     if (participantJid == null) {
                         return null;
                     }
+                    var username = edge.participant()
+                            .flatMap(FetchGroupInfoIncludBotsMexResponse.Participants.Edges.Participant::usernameInfo)
+                            .flatMap(FetchGroupInfoIncludBotsMexResponse.Participants.Edges.Participant.UsernameInfo::username)
+                            .orElse(null);
+                    learnMexUsername(store, participantJid, edge.participant().flatMap(FetchGroupInfoIncludBotsMexResponse.Participants.Edges.Participant::pn), username);
                     var role = edge.role()
                             .map(String::toLowerCase)
                             .flatMap(GroupPartipantRole::of)
@@ -12460,6 +12517,7 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
                     return new GroupParticipantBuilder()
                             .userJid(participantJid)
                             .rank(role)
+                            .username(username)
                             .build();
                 })
                 .filter(Objects::nonNull)
