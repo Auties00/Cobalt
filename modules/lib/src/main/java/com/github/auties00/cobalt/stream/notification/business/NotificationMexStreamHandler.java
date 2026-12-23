@@ -28,11 +28,17 @@ import com.github.auties00.cobalt.wire.linked.chat.Chat;
 import com.github.auties00.cobalt.wire.linked.contact.ContactTextStatus;
 import com.github.auties00.cobalt.wire.linked.contact.ContactTextStatusBuilder;
 import com.github.auties00.cobalt.wire.linked.contact.Contact;
+import com.github.auties00.cobalt.wire.linked.contact.UsernameState;
+import com.github.auties00.cobalt.util.ContactHashes;
 import com.github.auties00.cobalt.wire.core.jid.Jid;
 import com.github.auties00.cobalt.wire.linked.newsletter.Newsletter;
 import com.github.auties00.cobalt.wire.linked.newsletter.NewsletterMetadataBuilder;
 import com.github.auties00.cobalt.wire.linked.newsletter.NewsletterViewerRole;
 import com.github.auties00.cobalt.stanza.model.StanzaBuilder;
+import com.github.auties00.cobalt.wire.stanza.usync.UsyncQuery;
+import com.github.auties00.cobalt.wire.stanza.usync.UsyncUser;
+import com.github.auties00.cobalt.wire.stanza.usync.protocol.UsyncUsernameProtocol;
+import com.github.auties00.cobalt.wire.stanza.usync.result.UsernameResult;
 import com.github.auties00.cobalt.wam.WamService;
 import com.github.auties00.cobalt.wire.wam.event.MessageCappingEventBuilder;
 import com.github.auties00.cobalt.wire.wam.type.MessageCappingActionType;
@@ -45,6 +51,7 @@ import java.util.Base64;
 import java.util.LinkedHashSet;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Handles {@code type="mex"} notifications carrying server-pushed Meta Exchange GraphQL subscription updates.
@@ -65,11 +72,18 @@ import java.util.Set;
  * and a typed parser would add no validation beyond a key check.
  */
 @WhatsAppWebModule(moduleName = "WAWebHandleMexNotification")
+@WhatsAppWebModule(moduleName = "WAWebMexUsernameAccountSyncNotificationHandler")
+@WhatsAppWebModule(moduleName = "WAWebMexUsernameUpdateNotificationHandler")
 final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent {
     /**
      * The logger for {@link NotificationMexStreamHandler}.
      */
     private static final System.Logger LOGGER = Log.get(NotificationMexStreamHandler.class);
+
+    /**
+     * The two formats of a username recovery PIN: four digits, or six uppercase letters and digits.
+     */
+    private static final Pattern RECOVERY_PIN_PATTERN = Pattern.compile("[0-9]{4}|[A-Z0-9]{6}");
 
     /**
      * Names the operations WhatsApp Web recognises but Cobalt has no consumer for.
@@ -203,7 +217,8 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * Routes the operation to its handler, validates the payload, and sends the ack on success.
      *
      * <p>The payload is rejected with a {@link NackReason#PARSING_ERROR} ack when it carries a fatal extension error or
-     * a {@code null} {@code data} member. The recognised op names map to newsletter, text-status, group,
+     * a {@code null} {@code data} member. Every handler receives the {@code data} member, which carries the
+     * {@code xwa2_*} envelope the operation reads. The recognised op names map to newsletter, text-status, group,
      * community-owner, and username/LID handlers; the integrity-challenge op is answered with the configured passkey
      * authenticator; the message-capping-info op commits capping telemetry through
      * {@link #handleMessageCappingInfo(JSONObject)}; remaining UI-only ops (brigading, limit sharing, reachout
@@ -227,7 +242,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
             return;
         }
 
-        var data = payload.get("data");
+        var data = payload.get("data") instanceof JSONObject object ? object : null;
         if (data == null) {
             if (Log.WARNING) {
                 LOGGER.log(Level.WARNING,
@@ -254,22 +269,22 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
                  "NewsletterResponseStateUpdate",
                  "NotificationNewsletterBlockUser",
                  "NotificationNewsletterPaidPartnershipUpdate",
-                 "NotificationNewsletterMilestone" -> handleNewsletterOperation(operationName, payload);
+                 "NotificationNewsletterMilestone" -> handleNewsletterOperation(operationName, data);
             case "TextStatusUpdateNotification",
-                 "TextStatusUpdateNotificationSideSub" -> handleTextStatusOperation(payload);
+                 "TextStatusUpdateNotificationSideSub" -> handleTextStatusOperation(data);
             case "NotificationGroupPropertyUpdate",
                  "NotificationGroupHiddenPropertyUpdate",
                  "NotificationGroupSafetyCheckPropertyUpdate",
                  "NotificationGroupMemberLinkPropertyUpdate",
                  "NotificationGroupMemberShareGroupHistoryModePropertyUpdate" ->
-                    refreshGroups(payload);
+                    refreshGroups(data);
             case "NotificationCommunityOwnerUpdate" ->
-                    refreshGroups(payload);
+                    refreshGroups(data);
             case "UsernameSetNotification",
                  "UsernameDeleteNotification",
                  "UsernameUpdateNotification",
                  "AccountSyncUsernameNotification",
-                 "LidChangeNotification" -> handleUserOperation(operationName, payload);
+                 "LidChangeNotification" -> handleUserOperation(operationName, data);
             case "NotificationUserBrigadingUpdate" -> {
                 if (Log.DEBUG) {
                     LOGGER.log(Level.DEBUG, "ignoring brigading update mex operation (UI-only feature)");
@@ -285,8 +300,8 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
                     LOGGER.log(Level.DEBUG, "ignoring reachout timelock update mex operation (UI-only feature)");
                 }
             }
-            case "NotificationIntegrityChallengeRequest" -> handleIntegrityChallenge(payload);
-            case "MessageCappingInfoNotification" -> handleMessageCappingInfo(payload);
+            case "NotificationIntegrityChallengeRequest" -> handleIntegrityChallenge(data);
+            case "MessageCappingInfoNotification" -> handleMessageCappingInfo(data);
             default -> throw new MissingMexNotificationHandlerException(operationName);
         }
 
@@ -368,7 +383,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * {@code NotificationNewsletterStateChange} branches through {@link #handleNewsletterStateChange(JSONObject)}.
      *
      * @param operationName the Meta Exchange op name
-     * @param payload       the parsed JSON payload
+     * @param payload       the {@code data} member of the notification payload
      */
     private void handleNewsletterOperation(String operationName, JSONObject payload) {
         switch (operationName) {
@@ -392,7 +407,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * tombstone; any other state refreshes the metadata. A payload without the
      * {@code xwa2_notify_newsletter_on_state_change} envelope falls back to a full newsletter refresh.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleNewsletterStateChange(JSONObject payload) {
         var root = payload.getJSONObject("xwa2_notify_newsletter_on_state_change");
@@ -428,7 +443,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * <p>Only JIDs on the user or LID server are processed; a failure on one JID is debug-logged and the loop
      * continues.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleTextStatusOperation(JSONObject payload) {
         for (var jid : collectJids(payload)) {
@@ -456,13 +471,13 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * the change to both the contact record and the chat record so the username displays consistently across surfaces.
      *
      * @param operationName the Meta Exchange op name
-     * @param payload       the parsed JSON payload
+     * @param payload       the {@code data} member of the notification payload
      */
     private void handleUserOperation(String operationName, JSONObject payload) {
         switch (operationName) {
             case "UsernameSetNotification" -> handleUsernameSet(payload);
             case "UsernameDeleteNotification" -> handleUsernameDelete(payload);
-            case "UsernameUpdateNotification" -> refreshUsers(payload);
+            case "UsernameUpdateNotification" -> handleUsernameSideSubUpdate(payload);
             case "AccountSyncUsernameNotification" -> handleUsernameAccountSync(payload);
             case "LidChangeNotification" -> handleLidChange(payload);
             default -> refreshUsers(payload);
@@ -472,7 +487,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
     /**
      * Writes the new username from a {@code xwa2_notify_username_on_change} payload to the contact keyed by LID.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleUsernameSet(JSONObject payload) {
         var root = payload.getJSONObject("xwa2_notify_username_on_change");
@@ -492,7 +507,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
     /**
      * Clears the username on the contact keyed by LID from a {@code xwa2_notify_username_delete} payload.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleUsernameDelete(JSONObject payload) {
         var root = payload.getJSONObject("xwa2_notify_username_delete");
@@ -509,25 +524,151 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
     }
 
     /**
-     * Applies the username carried by the {@code xwa2_notify_wa_user} account-sync envelope to the contact keyed by
-     * LID.
+     * Applies a {@code xwa2_notify_wa_user} payload, which reports a change to the username of this account made on
+     * another device.
      *
-     * @param payload the parsed JSON payload
+     * <p>The username, its state and whether a recovery PIN is set are written to the account store, and the username
+     * also to the contact of this account. A payload for another LID is ignored. A payload without
+     * {@code username_info} only says that something changed, so the username is queried again.
+     *
+     * @implNote
+     * This implementation only records that a recovery PIN exists and never keeps the PIN itself. A PIN with an
+     * unknown format leaves the flag unchanged, as WA Web does.
+     *
+     * @param payload the {@code data} member of the notification payload
      */
+    @WhatsAppWebExport(moduleName = "WAWebMexUsernameAccountSyncNotificationHandler",
+            exports = "mexHandleUsernameAccountSync", adaptation = WhatsAppAdaptation.ADAPTED)
     private void handleUsernameAccountSync(JSONObject payload) {
         var root = payload.getJSONObject("xwa2_notify_wa_user");
         if (root == null) {
             return;
         }
 
-        var lid = parseJid(root.getString("lid_jid")).orElse(null);
-        if (lid == null) {
+        var account = whatsapp.store().accountStore();
+        var lid = parseJid(root.getString("lid_jid")).map(Jid::toUserJid).orElse(null);
+        if (lid == null || !lid.equals(account.lid().map(Jid::toUserJid).orElse(null))) {
+            if (Log.WARNING) LOGGER.log(Level.WARNING, "ignoring a username account sync that is not for this account");
             return;
         }
 
         var usernameInfo = root.getJSONObject("username_info");
-        var username = usernameInfo != null ? usernameInfo.getString("username") : null;
-        updateUsername(lid.toUserJid(), username);
+        if (usernameInfo == null) {
+            refreshOwnUsername(lid);
+            return;
+        }
+
+        var username = normalizeUsername(usernameInfo.getString("username"));
+        account.setUsername(username);
+        account.setUsernameState(UsernameState.ofToken(usernameInfo.getString("state")).orElse(null));
+        var pin = usernameInfo.getString("pin");
+        if (pin == null) {
+            account.setUsernameHasRecoveryPin(false);
+        } else if (RECOVERY_PIN_PATTERN.matcher(pin).matches()) {
+            account.setUsernameHasRecoveryPin(true);
+        } else if (Log.WARNING) {
+            LOGGER.log(Level.WARNING, "ignoring a username recovery pin with an unknown format");
+        }
+        updateUsername(lid, username);
+    }
+
+    /**
+     * Queries the username of this account and applies the answer to the account store and the contact.
+     *
+     * @param selfLid the LID of this account
+     */
+    private void refreshOwnUsername(Jid selfLid) {
+        try {
+            updateUsername(selfLid, whatsapp.queryUsername().orElse(null));
+        } catch (RuntimeException exception) {
+            if (Log.WARNING) LOGGER.log(Level.WARNING, "cannot refresh the username of this account", exception);
+        }
+    }
+
+    /**
+     * Applies a {@code xwa2_notify_username_on_update_side_sub} payload, which only says that a contact changed its
+     * username.
+     *
+     * <p>The payload names the contact by hash. The contact is looked up by the hash of its LID and its username is
+     * queried. A hash that matches no LID is ignored, and so are this account and the contacts of the address book,
+     * whose changes arrive as {@code UsernameSetNotification} and {@code UsernameDeleteNotification}.
+     *
+     * @param payload the {@code data} member of the notification payload
+     */
+    @WhatsAppWebExport(moduleName = "WAWebMexUsernameUpdateNotificationHandler",
+            exports = "mexHandleUsernameChangeForSideSub", adaptation = WhatsAppAdaptation.ADAPTED)
+    private void handleUsernameSideSubUpdate(JSONObject payload) {
+        var root = payload.getJSONObject("xwa2_notify_username_on_update_side_sub");
+        var hash = root == null ? null : root.getString("hash");
+        if (hash == null) {
+            return;
+        }
+
+        var contactStore = whatsapp.store().contactStore();
+        var selfLid = whatsapp.store().accountStore().lid().map(Jid::toUserJid).orElse(null);
+        for (var contact : contactStore.contacts()) {
+            var lid = contact.lid()
+                    .or(() -> contactStore.findLidByPhone(contact.jid()))
+                    .or(() -> Optional.of(contact.jid()))
+                    .filter(Jid::hasLidServer)
+                    .map(Jid::toUserJid)
+                    .orElse(null);
+            if (lid == null || !hash.equals(ContactHashes.compute(lid.user()))) {
+                continue;
+            }
+
+            if (!lid.equals(selfLid) && contact.fullName().isEmpty()) {
+                refreshUsername(lid);
+            }
+            return;
+        }
+        if (Log.WARNING) LOGGER.log(Level.WARNING, "side contact hash not found for username update");
+    }
+
+    /**
+     * Queries the username of a contact and applies the answer.
+     *
+     * <p>An answer without a username clears the stored one. A failed query, or an answer that does not cover the
+     * username, leaves it unchanged.
+     *
+     * @param lid the LID of the contact
+     */
+    @WhatsAppWebExport(moduleName = "WAWebQueryExistsJob", exports = "queryWidUsernameExists",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    private void refreshUsername(Jid lid) {
+        try {
+            var result = whatsapp.sendNode(UsyncQuery.ofUsername().withUser(UsyncUser.byId(lid)));
+            if (result.failed() || result.users().size() != 1) {
+                return;
+            }
+
+            var answer = result.users().getFirst().getProtocolResult(UsyncUsernameProtocol.NAME).orElse(null);
+            if (answer instanceof UsernameResult value) {
+                updateUsername(lid, normalizeUsername(value.username().orElse(null)));
+            }
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+        } catch (RuntimeException exception) {
+            if (Log.WARNING) {
+                LOGGER.log(Level.WARNING, "cannot refresh the username of " + new LogRedactable.User(lid.toString()), exception);
+            }
+        }
+    }
+
+    /**
+     * Normalizes a username read from the wire.
+     *
+     * @param username the username, or {@code null}
+     * @return the username without a leading {@code @}, or {@code null} when it is missing or blank
+     */
+    @WhatsAppWebExport(moduleName = "WAWebUsernameTypes", exports = "asMaybeUsername",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    private static String normalizeUsername(String username) {
+        if (username == null) {
+            return null;
+        }
+        var value = username.startsWith("@") ? username.substring(1) : username;
+        return value.isBlank() ? null : value;
     }
 
     /**
@@ -544,7 +685,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * notification body is inline JSON rather than the IQ-wrapped envelope that parser expects; the {@code old} and
      * {@code new} keys under {@code xwa2_notify_lid_change} are read directly.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleLidChange(JSONObject payload) {
         var root = payload.getJSONObject("xwa2_notify_lid_change");
@@ -596,14 +737,10 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * {@link LinkedWhatsAppClientPasskeyAuthenticator}; any other type, a missing authenticator, a
      * server rejection, or a ceremony failure logs the session out.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void handleIntegrityChallenge(JSONObject payload) {
-        var data = payload.getJSONObject("data");
-        var root = data != null ? data.getJSONObject("xwa2_notify_integrity_challenge") : null;
-        if (root == null) {
-            root = payload.getJSONObject("xwa2_notify_integrity_challenge");
-        }
+        var root = payload.getJSONObject("xwa2_notify_integrity_challenge");
         if (root == null) {
             return;
         }
@@ -740,7 +877,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * staler than the client's persisted copy, which Cobalt cannot reproduce because it keeps no client-side capping
      * record to compare against.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     @WhatsAppWebExport(moduleName = "WAWebNewChatMessageCappingNotificationHandler", exports = "mexHandleNewChatMessageCappingNotification", adaptation = WhatsAppAdaptation.ADAPTED)
     private void handleMessageCappingInfo(JSONObject payload) {
@@ -759,21 +896,11 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
     /**
      * Reads the {@code xwa2_notify_new_chat_messages_capping_info_update} envelope from the notification payload.
      *
-     * <p>The envelope sits under the {@code data} member the server wraps every Meta Exchange notification in; a
-     * top-level copy is accepted as a fallback for payloads delivered without the {@code data} wrapper.
-     *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      * @return the capping-info object, or {@code null} when absent
      */
     private JSONObject extractCappingInfo(JSONObject payload) {
-        var data = payload.getJSONObject("data");
-        var cappingInfo = data != null
-                ? data.getJSONObject("xwa2_notify_new_chat_messages_capping_info_update")
-                : null;
-        if (cappingInfo == null) {
-            cappingInfo = payload.getJSONObject("xwa2_notify_new_chat_messages_capping_info_update");
-        }
-        return cappingInfo;
+        return payload.getJSONObject("xwa2_notify_new_chat_messages_capping_info_update");
     }
 
     /**
@@ -782,7 +909,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      * <p>Used by every {@code NotificationGroup*PropertyUpdate} op and by {@code NotificationCommunityOwnerUpdate}. A
      * failure on one JID is debug-logged and the loop continues.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void refreshGroups(JSONObject payload) {
         for (var jid : collectJids(payload)) {
@@ -807,7 +934,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
      *
      * <p>Used by the catch-all newsletter branch when no specific handler matches the op name.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void refreshNewsletters(JSONObject payload) {
         for (var jid : collectJids(payload)) {
@@ -822,10 +949,10 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
     /**
      * Refreshes the push name for every user, LID, or bot JID found in the payload.
      *
-     * <p>Used by the {@code UsernameUpdateNotification} side-sub variant and by the default user-op branch. A contact
-     * record is created when none exists; a failure on one JID is debug-logged and the loop continues.
+     * <p>Used by the default user-op branch. A contact record is created when none exists; a failure on one JID is
+     * debug-logged and the loop continues.
      *
-     * @param payload the parsed JSON payload
+     * @param payload the {@code data} member of the notification payload
      */
     private void refreshUsers(JSONObject payload) {
         for (var jid : collectJids(payload)) {

@@ -11,17 +11,14 @@ import com.github.auties00.cobalt.client.linked.LinkedWhatsAppClient;
 import com.github.auties00.cobalt.listener.linked.LinkedContactTextStatusListener;
 import com.github.auties00.cobalt.listener.linked.LinkedProfilePictureChangedListener;
 import com.github.auties00.cobalt.meta.annotation.WhatsAppWebModule;
+import com.github.auties00.cobalt.util.ContactHashes;
 import com.github.auties00.cobalt.wire.linked.contact.ContactTextStatus;
 import com.github.auties00.cobalt.wire.core.jid.Jid;
 
 import java.lang.System.Logger.Level;
 import java.net.URI;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.Objects;
 
 /**
@@ -47,18 +44,6 @@ public final class NotificationProfileStreamHandler extends SocketStreamHandler.
      * Logs warnings about malformed action children and debug messages about unhandled types.
      */
     private static final System.Logger LOGGER = Log.get(NotificationProfileStreamHandler.class);
-
-    /**
-     * Holds the salt appended to a contact's user component before the truncated MD5 hash used by the WA
-     * contact-hash side-list lookup.
-     *
-     * <p>The server uses the truncated, base64-encoded digest as a privacy-preserving identifier in
-     * side-list notifications.</p>
-     *
-     * @implNote This implementation hard-codes the literal {@code "WA_ADD_NOTIF"} taken from WA Web's
-     * contact-hash constant.
-     */
-    private static final String CONTACT_HASH_SALT = "WA_ADD_NOTIF";
 
     /**
      * Holds the client used for store reads and server queries (picture, about).
@@ -361,7 +346,7 @@ public final class NotificationProfileStreamHandler extends SocketStreamHandler.
      * then the contact store.
      *
      * <p>Matches the logged-in account's own PN and LID JIDs before performing a linear scan over the
-     * in-memory contacts, computing each candidate's hash via {@link #computeContactHash(String)} and
+     * in-memory contacts, computing each candidate's hash via {@link ContactHashes#compute(String)} and
      * returning the first JID that matches. Including the local account lets a side-list notification
      * about the user's own profile resolve, since the account is not stored as a contact.</p>
      *
@@ -376,11 +361,11 @@ public final class NotificationProfileStreamHandler extends SocketStreamHandler.
      */
     private Jid resolveContactByHash(String targetHash) {
         var selfPn = whatsapp.store().accountStore().jid().map(Jid::withoutData).orElse(null);
-        if (selfPn != null && selfPn.user() != null && targetHash.equals(computeContactHash(selfPn.user()))) {
+        if (selfPn != null && selfPn.user() != null && targetHash.equals(ContactHashes.compute(selfPn.user()))) {
             return selfPn;
         }
         var selfLid = whatsapp.store().accountStore().lid().map(Jid::withoutData).orElse(null);
-        if (selfLid != null && selfLid.user() != null && targetHash.equals(computeContactHash(selfLid.user()))) {
+        if (selfLid != null && selfLid.user() != null && targetHash.equals(ContactHashes.compute(selfLid.user()))) {
             return selfLid;
         }
 
@@ -391,41 +376,12 @@ public final class NotificationProfileStreamHandler extends SocketStreamHandler.
                 continue;
             }
 
-            var computed = computeContactHash(user);
+            var computed = ContactHashes.compute(user);
             if (targetHash.equals(computed)) {
                 return jid;
             }
         }
         return null;
-    }
-
-    /**
-     * Computes the WA contact hash for the given user component as
-     * {@snippet :
-     * Base64(MD5(user + "WA_ADD_NOTIF")[0:3])
-     * }
-     *
-     * <p>Used by {@link #resolveContactByHash(String)}. The 3-byte truncation matches the WA server's
-     * published format for side-list notifications.</p>
-     *
-     * @implNote This implementation throws {@link AssertionError} when MD5 is unavailable;
-     * {@code MessageDigest.getInstance("MD5")} is guaranteed to succeed on every JRE shipping the
-     * standard cryptography providers.
-     *
-     * @param user the user component of a JID (typically a phone number or LID)
-     * @return the base64-encoded 3-byte hash
-     */
-    private String computeContactHash(String user) {
-        try {
-            var md5 = MessageDigest.getInstance("MD5");
-            var input = (user + CONTACT_HASH_SALT).getBytes(StandardCharsets.UTF_8);
-            var digest = md5.digest(input);
-            var truncated = new byte[3];
-            System.arraycopy(digest, 0, truncated, 0, 3);
-            return Base64.getEncoder().encodeToString(truncated);
-        } catch (NoSuchAlgorithmException exception) {
-            throw new AssertionError("MD5 algorithm not available", exception);
-        }
     }
 
     /**

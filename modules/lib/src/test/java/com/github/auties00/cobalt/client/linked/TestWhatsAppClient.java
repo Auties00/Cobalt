@@ -231,6 +231,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.*;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * In-memory {@link LinkedWhatsAppClient} test double whose behaviour is configured through {@code with*}
@@ -248,6 +249,12 @@ public final class TestWhatsAppClient implements LinkedWhatsAppClient {
     private ABPropsService abPropsService;
     private Function<StanzaBuilder, Stanza> sendNodeHandler = node -> {
         throw new UnsupportedOperationException("TestWhatsAppClient.sendNode: no handler configured");
+    };
+    private Function<UsyncQuery, UsyncResult> usyncHandler = query -> {
+        throw new UnsupportedOperationException("TestWhatsAppClient.sendNode: no usync handler configured");
+    };
+    private Supplier<Optional<String>> usernameHandler = () -> {
+        throw new UnsupportedOperationException("TestWhatsAppClient: queryUsername(..) is not stubbed");
     };
     private final List<WhatsAppException> failures = new ArrayList<>();
     private final Map<JidProvider, ChatMetadata> chatMetadata = new HashMap<>();
@@ -267,6 +274,18 @@ public final class TestWhatsAppClient implements LinkedWhatsAppClient {
     /** Installs the handler used by {@link #sendNode(StanzaBuilder)}. */
     public TestWhatsAppClient withSendNodeHandler(Function<StanzaBuilder, Stanza> handler) {
         this.sendNodeHandler = handler;
+        return this;
+    }
+
+    /** Installs the handler used by {@link #sendNode(UsyncQuery)}. */
+    public TestWhatsAppClient withUsyncHandler(Function<UsyncQuery, UsyncResult> handler) {
+        this.usyncHandler = handler;
+        return this;
+    }
+
+    /** Installs the supplier used by {@link #queryUsername()}. */
+    public TestWhatsAppClient withUsernameHandler(Supplier<Optional<String>> handler) {
+        this.usernameHandler = handler;
         return this;
     }
 
@@ -411,7 +430,7 @@ public final class TestWhatsAppClient implements LinkedWhatsAppClient {
 
     @Override
     public UsyncResult sendNode(UsyncQuery query) throws InterruptedException {
-        throw new UnsupportedOperationException("TestWhatsAppClient: sendNode(..) is not stubbed");
+        return usyncHandler.apply(query);
     }
 
     @Override
@@ -1165,7 +1184,7 @@ public final class TestWhatsAppClient implements LinkedWhatsAppClient {
 
     @Override
     public Optional<String> queryUsername() {
-        throw new UnsupportedOperationException("TestWhatsAppClient: queryUsername(..) is not stubbed");
+        return usernameHandler.get();
     }
 
     @Override
