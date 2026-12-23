@@ -529,6 +529,26 @@ public final class MessageStreamHandler extends SocketStreamHandler.Ordered {
     }
 
     /**
+     * Stores the usernames a message stanza carries.
+     *
+     * <p>A failure is logged and does not stop the message from being processed.
+     *
+     * @param stanza the parsed message stanza
+     */
+    @WhatsAppWebExport(moduleName = "WAWebLearnUsernamesFromIncomingMsg",
+            exports = "storeUsernamesLearnedFromIncomingMsg", adaptation = WhatsAppAdaptation.ADAPTED)
+    private void learnUsernames(MessageReceiveStanza stanza) {
+        try {
+            MessageUsernameLearner.learn(whatsapp.store(), stanza,
+                    abPropsService.getBool(ABProp.USERNAME_CONTACT_DISPLAY, false));
+        } catch (RuntimeException exception) {
+            if (Log.WARNING) {
+                LOGGER.log(Level.WARNING, "failed to learn usernames from message id=" + stanza.id(), exception);
+            }
+        }
+    }
+
+    /**
      * {@inheritDoc}
      *
      * <p>Routes the inbound {@code <message>} stanza through the
@@ -591,6 +611,7 @@ public final class MessageStreamHandler extends SocketStreamHandler.Ordered {
         var preProcessingNanos = parsingStartNanos - handleStartNanos;
 
         maybePostOfflineCountTooHigh(stanza);
+        learnUsernames(stanza);
 
         try {
             var processingStartNanos = System.nanoTime();
