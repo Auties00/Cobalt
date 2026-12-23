@@ -1,6 +1,7 @@
 package com.github.auties00.cobalt.stream.notification.group;
 
 import com.github.auties00.cobalt.stanza.model.Stanza;
+import com.github.auties00.cobalt.util.GroupUsernames;
 import com.github.auties00.cobalt.wire.stanza.smax.groups.SmaxGroupsGroupsDirtyNotificationResponse;
 import com.github.auties00.cobalt.stream.SocketStreamHandler;
 import com.github.auties00.cobalt.ack.AckClass;
@@ -152,6 +153,8 @@ public final class NotificationGroupStreamHandler extends SocketStreamHandler.Co
         if (groupJid == null || !groupJid.hasGroupOrCommunityServer()) {
             return;
         }
+
+        GroupUsernames.learnNotification(whatsapp.store(), stanza);
 
         if (stanza.hasChild("groups_dirty")) {
             var dirtyGroups = SmaxGroupsGroupsDirtyNotificationResponse.of(stanza)
@@ -969,7 +972,8 @@ public final class NotificationGroupStreamHandler extends SocketStreamHandler.Co
      * {@code MODIFY} the participant is first removed to clear any prior role,
      * then re-added. For {@code REMOVE} the participant is removed by JID. For
      * {@code PROMOTE} and {@code DEMOTE} the participant is removed and re-added
-     * with the forced role produced by {@link #parseParticipants(Stanza, GroupParticipantMutation)}.
+     * with the forced role produced by {@link #parseParticipants(Stanza, GroupParticipantMutation)}. A username the
+     * action does not repeat is kept.
      *
      * @param groupJid the group JID
      * @param action   the action stanza carrying {@code <participant>} children
@@ -982,6 +986,14 @@ public final class NotificationGroupStreamHandler extends SocketStreamHandler.Co
         }
 
         for (var participant : parseParticipants(action, mutation)) {
+            if (participant.username().isEmpty()) {
+                metadata.participants()
+                        .stream()
+                        .filter(existing -> existing.userJid().equals(participant.userJid()))
+                        .findFirst()
+                        .flatMap(GroupParticipant::username)
+                        .ifPresent(participant::setUsername);
+            }
             switch (mutation) {
                 case ADD, MODIFY -> {
                     metadata.removeParticipant(participant.userJid());
@@ -1029,6 +1041,7 @@ public final class NotificationGroupStreamHandler extends SocketStreamHandler.Co
             participants.add(new GroupParticipantBuilder()
                     .userJid(jid.toUserJid())
                     .rank(role)
+                    .username(participantNode.getAttributeAsString("username", null))
                     .build());
         }
         return participants;

@@ -915,6 +915,7 @@ final class GroupMessageSender extends MessageSender<ChatMessageInfo> {
                 migratedParticipants.add(new GroupParticipantBuilder()
                         .userJid(convertedJid)
                         .rank(participant.rank().orElse(null))
+                        .username(participant.username().orElse(null))
                         .build());
             } else {
                 if (Log.DEBUG) {

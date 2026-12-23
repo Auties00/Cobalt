@@ -48,21 +48,30 @@ public final class GroupParticipant {
     @ProtobufProperty(index = 3, type = ProtobufType.MESSAGE)
     GroupParticipantLabel memberLabel;
 
+    /**
+     * The username of this participant, or {@code null} if the server did not
+     * report one. The history-sync message has no such field, so the index
+     * stays clear of the range it uses.
+     */
+    @ProtobufProperty(index = 100, type = ProtobufType.STRING)
+    String username;
 
     /**
      * Constructs a new {@code GroupParticipant} with the specified JID, role,
-     * and label.
+     * label, and username.
      *
      * @param userJid     the non-{@code null} JID identifying the participant
      * @param rank        the administrative role, or {@code null} for a
      *                    regular member
      * @param memberLabel the assigned label, or {@code null} if none
+     * @param username    the username, or {@code null} if unknown
      * @throws NullPointerException if {@code userJid} is {@code null}
      */
-    GroupParticipant(Jid userJid, GroupPartipantRole rank, GroupParticipantLabel memberLabel) {
+    GroupParticipant(Jid userJid, GroupPartipantRole rank, GroupParticipantLabel memberLabel, String username) {
         this.userJid = Objects.requireNonNull(userJid);
         this.rank = rank;
         this.memberLabel = memberLabel;
+        this.username = username;
     }
 
     /**
@@ -103,6 +112,16 @@ public final class GroupParticipant {
     }
 
     /**
+     * Returns the username of this participant, if the server reported one.
+     *
+     * @return an {@code Optional} containing the username, or empty if it is
+     *         unknown
+     */
+    public Optional<String> username() {
+        return Optional.ofNullable(username);
+    }
+
+    /**
      * Sets the JID that identifies this participant.
      *
      * @param userJid the participant JID to set
@@ -129,5 +148,14 @@ public final class GroupParticipant {
      */
     public void setMemberLabel(GroupParticipantLabel memberLabel) {
         this.memberLabel = memberLabel;
+    }
+
+    /**
+     * Sets the username of this participant.
+     *
+     * @param username the username to set, or {@code null} if unknown
+     */
+    public void setUsername(String username) {
+        this.username = username;
     }
 }
