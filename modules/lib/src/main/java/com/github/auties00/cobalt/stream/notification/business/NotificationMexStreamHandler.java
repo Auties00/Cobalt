@@ -28,11 +28,17 @@ import com.github.auties00.cobalt.wire.linked.chat.Chat;
 import com.github.auties00.cobalt.wire.linked.contact.ContactTextStatus;
 import com.github.auties00.cobalt.wire.linked.contact.ContactTextStatusBuilder;
 import com.github.auties00.cobalt.wire.linked.contact.Contact;
+import com.github.auties00.cobalt.wire.linked.contact.UsernameState;
+import com.github.auties00.cobalt.util.ContactHashes;
 import com.github.auties00.cobalt.wire.core.jid.Jid;
 import com.github.auties00.cobalt.wire.linked.newsletter.Newsletter;
 import com.github.auties00.cobalt.wire.linked.newsletter.NewsletterMetadataBuilder;
 import com.github.auties00.cobalt.wire.linked.newsletter.NewsletterViewerRole;
 import com.github.auties00.cobalt.stanza.model.StanzaBuilder;
+import com.github.auties00.cobalt.wire.stanza.usync.UsyncQuery;
+import com.github.auties00.cobalt.wire.stanza.usync.UsyncUser;
+import com.github.auties00.cobalt.wire.stanza.usync.protocol.UsyncUsernameProtocol;
+import com.github.auties00.cobalt.wire.stanza.usync.result.UsernameResult;
 import com.github.auties00.cobalt.wam.WamService;
 import com.github.auties00.cobalt.wire.wam.event.MessageCappingEventBuilder;
 import com.github.auties00.cobalt.wire.wam.type.MessageCappingActionType;
@@ -45,6 +51,7 @@ import java.util.Base64;
 import java.util.LinkedHashSet;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Handles {@code type="mex"} notifications carrying server-pushed Meta Exchange GraphQL subscription updates.
@@ -65,11 +72,18 @@ import java.util.Set;
  * and a typed parser would add no validation beyond a key check.
  */
 @WhatsAppWebModule(moduleName = "WAWebHandleMexNotification")
+@WhatsAppWebModule(moduleName = "WAWebMexUsernameAccountSyncNotificationHandler")
+@WhatsAppWebModule(moduleName = "WAWebMexUsernameUpdateNotificationHandler")
 final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent {
     /**
      * The logger for {@link NotificationMexStreamHandler}.
      */
     private static final System.Logger LOGGER = Log.get(NotificationMexStreamHandler.class);
+
+    /**
+     * The two formats of a username recovery PIN: four digits, or six uppercase letters and digits.
+     */
+    private static final Pattern RECOVERY_PIN_PATTERN = Pattern.compile("[0-9]{4}|[A-Z0-9]{6}");
 
     /**
      * Names the operations WhatsApp Web recognises but Cobalt has no consumer for.
@@ -463,7 +477,7 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
         switch (operationName) {
             case "UsernameSetNotification" -> handleUsernameSet(payload);
             case "UsernameDeleteNotification" -> handleUsernameDelete(payload);
-            case "UsernameUpdateNotification" -> refreshUsers(payload);
+            case "UsernameUpdateNotification" -> handleUsernameSideSubUpdate(payload);
             case "AccountSyncUsernameNotification" -> handleUsernameAccountSync(payload);
             case "LidChangeNotification" -> handleLidChange(payload);
             default -> refreshUsers(payload);
@@ -510,25 +524,151 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
     }
 
     /**
-     * Applies the username carried by the {@code xwa2_notify_wa_user} account-sync envelope to the contact keyed by
-     * LID.
+     * Applies a {@code xwa2_notify_wa_user} payload, which reports a change to the username of this account made on
+     * another device.
+     *
+     * <p>The username, its state and whether a recovery PIN is set are written to the account store, and the username
+     * also to the contact of this account. A payload for another LID is ignored. A payload without
+     * {@code username_info} only says that something changed, so the username is queried again.
+     *
+     * @implNote
+     * This implementation only records that a recovery PIN exists and never keeps the PIN itself. A PIN with an
+     * unknown format leaves the flag unchanged, as WA Web does.
      *
      * @param payload the {@code data} member of the notification payload
      */
+    @WhatsAppWebExport(moduleName = "WAWebMexUsernameAccountSyncNotificationHandler",
+            exports = "mexHandleUsernameAccountSync", adaptation = WhatsAppAdaptation.ADAPTED)
     private void handleUsernameAccountSync(JSONObject payload) {
         var root = payload.getJSONObject("xwa2_notify_wa_user");
         if (root == null) {
             return;
         }
 
-        var lid = parseJid(root.getString("lid_jid")).orElse(null);
-        if (lid == null) {
+        var account = whatsapp.store().accountStore();
+        var lid = parseJid(root.getString("lid_jid")).map(Jid::toUserJid).orElse(null);
+        if (lid == null || !lid.equals(account.lid().map(Jid::toUserJid).orElse(null))) {
+            if (Log.WARNING) LOGGER.log(Level.WARNING, "ignoring a username account sync that is not for this account");
             return;
         }
 
         var usernameInfo = root.getJSONObject("username_info");
-        var username = usernameInfo != null ? usernameInfo.getString("username") : null;
-        updateUsername(lid.toUserJid(), username);
+        if (usernameInfo == null) {
+            refreshOwnUsername(lid);
+            return;
+        }
+
+        var username = normalizeUsername(usernameInfo.getString("username"));
+        account.setUsername(username);
+        account.setUsernameState(UsernameState.ofToken(usernameInfo.getString("state")).orElse(null));
+        var pin = usernameInfo.getString("pin");
+        if (pin == null) {
+            account.setUsernameHasRecoveryPin(false);
+        } else if (RECOVERY_PIN_PATTERN.matcher(pin).matches()) {
+            account.setUsernameHasRecoveryPin(true);
+        } else if (Log.WARNING) {
+            LOGGER.log(Level.WARNING, "ignoring a username recovery pin with an unknown format");
+        }
+        updateUsername(lid, username);
+    }
+
+    /**
+     * Queries the username of this account and applies the answer to the account store and the contact.
+     *
+     * @param selfLid the LID of this account
+     */
+    private void refreshOwnUsername(Jid selfLid) {
+        try {
+            updateUsername(selfLid, whatsapp.queryUsername().orElse(null));
+        } catch (RuntimeException exception) {
+            if (Log.WARNING) LOGGER.log(Level.WARNING, "cannot refresh the username of this account", exception);
+        }
+    }
+
+    /**
+     * Applies a {@code xwa2_notify_username_on_update_side_sub} payload, which only says that a contact changed its
+     * username.
+     *
+     * <p>The payload names the contact by hash. The contact is looked up by the hash of its LID and its username is
+     * queried. A hash that matches no LID is ignored, and so are this account and the contacts of the address book,
+     * whose changes arrive as {@code UsernameSetNotification} and {@code UsernameDeleteNotification}.
+     *
+     * @param payload the {@code data} member of the notification payload
+     */
+    @WhatsAppWebExport(moduleName = "WAWebMexUsernameUpdateNotificationHandler",
+            exports = "mexHandleUsernameChangeForSideSub", adaptation = WhatsAppAdaptation.ADAPTED)
+    private void handleUsernameSideSubUpdate(JSONObject payload) {
+        var root = payload.getJSONObject("xwa2_notify_username_on_update_side_sub");
+        var hash = root == null ? null : root.getString("hash");
+        if (hash == null) {
+            return;
+        }
+
+        var contactStore = whatsapp.store().contactStore();
+        var selfLid = whatsapp.store().accountStore().lid().map(Jid::toUserJid).orElse(null);
+        for (var contact : contactStore.contacts()) {
+            var lid = contact.lid()
+                    .or(() -> contactStore.findLidByPhone(contact.jid()))
+                    .or(() -> Optional.of(contact.jid()))
+                    .filter(Jid::hasLidServer)
+                    .map(Jid::toUserJid)
+                    .orElse(null);
+            if (lid == null || !hash.equals(ContactHashes.compute(lid.user()))) {
+                continue;
+            }
+
+            if (!lid.equals(selfLid) && contact.fullName().isEmpty()) {
+                refreshUsername(lid);
+            }
+            return;
+        }
+        if (Log.WARNING) LOGGER.log(Level.WARNING, "side contact hash not found for username update");
+    }
+
+    /**
+     * Queries the username of a contact and applies the answer.
+     *
+     * <p>An answer without a username clears the stored one. A failed query, or an answer that does not cover the
+     * username, leaves it unchanged.
+     *
+     * @param lid the LID of the contact
+     */
+    @WhatsAppWebExport(moduleName = "WAWebQueryExistsJob", exports = "queryWidUsernameExists",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    private void refreshUsername(Jid lid) {
+        try {
+            var result = whatsapp.sendNode(UsyncQuery.ofUsername().withUser(UsyncUser.byId(lid)));
+            if (result.failed() || result.users().size() != 1) {
+                return;
+            }
+
+            var answer = result.users().getFirst().getProtocolResult(UsyncUsernameProtocol.NAME).orElse(null);
+            if (answer instanceof UsernameResult value) {
+                updateUsername(lid, normalizeUsername(value.username().orElse(null)));
+            }
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+        } catch (RuntimeException exception) {
+            if (Log.WARNING) {
+                LOGGER.log(Level.WARNING, "cannot refresh the username of " + new LogRedactable.User(lid.toString()), exception);
+            }
+        }
+    }
+
+    /**
+     * Normalizes a username read from the wire.
+     *
+     * @param username the username, or {@code null}
+     * @return the username without a leading {@code @}, or {@code null} when it is missing or blank
+     */
+    @WhatsAppWebExport(moduleName = "WAWebUsernameTypes", exports = "asMaybeUsername",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    private static String normalizeUsername(String username) {
+        if (username == null) {
+            return null;
+        }
+        var value = username.startsWith("@") ? username.substring(1) : username;
+        return value.isBlank() ? null : value;
     }
 
     /**
@@ -809,8 +949,8 @@ final class NotificationMexStreamHandler extends SocketStreamHandler.Concurrent 
     /**
      * Refreshes the push name for every user, LID, or bot JID found in the payload.
      *
-     * <p>Used by the {@code UsernameUpdateNotification} side-sub variant and by the default user-op branch. A contact
-     * record is created when none exists; a failure on one JID is debug-logged and the loop continues.
+     * <p>Used by the default user-op branch. A contact record is created when none exists; a failure on one JID is
+     * debug-logged and the loop continues.
      *
      * @param payload the {@code data} member of the notification payload
      */
