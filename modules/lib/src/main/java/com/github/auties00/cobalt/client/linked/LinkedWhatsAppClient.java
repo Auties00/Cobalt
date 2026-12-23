@@ -3726,13 +3726,54 @@ public non-sealed interface LinkedWhatsAppClient extends WhatsAppClient<LinkedWh
      * Drives the "Username PIN" rotation surface: the recovery PIN
      * backs the username so the account can be regained if the
      * registered phone number becomes unavailable. Passing a
-     * {@code null} value clears the PIN.
+     * {@code null} value clears the PIN. The server accepts two formats:
+     * 4 digits, or 6 uppercase letters and digits.
      *
      * @param pin the new recovery PIN to register, or {@code null} to clear the PIN
      * @throws WhatsAppServerRuntimeException  if the relay rejects the mutation, returns no payload or replies with any token other than {@code "SUCCESS"}
      * @throws WhatsAppSessionException.Closed if the socket is no longer open
      */
     void editUsernameRecoveryKey(String pin);
+
+    /**
+     * Looks up the account that uses a username.
+     *
+     * @apiNote
+     * When the answer is {@link UsernameResolution.KeyRequired}, ask for
+     * the key and repeat the lookup with
+     * {@link #resolveUsername(String, String)}.
+     *
+     * @param username the username to look up, with or without a leading {@code @}
+     * @return whether the account was found, needs a key or does not exist
+     * @throws NullPointerException            if {@code username} is {@code null}
+     * @throws IllegalArgumentException        if {@code username} is blank
+     * @throws WhatsAppUsernameLookupException if too many key attempts were made
+     * @throws WhatsAppServerRuntimeException  if the server rejects the lookup
+     * @throws WhatsAppSessionException.Closed if the socket is no longer open
+     */
+    UsernameResolution resolveUsername(String username);
+
+    /**
+     * Looks up the account that uses a username protected by a key.
+     *
+     * <p>A key is either 4 digits or 6 uppercase letters and digits. Lowercase letters are rejected rather than
+     * converted. A wrong key gives {@link UsernameResolution.KeyRequired}.
+     *
+     * @apiNote
+     * The key is a credential: do not log it. The server limits key
+     * attempts both for this account and for the account being looked up,
+     * so do not retry a wrong key automatically.
+     *
+     * @param username the username to look up, with or without a leading {@code @}
+     * @param key      the username key, or {@code null} to look up without one
+     * @return whether the account was found, needs another key or does not exist
+     * @throws NullPointerException            if {@code username} is {@code null}
+     * @throws IllegalArgumentException        if {@code username} is blank or {@code key} has neither accepted format
+     * @throws WhatsAppUsernameLookupException if too many key attempts were made
+     * @throws WhatsAppServerRuntimeException  if the server rejects the lookup
+     * @throws WhatsAppSessionException.Closed if the socket is no longer open
+     */
+    UsernameResolution resolveUsername(String username, String key);
 
     /**
      * Checks whether the given candidate username is available for registration on the WhatsApp relay.

@@ -6946,6 +6946,26 @@ final class LiveLinkedWhatsAppClient implements LinkedWhatsAppClient {
 
     /** {@inheritDoc} */
     @Override
+    public UsernameResolution resolveUsername(String username) {
+        return resolveUsername(username, null);
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    @WhatsAppWebExport(moduleName = "WAWebQueryExistsJob", exports = "queryUsernameExists",
+            adaptation = WhatsAppAdaptation.ADAPTED)
+    public UsernameResolution resolveUsername(String username, String key) {
+        var query = UsernameResolver.query(username, key);
+        try {
+            return UsernameResolver.resolve(store, sendNode(query));
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new WhatsAppServerRuntimeException("resolveUsername interrupted while waiting on usync backoff", e);
+        }
+    }
+
+    /** {@inheritDoc} */
+    @Override
     @WhatsAppWebExport(moduleName = "WAWebMexUsernameAvailability", exports = "mexCheckUsernameAvailabilityQueryJob",
             adaptation = WhatsAppAdaptation.DIRECT)
     public boolean checkUsernameAvailability(String candidate) {
