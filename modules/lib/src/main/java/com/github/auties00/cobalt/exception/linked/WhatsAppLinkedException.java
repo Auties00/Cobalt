@@ -46,6 +46,7 @@ public abstract sealed class WhatsAppLinkedException extends WhatsAppException
                 WhatsAppServerRuntimeException,
                 WhatsAppSessionException,
                 WhatsAppStreamException,
+                WhatsAppUsernameLookupException,
                 WhatsAppMobileException,
                 WhatsAppWebException {
 

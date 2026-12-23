@@ -2,6 +2,7 @@ package com.github.auties00.cobalt.wire.stanza.usync.result;
 
 import com.github.auties00.cobalt.meta.annotation.WhatsAppWebModule;
 import com.github.auties00.cobalt.stanza.model.Stanza;
+import com.github.auties00.cobalt.wire.core.jid.Jid;
 
 import java.util.Optional;
 
@@ -29,13 +30,23 @@ public final class BusinessResult implements UsyncProtocolResponse {
     private final Stanza verifiedName;
 
     /**
+     * Holds the phone-number {@link Jid} of the business account.
+     *
+     * Is {@code null} when the relay did not return one for this peer.
+     */
+    private final Jid phoneJid;
+
+    /**
      * Creates a new business result.
      *
      * @param verifiedName the raw {@code <verified_name>} {@link Stanza}, or
      *                     {@code null}
+     * @param phoneJid     the phone-number {@link Jid} of the account, or
+     *                     {@code null}
      */
-    public BusinessResult(Stanza verifiedName) {
+    public BusinessResult(Stanza verifiedName, Jid phoneJid) {
         this.verifiedName = verifiedName;
+        this.phoneJid = phoneJid;
     }
 
     /**
@@ -49,5 +60,17 @@ public final class BusinessResult implements UsyncProtocolResponse {
      */
     public Optional<Stanza> verifiedName() {
         return Optional.ofNullable(verifiedName);
+    }
+
+    /**
+     * Returns the phone-number {@link Jid} of the business account, when
+     * present.
+     *
+     * Pairs the account with the LID it was looked up by.
+     *
+     * @return the phone-number {@link Jid}, or empty when absent
+     */
+    public Optional<Jid> phoneJid() {
+        return Optional.ofNullable(phoneJid);
     }
 }

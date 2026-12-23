@@ -96,6 +96,8 @@ public final class UsyncBusinessProtocol implements UsyncProtocol {
         if (error.isPresent()) {
             return error.get();
         }
-        return new BusinessResult(child.getChild("verified_name").orElse(null));
+        return new BusinessResult(
+                child.getChild("verified_name").orElse(null),
+                child.getAttributeAsJid("pn_jid").orElse(null));
     }
 }

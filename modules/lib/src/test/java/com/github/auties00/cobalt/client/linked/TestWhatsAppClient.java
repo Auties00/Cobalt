@@ -1179,6 +1179,16 @@ public final class TestWhatsAppClient implements LinkedWhatsAppClient {
     }
 
     @Override
+    public UsernameResolution resolveUsername(String username) {
+        throw new UnsupportedOperationException("TestWhatsAppClient: resolveUsername(..) is not stubbed");
+    }
+
+    @Override
+    public UsernameResolution resolveUsername(String username, String key) {
+        throw new UnsupportedOperationException("TestWhatsAppClient: resolveUsername(..) is not stubbed");
+    }
+
+    @Override
     public boolean checkUsernameAvailability(String candidate) {
         throw new UnsupportedOperationException("TestWhatsAppClient: checkUsernameAvailability(..) is not stubbed");
     }
